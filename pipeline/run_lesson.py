@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile, run and test one lesson in Java, Python and Go.
+"""Compile, run and test one lesson: Java, Python and Go, or Java, Python and C++ under lessons/dsa/.
 
 Passes only if, in every language, the program prints expected_output.txt exactly
 and the set of passing tests is exactly cases.txt with no failures or skips.
@@ -52,9 +52,19 @@ def run(lesson: Path) -> dict:
     p = lesson / "python"
     record("python", (0, "", ""), sh([sys.executable, "-B", "main.py"], p),
            sh([sys.executable, "-B", "-m", "unittest", "-v"], p), r"^test_(\w+) .*ok$")
-    g = lesson / "go"
-    record("go", sh(["go", "vet", "./..."], g), sh(["go", "run", "."], g),
-           sh(["go", "test", "-count=1", "-v", "./..."], g), r"^--- PASS: Test_(\w+) ")
+    if "dsa" in lesson.parts:
+        c = lesson / "cpp"
+        flags = ["g++", "-std=c++20", "-O1", "-Wall", "-Wextra", "-Werror", "-fsanitize=address,undefined"]
+        with tempfile.TemporaryDirectory() as out:
+            a = sh([*flags, "main.cpp", "-o", f"{out}/main"], c)
+            b = sh([*flags, "test.cpp", "-o", f"{out}/test"], c)
+            ok = not (a[0] or b[0])
+            record("cpp", (int(not ok), "", a[2] + b[2]), sh([f"{out}/main"], c) if ok else (1, "", ""),
+                   sh([f"{out}/test"], c) if ok else (1, "", ""), r"^PASS (\w+)$")
+    else:
+        g = lesson / "go"
+        record("go", sh(["go", "vet", "./..."], g), sh(["go", "run", "."], g),
+               sh(["go", "test", "-count=1", "-v", "./..."], g), r"^--- PASS: Test_(\w+) ")
     examples = {}
     for d in sorted(lesson.glob("examples/*/cases.txt")):  # real-life examples follow the same rules
         examples[d.parent.name] = run(d.parent)

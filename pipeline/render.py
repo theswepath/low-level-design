@@ -508,9 +508,7 @@ def main():
             "landscape_1080p": info["size"] == [1920, 1080],
             "sound_and_picture_match": abs(info["video"] - info["audio"]) < 0.2,
             "captions_cover_video": abs(at - info["duration"]) < 0.3,
-            "java_tests": tests["languages"]["java"]["ok"],
-            "python_tests": tests["languages"]["python"]["ok"],
-            "go_tests": tests["languages"]["go"]["ok"],
+            **{f"{k}_tests": v["ok"] for k, v in tests["languages"].items()},
             "chapters_valid": len(chapters) >= 3 and chapters[0][0] == 0
                               and all(e - t >= 10 for (t, _), e in zip(chapters, ends)),
             "title_ok": 0 < len(m["title"]) <= 100 and not re.search("[<>]", m["title"]),

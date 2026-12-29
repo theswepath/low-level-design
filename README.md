@@ -1,12 +1,14 @@
-# The SWE Path: low-level design
+# The SWE Path
 
-Short video lessons on low-level design, with code you can run in Java, Python and Go.
+Short video lessons with code you can run: low-level design in Java, Python and Go, then DSA patterns in Python, Java and C++.
 
 Watch on YouTube: [@theswepath](https://www.youtube.com/@theswepath)
 
 | # | Lesson | Real-life examples |
 |---|---|---|
 | 1 | [Composition vs. Inheritance](lessons/001-composition-vs-inheritance) | [Coffee shop, smart home, online checkout](lessons/001-composition-vs-inheritance/examples) |
+
+Coming next: [the DSA plan](docs/DSA_PLAN.md), 17 patterns with at least ten questions each.
 
 Found a mistake, or stuck on an exercise? Open an issue.
 

@@ -6,7 +6,7 @@ How it works now: a scheduled Claude session runs twice a day, makes one lesson 
 3. `pipeline/make_episode.sh NNN` tests, renders and checks everything. Results are in `build/episode-NNN/`, with copies small enough for Google Drive in its `drive/` folder.
 
 - One concept per episode. Audience: beginner and intermediate programmers.
-- Write only in `lessons/NNN-slug/` and `episodes/NNN/`. Never change `pipeline/`, `publisher/`, `infra/`, `.github/`, `channel.json` or `curriculum.json` while drafting.
+- Write only in `lessons/NNN-slug/` (or `lessons/dsa/NNN-slug/`) and `episodes/NNN/`. Never change `pipeline/`, `publisher/`, `infra/`, `.github/`, `channel.json` or `curriculum.json` while drafting.
 - Never upload, publish, deploy, or handle Google, YouTube or Instagram credentials.
 - Never weaken a test or check to make an episode pass. Fix the episode.
 
@@ -46,6 +46,22 @@ Copy the shapes in `episodes/001/`. Make three vertical clips of 25 to 60 second
 - Each clip opens with its own hook, makes one complete point, and ends with "Full lesson on the SWE Path." (`speak`: "Full lesson, on the S W E Path.").
 - `social.md` has a different YouTube title for each Short, a shared Shorts description, and an Instagram caption for each clip with a question, "link in bio", the AI voice note and five hashtags.
 - Check the layout: `python3 pipeline/render.py NNN --shorts --stills build/shorts-look`
+
+## DSA lessons (`"series": "DSA"` in `curriculum.json`)
+Everything above still applies, with these changes.
+- **Languages:** Python on screen; tested code in Python, Java and C++ (no Go). Folder: `lessons/dsa/NNN-slug/` with `python/` (`solution.py`, `main.py`, `test_solution.py`), `java/src`, `java/test`, `cpp/` (`solution.hpp`, `main.cpp`, `test.cpp`), `cases.txt`, `expected_output.txt`, `README.md`. C++ tests print `PASS name`, like Java, and must exit with an error when a case fails. Put regions in `python/solution.py` with `# region: name` and `# endregion`. The `examples/` folder isn't needed.
+- **Research first.** Before writing, search the web (3 to 8 searches or pages) for: how the question is usually asked and its common follow-ups, the best known time and space cost, the mistakes people make most, and the edge cases. Save short notes in your own words, with links, in the lesson's `README.md`. Don't use leaked paid company lists. Never invent how often something is asked: the number in `lists` is how many of the three public lists include it (`docs/DSA_PLAN.md`).
+- **Problem text:** explain the problem in your own words with your own example numbers. Never copy a site's problem text, examples, pictures or solutions. The original name and one link in the README and description are fine.
+- **Pattern lesson** (`"kind": "pattern"`): what kind of problem it solves, an everyday comparison, the slow way, the idea drawn step by step, the short Python template, how to spot it in a question (the clue words), when it does not work, and the questions coming next. Test the template on a small example of its own.
+- **Question lesson** (`"kind": "question"`): the problem with a small example, the clue that points to this pattern, the brute force and its cost, the idea walked through on the drawing one step at a time, the Python code, one tricky case, time and space cost in plain words, a likely follow-up, and one exercise. Say how it builds on the pattern lesson. The story person can be very light here; clear steps matter more.
+- If a question needs an idea from outside its pattern, say so honestly.
+- Tests cover the normal case, the smallest input, and each tricky case named in the video. Also compare the solution with a brute force on random small inputs in Python before filming.
+- **Drawings** for `diagram` scenes:
+  - Array: element `{"id":"a","kind":"array","x":0,"y":120,"cell":120,"index":true,"values":[1,3,4]}`. In each beat: `"arrays":{"a":{"at":{"left":0,"right":2},"window":[0,1],"tone":{"1":"good"},"values":[...]}}`. Pointers and the window slide from the last beat. `"vertical":true` draws a stack that grows upwards from `y`.
+  - Hash map: `{"id":"m","kind":"map","x":0,"y":80,"w":420,"label":"seen","items":[{"id":"m1","key":3,"value":"1"}]}`. Rows appear when their id is in `show`.
+  - Trees and graphs: nodes with `"round":true` and equal `w` and `h`; edges with `"kind":"line"` or `"arrow"`. `"tones":{"n2":"good"}` in a beat colours nodes and map rows.
+- Titles start with the question or pattern name, such as "Two Sum in Python: ...". The description says "Code in Python, Java and C++, with matching tests".
+- Shorts: the clue that gives the pattern away, the one picture that makes it click, and the common mistake.
 
 ## Writing skills in `.claude/skills`
 Use them as advisers. These rules and the facts of the lesson always win over a skill's advice.

@@ -1,52 +1,1754 @@
 [
-  {
-    "id": "001",
-    "concept": "Composition vs. Inheritance",
-    "example": "Notification system"
-  },
-  {
-    "id": "002",
-    "concept": "Program to an Interface",
-    "example": "Payment processor"
-  },
-  {
-    "id": "003",
-    "concept": "Single Responsibility",
-    "example": "Invoice that calculates, saves and prints"
-  },
-  {
-    "id": "004",
-    "concept": "Strategy Pattern",
-    "example": "Shipping cost calculator"
-  },
-  {
-    "id": "005",
-    "concept": "Factory Method",
-    "example": "Document exporter"
-  },
-  {
-    "id": "006",
-    "concept": "Observer Pattern",
-    "example": "Order status updates"
-  },
-  {
-    "id": "007",
-    "concept": "Decorator Pattern",
-    "example": "Coffee order pricing"
-  },
-  {
-    "id": "008",
-    "concept": "State Pattern",
-    "example": "Vending machine"
-  },
-  {
-    "id": "009",
-    "concept": "Dependency Injection",
-    "example": "Report service with a fake clock"
-  },
-  {
-    "id": "010",
-    "concept": "Putting It Together",
-    "example": "Parking lot"
-  }
+ {
+  "id": "001",
+  "concept": "Composition vs. Inheritance",
+  "example": "Notification system",
+  "series": "LLD"
+ },
+ {
+  "id": "002",
+  "concept": "Program to an Interface",
+  "example": "Payment processor",
+  "series": "LLD"
+ },
+ {
+  "id": "003",
+  "concept": "Single Responsibility",
+  "example": "Invoice that calculates, saves and prints",
+  "series": "LLD"
+ },
+ {
+  "id": "004",
+  "concept": "Strategy Pattern",
+  "example": "Shipping cost calculator",
+  "series": "LLD"
+ },
+ {
+  "id": "005",
+  "concept": "Factory Method",
+  "example": "Document exporter",
+  "series": "LLD"
+ },
+ {
+  "id": "006",
+  "concept": "Observer Pattern",
+  "example": "Order status updates",
+  "series": "LLD"
+ },
+ {
+  "id": "007",
+  "concept": "Decorator Pattern",
+  "example": "Coffee order pricing",
+  "series": "LLD"
+ },
+ {
+  "id": "008",
+  "concept": "State Pattern",
+  "example": "Vending machine",
+  "series": "LLD"
+ },
+ {
+  "id": "009",
+  "concept": "Dependency Injection",
+  "example": "Report service with a fake clock",
+  "series": "LLD"
+ },
+ {
+  "id": "010",
+  "concept": "Putting It Together",
+  "example": "Parking lot",
+  "series": "LLD"
+ },
+ {
+  "id": "011",
+  "series": "DSA",
+  "kind": "pattern",
+  "pattern": "Arrays and Hashing",
+  "concept": "Arrays and Hashing",
+  "questions": [
+   "Two Sum",
+   "Contains Duplicate",
+   "Valid Anagram",
+   "Ransom Note",
+   "Majority Element",
+   "Group Anagrams",
+   "Top K Frequent Elements",
+   "Valid Sudoku",
+   "Encode and Decode Strings",
+   "Longest Consecutive Sequence"
+  ]
+ },
+ {
+  "id": "012",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Arrays and Hashing",
+  "concept": "Two Sum",
+  "lists": 3
+ },
+ {
+  "id": "013",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Arrays and Hashing",
+  "concept": "Contains Duplicate",
+  "lists": 2
+ },
+ {
+  "id": "014",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Arrays and Hashing",
+  "concept": "Valid Anagram",
+  "lists": 3
+ },
+ {
+  "id": "015",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Arrays and Hashing",
+  "concept": "Ransom Note",
+  "lists": 2
+ },
+ {
+  "id": "016",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Arrays and Hashing",
+  "concept": "Majority Element",
+  "lists": 2
+ },
+ {
+  "id": "017",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Arrays and Hashing",
+  "concept": "Group Anagrams",
+  "lists": 3
+ },
+ {
+  "id": "018",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Arrays and Hashing",
+  "concept": "Top K Frequent Elements",
+  "lists": 1
+ },
+ {
+  "id": "019",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Arrays and Hashing",
+  "concept": "Valid Sudoku",
+  "lists": 2
+ },
+ {
+  "id": "020",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Arrays and Hashing",
+  "concept": "Encode and Decode Strings",
+  "lists": 2
+ },
+ {
+  "id": "021",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Arrays and Hashing",
+  "concept": "Longest Consecutive Sequence",
+  "lists": 3
+ },
+ {
+  "id": "022",
+  "series": "DSA",
+  "kind": "pattern",
+  "pattern": "Two Pointers",
+  "concept": "Two Pointers",
+  "questions": [
+   "Valid Palindrome",
+   "Move Zeroes",
+   "Merge Sorted Array",
+   "Remove Duplicates from Sorted Array",
+   "Squares of a Sorted Array",
+   "Two Sum II - Input Array Is Sorted",
+   "Sort Colors",
+   "3Sum",
+   "Container With Most Water",
+   "Trapping Rain Water"
+  ]
+ },
+ {
+  "id": "023",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Two Pointers",
+  "concept": "Valid Palindrome",
+  "lists": 3
+ },
+ {
+  "id": "024",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Two Pointers",
+  "concept": "Move Zeroes",
+  "lists": 1
+ },
+ {
+  "id": "025",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Two Pointers",
+  "concept": "Merge Sorted Array",
+  "lists": 1
+ },
+ {
+  "id": "026",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Two Pointers",
+  "concept": "Remove Duplicates from Sorted Array",
+  "lists": 1
+ },
+ {
+  "id": "027",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Two Pointers",
+  "concept": "Squares of a Sorted Array",
+  "lists": 1
+ },
+ {
+  "id": "028",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Two Pointers",
+  "concept": "Two Sum II - Input Array Is Sorted",
+  "lists": 1
+ },
+ {
+  "id": "029",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Two Pointers",
+  "concept": "Sort Colors",
+  "lists": 1
+ },
+ {
+  "id": "030",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Two Pointers",
+  "concept": "3Sum",
+  "lists": 3
+ },
+ {
+  "id": "031",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Two Pointers",
+  "concept": "Container With Most Water",
+  "lists": 3
+ },
+ {
+  "id": "032",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Two Pointers",
+  "concept": "Trapping Rain Water",
+  "lists": 2
+ },
+ {
+  "id": "033",
+  "series": "DSA",
+  "kind": "pattern",
+  "pattern": "Sliding Window",
+  "concept": "Sliding Window",
+  "questions": [
+   "Best Time to Buy and Sell Stock",
+   "Maximum Average Subarray I",
+   "Longest Substring Without Repeating Characters",
+   "Minimum Size Subarray Sum",
+   "Fruit Into Baskets",
+   "Max Consecutive Ones III",
+   "Longest Repeating Character Replacement",
+   "Find All Anagrams in a String",
+   "Minimum Window Substring",
+   "Sliding Window Maximum"
+  ]
+ },
+ {
+  "id": "034",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Sliding Window",
+  "concept": "Best Time to Buy and Sell Stock",
+  "lists": 3
+ },
+ {
+  "id": "035",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Sliding Window",
+  "concept": "Maximum Average Subarray I",
+  "lists": 0
+ },
+ {
+  "id": "036",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Sliding Window",
+  "concept": "Longest Substring Without Repeating Characters",
+  "lists": 3
+ },
+ {
+  "id": "037",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Sliding Window",
+  "concept": "Minimum Size Subarray Sum",
+  "lists": 1
+ },
+ {
+  "id": "038",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Sliding Window",
+  "concept": "Fruit Into Baskets",
+  "lists": 0
+ },
+ {
+  "id": "039",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Sliding Window",
+  "concept": "Max Consecutive Ones III",
+  "lists": 0
+ },
+ {
+  "id": "040",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Sliding Window",
+  "concept": "Longest Repeating Character Replacement",
+  "lists": 2
+ },
+ {
+  "id": "041",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Sliding Window",
+  "concept": "Find All Anagrams in a String",
+  "lists": 1
+ },
+ {
+  "id": "042",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Sliding Window",
+  "concept": "Minimum Window Substring",
+  "lists": 3
+ },
+ {
+  "id": "043",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Sliding Window",
+  "concept": "Sliding Window Maximum",
+  "lists": 1
+ },
+ {
+  "id": "044",
+  "series": "DSA",
+  "kind": "pattern",
+  "pattern": "Prefix Sum and Kadane",
+  "concept": "Prefix Sum and Kadane",
+  "questions": [
+   "Range Sum Query - Immutable",
+   "Find Pivot Index",
+   "Product of Array Except Self",
+   "Subarray Sum Equals K",
+   "Contiguous Array",
+   "Continuous Subarray Sum",
+   "Random Pick with Weight",
+   "Maximum Subarray",
+   "Maximum Sum Circular Subarray",
+   "Path Sum III"
+  ]
+ },
+ {
+  "id": "045",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Prefix Sum and Kadane",
+  "concept": "Range Sum Query - Immutable",
+  "lists": 0
+ },
+ {
+  "id": "046",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Prefix Sum and Kadane",
+  "concept": "Find Pivot Index",
+  "lists": 0
+ },
+ {
+  "id": "047",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Prefix Sum and Kadane",
+  "concept": "Product of Array Except Self",
+  "lists": 3
+ },
+ {
+  "id": "048",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Prefix Sum and Kadane",
+  "concept": "Subarray Sum Equals K",
+  "lists": 1
+ },
+ {
+  "id": "049",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Prefix Sum and Kadane",
+  "concept": "Contiguous Array",
+  "lists": 1
+ },
+ {
+  "id": "050",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Prefix Sum and Kadane",
+  "concept": "Continuous Subarray Sum",
+  "lists": 0
+ },
+ {
+  "id": "051",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Prefix Sum and Kadane",
+  "concept": "Random Pick with Weight",
+  "lists": 1
+ },
+ {
+  "id": "052",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Prefix Sum and Kadane",
+  "concept": "Maximum Subarray",
+  "lists": 3
+ },
+ {
+  "id": "053",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Prefix Sum and Kadane",
+  "concept": "Maximum Sum Circular Subarray",
+  "lists": 1
+ },
+ {
+  "id": "054",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Prefix Sum and Kadane",
+  "concept": "Path Sum III",
+  "lists": 1
+ },
+ {
+  "id": "055",
+  "series": "DSA",
+  "kind": "pattern",
+  "pattern": "Binary Search",
+  "concept": "Binary Search",
+  "questions": [
+   "Binary Search",
+   "First Bad Version",
+   "Search Insert Position",
+   "Search a 2D Matrix",
+   "Find First and Last Position of Element in Sorted Array",
+   "Find Minimum in Rotated Sorted Array",
+   "Search in Rotated Sorted Array",
+   "Find Peak Element",
+   "Koko Eating Bananas",
+   "Median of Two Sorted Arrays"
+  ]
+ },
+ {
+  "id": "056",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Binary Search",
+  "concept": "Binary Search",
+  "lists": 1
+ },
+ {
+  "id": "057",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Binary Search",
+  "concept": "First Bad Version",
+  "lists": 1
+ },
+ {
+  "id": "058",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Binary Search",
+  "concept": "Search Insert Position",
+  "lists": 1
+ },
+ {
+  "id": "059",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Binary Search",
+  "concept": "Search a 2D Matrix",
+  "lists": 2
+ },
+ {
+  "id": "060",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Binary Search",
+  "concept": "Find First and Last Position of Element in Sorted Array",
+  "lists": 1
+ },
+ {
+  "id": "061",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Binary Search",
+  "concept": "Find Minimum in Rotated Sorted Array",
+  "lists": 3
+ },
+ {
+  "id": "062",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Binary Search",
+  "concept": "Search in Rotated Sorted Array",
+  "lists": 3
+ },
+ {
+  "id": "063",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Binary Search",
+  "concept": "Find Peak Element",
+  "lists": 1
+ },
+ {
+  "id": "064",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Binary Search",
+  "concept": "Koko Eating Bananas",
+  "lists": 0
+ },
+ {
+  "id": "065",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Binary Search",
+  "concept": "Median of Two Sorted Arrays",
+  "lists": 2
+ },
+ {
+  "id": "066",
+  "series": "DSA",
+  "kind": "pattern",
+  "pattern": "Stacks",
+  "concept": "Stacks",
+  "questions": [
+   "Valid Parentheses",
+   "Implement Queue using Stacks",
+   "Min Stack",
+   "Evaluate Reverse Polish Notation",
+   "Daily Temperatures",
+   "Decode String",
+   "Asteroid Collision",
+   "Simplify Path",
+   "Basic Calculator II",
+   "Largest Rectangle in Histogram"
+  ]
+ },
+ {
+  "id": "067",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Stacks",
+  "concept": "Valid Parentheses",
+  "lists": 3
+ },
+ {
+  "id": "068",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Stacks",
+  "concept": "Implement Queue using Stacks",
+  "lists": 1
+ },
+ {
+  "id": "069",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Stacks",
+  "concept": "Min Stack",
+  "lists": 2
+ },
+ {
+  "id": "070",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Stacks",
+  "concept": "Evaluate Reverse Polish Notation",
+  "lists": 2
+ },
+ {
+  "id": "071",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Stacks",
+  "concept": "Daily Temperatures",
+  "lists": 1
+ },
+ {
+  "id": "072",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Stacks",
+  "concept": "Decode String",
+  "lists": 1
+ },
+ {
+  "id": "073",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Stacks",
+  "concept": "Asteroid Collision",
+  "lists": 1
+ },
+ {
+  "id": "074",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Stacks",
+  "concept": "Simplify Path",
+  "lists": 1
+ },
+ {
+  "id": "075",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Stacks",
+  "concept": "Basic Calculator II",
+  "lists": 1
+ },
+ {
+  "id": "076",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Stacks",
+  "concept": "Largest Rectangle in Histogram",
+  "lists": 1
+ },
+ {
+  "id": "077",
+  "series": "DSA",
+  "kind": "pattern",
+  "pattern": "Linked Lists",
+  "concept": "Linked Lists",
+  "questions": [
+   "Reverse Linked List",
+   "Merge Two Sorted Lists",
+   "Linked List Cycle",
+   "Middle of the Linked List",
+   "Remove Nth Node From End of List",
+   "Add Two Numbers",
+   "Reorder List",
+   "Copy List with Random Pointer",
+   "LRU Cache",
+   "Reverse Nodes in k-Group"
+  ]
+ },
+ {
+  "id": "078",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Linked Lists",
+  "concept": "Reverse Linked List",
+  "lists": 2
+ },
+ {
+  "id": "079",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Linked Lists",
+  "concept": "Merge Two Sorted Lists",
+  "lists": 3
+ },
+ {
+  "id": "080",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Linked Lists",
+  "concept": "Linked List Cycle",
+  "lists": 3
+ },
+ {
+  "id": "081",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Linked Lists",
+  "concept": "Middle of the Linked List",
+  "lists": 1
+ },
+ {
+  "id": "082",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Linked Lists",
+  "concept": "Remove Nth Node From End of List",
+  "lists": 3
+ },
+ {
+  "id": "083",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Linked Lists",
+  "concept": "Add Two Numbers",
+  "lists": 2
+ },
+ {
+  "id": "084",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Linked Lists",
+  "concept": "Reorder List",
+  "lists": 2
+ },
+ {
+  "id": "085",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Linked Lists",
+  "concept": "Copy List with Random Pointer",
+  "lists": 1
+ },
+ {
+  "id": "086",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Linked Lists",
+  "concept": "LRU Cache",
+  "lists": 2
+ },
+ {
+  "id": "087",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Linked Lists",
+  "concept": "Reverse Nodes in k-Group",
+  "lists": 2
+ },
+ {
+  "id": "088",
+  "series": "DSA",
+  "kind": "pattern",
+  "pattern": "Tree Depth-First Search",
+  "concept": "Tree Depth-First Search",
+  "questions": [
+   "Maximum Depth of Binary Tree",
+   "Invert Binary Tree",
+   "Same Tree",
+   "Symmetric Tree",
+   "Diameter of Binary Tree",
+   "Subtree of Another Tree",
+   "Lowest Common Ancestor of a Binary Tree",
+   "Construct Binary Tree from Preorder and Inorder Traversal",
+   "Binary Tree Maximum Path Sum",
+   "Serialize and Deserialize Binary Tree"
+  ]
+ },
+ {
+  "id": "089",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Tree Depth-First Search",
+  "concept": "Maximum Depth of Binary Tree",
+  "lists": 3
+ },
+ {
+  "id": "090",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Tree Depth-First Search",
+  "concept": "Invert Binary Tree",
+  "lists": 3
+ },
+ {
+  "id": "091",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Tree Depth-First Search",
+  "concept": "Same Tree",
+  "lists": 3
+ },
+ {
+  "id": "092",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Tree Depth-First Search",
+  "concept": "Symmetric Tree",
+  "lists": 2
+ },
+ {
+  "id": "093",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Tree Depth-First Search",
+  "concept": "Diameter of Binary Tree",
+  "lists": 1
+ },
+ {
+  "id": "094",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Tree Depth-First Search",
+  "concept": "Subtree of Another Tree",
+  "lists": 2
+ },
+ {
+  "id": "095",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Tree Depth-First Search",
+  "concept": "Lowest Common Ancestor of a Binary Tree",
+  "lists": 2
+ },
+ {
+  "id": "096",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Tree Depth-First Search",
+  "concept": "Construct Binary Tree from Preorder and Inorder Traversal",
+  "lists": 3
+ },
+ {
+  "id": "097",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Tree Depth-First Search",
+  "concept": "Binary Tree Maximum Path Sum",
+  "lists": 3
+ },
+ {
+  "id": "098",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Tree Depth-First Search",
+  "concept": "Serialize and Deserialize Binary Tree",
+  "lists": 2
+ },
+ {
+  "id": "099",
+  "series": "DSA",
+  "kind": "pattern",
+  "pattern": "Tree Levels and Binary Search Trees",
+  "concept": "Tree Levels and Binary Search Trees",
+  "questions": [
+   "Binary Tree Level Order Traversal",
+   "Average of Levels in Binary Tree",
+   "Binary Tree Right Side View",
+   "Binary Tree Zigzag Level Order Traversal",
+   "Convert Sorted Array to Binary Search Tree",
+   "Validate Binary Search Tree",
+   "Lowest Common Ancestor of a Binary Search Tree",
+   "Kth Smallest Element in a BST",
+   "Binary Search Tree Iterator",
+   "All Nodes Distance K in Binary Tree"
+  ]
+ },
+ {
+  "id": "100",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Tree Levels and Binary Search Trees",
+  "concept": "Binary Tree Level Order Traversal",
+  "lists": 3
+ },
+ {
+  "id": "101",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Tree Levels and Binary Search Trees",
+  "concept": "Average of Levels in Binary Tree",
+  "lists": 1
+ },
+ {
+  "id": "102",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Tree Levels and Binary Search Trees",
+  "concept": "Binary Tree Right Side View",
+  "lists": 2
+ },
+ {
+  "id": "103",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Tree Levels and Binary Search Trees",
+  "concept": "Binary Tree Zigzag Level Order Traversal",
+  "lists": 2
+ },
+ {
+  "id": "104",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Tree Levels and Binary Search Trees",
+  "concept": "Convert Sorted Array to Binary Search Tree",
+  "lists": 2
+ },
+ {
+  "id": "105",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Tree Levels and Binary Search Trees",
+  "concept": "Validate Binary Search Tree",
+  "lists": 3
+ },
+ {
+  "id": "106",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Tree Levels and Binary Search Trees",
+  "concept": "Lowest Common Ancestor of a Binary Search Tree",
+  "lists": 2
+ },
+ {
+  "id": "107",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Tree Levels and Binary Search Trees",
+  "concept": "Kth Smallest Element in a BST",
+  "lists": 3
+ },
+ {
+  "id": "108",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Tree Levels and Binary Search Trees",
+  "concept": "Binary Search Tree Iterator",
+  "lists": 1
+ },
+ {
+  "id": "109",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Tree Levels and Binary Search Trees",
+  "concept": "All Nodes Distance K in Binary Tree",
+  "lists": 1
+ },
+ {
+  "id": "110",
+  "series": "DSA",
+  "kind": "pattern",
+  "pattern": "Heaps",
+  "concept": "Heaps",
+  "questions": [
+   "Last Stone Weight",
+   "Kth Largest Element in an Array",
+   "K Closest Points to Origin",
+   "Top K Frequent Words",
+   "Task Scheduler",
+   "Find K Pairs with Smallest Sums",
+   "Merge k Sorted Lists",
+   "IPO",
+   "Smallest Range Covering Elements from K Lists",
+   "Find Median from Data Stream"
+  ]
+ },
+ {
+  "id": "111",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Heaps",
+  "concept": "Last Stone Weight",
+  "lists": 0
+ },
+ {
+  "id": "112",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Heaps",
+  "concept": "Kth Largest Element in an Array",
+  "lists": 2
+ },
+ {
+  "id": "113",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Heaps",
+  "concept": "K Closest Points to Origin",
+  "lists": 1
+ },
+ {
+  "id": "114",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Heaps",
+  "concept": "Top K Frequent Words",
+  "lists": 1
+ },
+ {
+  "id": "115",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Heaps",
+  "concept": "Task Scheduler",
+  "lists": 1
+ },
+ {
+  "id": "116",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Heaps",
+  "concept": "Find K Pairs with Smallest Sums",
+  "lists": 1
+ },
+ {
+  "id": "117",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Heaps",
+  "concept": "Merge k Sorted Lists",
+  "lists": 3
+ },
+ {
+  "id": "118",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Heaps",
+  "concept": "IPO",
+  "lists": 1
+ },
+ {
+  "id": "119",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Heaps",
+  "concept": "Smallest Range Covering Elements from K Lists",
+  "lists": 1
+ },
+ {
+  "id": "120",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Heaps",
+  "concept": "Find Median from Data Stream",
+  "lists": 3
+ },
+ {
+  "id": "121",
+  "series": "DSA",
+  "kind": "pattern",
+  "pattern": "Backtracking",
+  "concept": "Backtracking",
+  "questions": [
+   "Subsets",
+   "Permutations",
+   "Combinations",
+   "Combination Sum",
+   "Letter Combinations of a Phone Number",
+   "Generate Parentheses",
+   "Palindrome Partitioning",
+   "Word Search",
+   "N-Queens",
+   "Sudoku Solver"
+  ]
+ },
+ {
+  "id": "122",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Backtracking",
+  "concept": "Subsets",
+  "lists": 1
+ },
+ {
+  "id": "123",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Backtracking",
+  "concept": "Permutations",
+  "lists": 2
+ },
+ {
+  "id": "124",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Backtracking",
+  "concept": "Combinations",
+  "lists": 1
+ },
+ {
+  "id": "125",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Backtracking",
+  "concept": "Combination Sum",
+  "lists": 3
+ },
+ {
+  "id": "126",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Backtracking",
+  "concept": "Letter Combinations of a Phone Number",
+  "lists": 2
+ },
+ {
+  "id": "127",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Backtracking",
+  "concept": "Generate Parentheses",
+  "lists": 2
+ },
+ {
+  "id": "128",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Backtracking",
+  "concept": "Palindrome Partitioning",
+  "lists": 0
+ },
+ {
+  "id": "129",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Backtracking",
+  "concept": "Word Search",
+  "lists": 3
+ },
+ {
+  "id": "130",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Backtracking",
+  "concept": "N-Queens",
+  "lists": 1
+ },
+ {
+  "id": "131",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Backtracking",
+  "concept": "Sudoku Solver",
+  "lists": 1
+ },
+ {
+  "id": "132",
+  "series": "DSA",
+  "kind": "pattern",
+  "pattern": "Graphs",
+  "concept": "Graphs",
+  "questions": [
+   "Flood Fill",
+   "Number of Islands",
+   "Rotting Oranges",
+   "Clone Graph",
+   "Course Schedule",
+   "Course Schedule II",
+   "Number of Connected Components in an Undirected Graph",
+   "Graph Valid Tree",
+   "Pacific Atlantic Water Flow",
+   "Word Ladder",
+   "Alien Dictionary"
+  ]
+ },
+ {
+  "id": "133",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Graphs",
+  "concept": "Flood Fill",
+  "lists": 1
+ },
+ {
+  "id": "134",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Graphs",
+  "concept": "Number of Islands",
+  "lists": 3
+ },
+ {
+  "id": "135",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Graphs",
+  "concept": "Rotting Oranges",
+  "lists": 1
+ },
+ {
+  "id": "136",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Graphs",
+  "concept": "Clone Graph",
+  "lists": 3
+ },
+ {
+  "id": "137",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Graphs",
+  "concept": "Course Schedule",
+  "lists": 3
+ },
+ {
+  "id": "138",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Graphs",
+  "concept": "Course Schedule II",
+  "lists": 2
+ },
+ {
+  "id": "139",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Graphs",
+  "concept": "Number of Connected Components in an Undirected Graph",
+  "lists": 2
+ },
+ {
+  "id": "140",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Graphs",
+  "concept": "Graph Valid Tree",
+  "lists": 2
+ },
+ {
+  "id": "141",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Graphs",
+  "concept": "Pacific Atlantic Water Flow",
+  "lists": 2
+ },
+ {
+  "id": "142",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Graphs",
+  "concept": "Word Ladder",
+  "lists": 2
+ },
+ {
+  "id": "143",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Graphs",
+  "concept": "Alien Dictionary",
+  "lists": 2
+ },
+ {
+  "id": "144",
+  "series": "DSA",
+  "kind": "pattern",
+  "pattern": "Intervals and Greedy",
+  "concept": "Intervals and Greedy",
+  "questions": [
+   "Summary Ranges",
+   "Merge Intervals",
+   "Insert Interval",
+   "Meeting Rooms",
+   "Meeting Rooms II",
+   "Non-overlapping Intervals",
+   "Minimum Number of Arrows to Burst Balloons",
+   "Jump Game",
+   "Jump Game II",
+   "Gas Station"
+  ]
+ },
+ {
+  "id": "145",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Intervals and Greedy",
+  "concept": "Summary Ranges",
+  "lists": 1
+ },
+ {
+  "id": "146",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Intervals and Greedy",
+  "concept": "Merge Intervals",
+  "lists": 3
+ },
+ {
+  "id": "147",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Intervals and Greedy",
+  "concept": "Insert Interval",
+  "lists": 3
+ },
+ {
+  "id": "148",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Intervals and Greedy",
+  "concept": "Meeting Rooms",
+  "lists": 2
+ },
+ {
+  "id": "149",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Intervals and Greedy",
+  "concept": "Meeting Rooms II",
+  "lists": 2
+ },
+ {
+  "id": "150",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Intervals and Greedy",
+  "concept": "Non-overlapping Intervals",
+  "lists": 2
+ },
+ {
+  "id": "151",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Intervals and Greedy",
+  "concept": "Minimum Number of Arrows to Burst Balloons",
+  "lists": 1
+ },
+ {
+  "id": "152",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Intervals and Greedy",
+  "concept": "Jump Game",
+  "lists": 3
+ },
+ {
+  "id": "153",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Intervals and Greedy",
+  "concept": "Jump Game II",
+  "lists": 1
+ },
+ {
+  "id": "154",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Intervals and Greedy",
+  "concept": "Gas Station",
+  "lists": 2
+ },
+ {
+  "id": "155",
+  "series": "DSA",
+  "kind": "pattern",
+  "pattern": "One-Dimensional Dynamic Programming",
+  "concept": "One-Dimensional Dynamic Programming",
+  "questions": [
+   "Climbing Stairs",
+   "House Robber",
+   "House Robber II",
+   "Decode Ways",
+   "Coin Change",
+   "Combination Sum IV",
+   "Word Break",
+   "Maximum Product Subarray",
+   "Longest Increasing Subsequence",
+   "Partition Equal Subset Sum"
+  ]
+ },
+ {
+  "id": "156",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "One-Dimensional Dynamic Programming",
+  "concept": "Climbing Stairs",
+  "lists": 3
+ },
+ {
+  "id": "157",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "One-Dimensional Dynamic Programming",
+  "concept": "House Robber",
+  "lists": 3
+ },
+ {
+  "id": "158",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "One-Dimensional Dynamic Programming",
+  "concept": "House Robber II",
+  "lists": 1
+ },
+ {
+  "id": "159",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "One-Dimensional Dynamic Programming",
+  "concept": "Decode Ways",
+  "lists": 2
+ },
+ {
+  "id": "160",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "One-Dimensional Dynamic Programming",
+  "concept": "Coin Change",
+  "lists": 3
+ },
+ {
+  "id": "161",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "One-Dimensional Dynamic Programming",
+  "concept": "Combination Sum IV",
+  "lists": 1
+ },
+ {
+  "id": "162",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "One-Dimensional Dynamic Programming",
+  "concept": "Word Break",
+  "lists": 3
+ },
+ {
+  "id": "163",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "One-Dimensional Dynamic Programming",
+  "concept": "Maximum Product Subarray",
+  "lists": 2
+ },
+ {
+  "id": "164",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "One-Dimensional Dynamic Programming",
+  "concept": "Longest Increasing Subsequence",
+  "lists": 3
+ },
+ {
+  "id": "165",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "One-Dimensional Dynamic Programming",
+  "concept": "Partition Equal Subset Sum",
+  "lists": 1
+ },
+ {
+  "id": "166",
+  "series": "DSA",
+  "kind": "pattern",
+  "pattern": "Grid and String Dynamic Programming",
+  "concept": "Grid and String Dynamic Programming",
+  "questions": [
+   "Unique Paths",
+   "Minimum Path Sum",
+   "Triangle",
+   "Maximal Square",
+   "Longest Common Subsequence",
+   "Palindromic Substrings",
+   "Longest Palindromic Substring",
+   "Edit Distance",
+   "Interleaving String",
+   "Longest Increasing Path in a Matrix"
+  ]
+ },
+ {
+  "id": "167",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Grid and String Dynamic Programming",
+  "concept": "Unique Paths",
+  "lists": 2
+ },
+ {
+  "id": "168",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Grid and String Dynamic Programming",
+  "concept": "Minimum Path Sum",
+  "lists": 1
+ },
+ {
+  "id": "169",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Grid and String Dynamic Programming",
+  "concept": "Triangle",
+  "lists": 1
+ },
+ {
+  "id": "170",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Grid and String Dynamic Programming",
+  "concept": "Maximal Square",
+  "lists": 2
+ },
+ {
+  "id": "171",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Grid and String Dynamic Programming",
+  "concept": "Longest Common Subsequence",
+  "lists": 1
+ },
+ {
+  "id": "172",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Grid and String Dynamic Programming",
+  "concept": "Palindromic Substrings",
+  "lists": 1
+ },
+ {
+  "id": "173",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Grid and String Dynamic Programming",
+  "concept": "Longest Palindromic Substring",
+  "lists": 3
+ },
+ {
+  "id": "174",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Grid and String Dynamic Programming",
+  "concept": "Edit Distance",
+  "lists": 1
+ },
+ {
+  "id": "175",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Grid and String Dynamic Programming",
+  "concept": "Interleaving String",
+  "lists": 1
+ },
+ {
+  "id": "176",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Grid and String Dynamic Programming",
+  "concept": "Longest Increasing Path in a Matrix",
+  "lists": 1
+ },
+ {
+  "id": "177",
+  "series": "DSA",
+  "kind": "pattern",
+  "pattern": "Bit Manipulation",
+  "concept": "Bit Manipulation",
+  "questions": [
+   "Single Number",
+   "Number of 1 Bits",
+   "Counting Bits",
+   "Missing Number",
+   "Reverse Bits",
+   "Add Binary",
+   "Sum of Two Integers",
+   "Bitwise AND of Numbers Range",
+   "Single Number II",
+   "Find the Duplicate Number"
+  ]
+ },
+ {
+  "id": "178",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Bit Manipulation",
+  "concept": "Single Number",
+  "lists": 2
+ },
+ {
+  "id": "179",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Bit Manipulation",
+  "concept": "Number of 1 Bits",
+  "lists": 3
+ },
+ {
+  "id": "180",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Bit Manipulation",
+  "concept": "Counting Bits",
+  "lists": 2
+ },
+ {
+  "id": "181",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Bit Manipulation",
+  "concept": "Missing Number",
+  "lists": 2
+ },
+ {
+  "id": "182",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Bit Manipulation",
+  "concept": "Reverse Bits",
+  "lists": 3
+ },
+ {
+  "id": "183",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Bit Manipulation",
+  "concept": "Add Binary",
+  "lists": 2
+ },
+ {
+  "id": "184",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Bit Manipulation",
+  "concept": "Sum of Two Integers",
+  "lists": 1
+ },
+ {
+  "id": "185",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Bit Manipulation",
+  "concept": "Bitwise AND of Numbers Range",
+  "lists": 1
+ },
+ {
+  "id": "186",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Bit Manipulation",
+  "concept": "Single Number II",
+  "lists": 1
+ },
+ {
+  "id": "187",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Bit Manipulation",
+  "concept": "Find the Duplicate Number",
+  "lists": 1
+ },
+ {
+  "id": "188",
+  "series": "DSA",
+  "kind": "pattern",
+  "pattern": "Matrices and Tries",
+  "concept": "Matrices and Tries",
+  "questions": [
+   "Set Matrix Zeroes",
+   "Spiral Matrix",
+   "Rotate Image",
+   "Game of Life",
+   "01 Matrix",
+   "Implement Trie (Prefix Tree)",
+   "Design Add and Search Words Data Structure",
+   "Word Search II",
+   "Palindrome Pairs",
+   "Design In-Memory File System"
+  ]
+ },
+ {
+  "id": "189",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Matrices and Tries",
+  "concept": "Set Matrix Zeroes",
+  "lists": 3
+ },
+ {
+  "id": "190",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Matrices and Tries",
+  "concept": "Spiral Matrix",
+  "lists": 3
+ },
+ {
+  "id": "191",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Matrices and Tries",
+  "concept": "Rotate Image",
+  "lists": 3
+ },
+ {
+  "id": "192",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Matrices and Tries",
+  "concept": "Game of Life",
+  "lists": 1
+ },
+ {
+  "id": "193",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Matrices and Tries",
+  "concept": "01 Matrix",
+  "lists": 1
+ },
+ {
+  "id": "194",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Matrices and Tries",
+  "concept": "Implement Trie (Prefix Tree)",
+  "lists": 3
+ },
+ {
+  "id": "195",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Matrices and Tries",
+  "concept": "Design Add and Search Words Data Structure",
+  "lists": 3
+ },
+ {
+  "id": "196",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Matrices and Tries",
+  "concept": "Word Search II",
+  "lists": 3
+ },
+ {
+  "id": "197",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Matrices and Tries",
+  "concept": "Palindrome Pairs",
+  "lists": 1
+ },
+ {
+  "id": "198",
+  "series": "DSA",
+  "kind": "question",
+  "pattern": "Matrices and Tries",
+  "concept": "Design In-Memory File System",
+  "lists": 1
+ }
 ]
