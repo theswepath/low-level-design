@@ -1,66 +1,631 @@
 [
  {
   "id": "001",
+  "series": "LLD",
+  "kind": "foundation",
   "concept": "Composition vs. Inheritance",
-  "example": "Notification system",
-  "series": "LLD"
+  "example": "Notification system"
  },
  {
   "id": "002",
+  "series": "LLD",
+  "kind": "foundation",
   "concept": "Program to an Interface",
-  "example": "Payment processor",
-  "series": "LLD"
+  "example": "Payment processor"
  },
  {
   "id": "003",
+  "series": "LLD",
+  "kind": "foundation",
   "concept": "Single Responsibility",
-  "example": "Invoice that calculates, saves and prints",
-  "series": "LLD"
+  "example": "Invoice that calculates, saves and prints"
  },
  {
   "id": "004",
-  "concept": "Strategy Pattern",
-  "example": "Shipping cost calculator",
-  "series": "LLD"
+  "series": "LLD",
+  "kind": "foundation",
+  "concept": "Open/Closed Principle",
+  "example": "Discounts in an online shop"
  },
  {
   "id": "005",
-  "concept": "Factory Method",
-  "example": "Document exporter",
-  "series": "LLD"
+  "series": "LLD",
+  "kind": "foundation",
+  "concept": "Liskov Substitution",
+  "example": "Refundable and non-refundable tickets"
  },
  {
   "id": "006",
-  "concept": "Observer Pattern",
-  "example": "Order status updates",
-  "series": "LLD"
+  "series": "LLD",
+  "kind": "foundation",
+  "concept": "Interface Segregation",
+  "example": "Office printer, scanner and fax"
  },
  {
   "id": "007",
-  "concept": "Decorator Pattern",
-  "example": "Coffee order pricing",
-  "series": "LLD"
+  "series": "LLD",
+  "kind": "foundation",
+  "concept": "Dependency Injection",
+  "example": "Report service with a fake clock"
  },
  {
   "id": "008",
-  "concept": "State Pattern",
-  "example": "Vending machine",
-  "series": "LLD"
+  "series": "LLD",
+  "kind": "foundation",
+  "concept": "Encapsulation and Valid Objects",
+  "example": "Bank account that can't go wrong"
  },
  {
   "id": "009",
-  "concept": "Dependency Injection",
-  "example": "Report service with a fake clock",
-  "series": "LLD"
+  "series": "LLD",
+  "kind": "foundation",
+  "concept": "Reading a Class Diagram",
+  "example": "Library card, book and loan"
  },
  {
   "id": "010",
-  "concept": "Putting It Together",
-  "example": "Parking lot",
-  "series": "LLD"
+  "series": "LLD",
+  "kind": "pattern",
+  "concept": "Strategy Pattern",
+  "example": "Shipping cost calculator",
+  "asked": "very common"
  },
  {
   "id": "011",
+  "series": "LLD",
+  "kind": "pattern",
+  "concept": "Factory Method",
+  "example": "Document exporter",
+  "asked": "very common"
+ },
+ {
+  "id": "012",
+  "series": "LLD",
+  "kind": "pattern",
+  "concept": "Observer Pattern",
+  "example": "Order status updates",
+  "asked": "very common"
+ },
+ {
+  "id": "013",
+  "series": "LLD",
+  "kind": "pattern",
+  "concept": "State Pattern",
+  "example": "Music player",
+  "asked": "common"
+ },
+ {
+  "id": "014",
+  "series": "LLD",
+  "kind": "pattern",
+  "concept": "Singleton Pattern, and Why to Avoid It",
+  "example": "App settings",
+  "asked": "very common"
+ },
+ {
+  "id": "015",
+  "series": "LLD",
+  "kind": "pattern",
+  "concept": "Decorator Pattern",
+  "example": "Gift options on an online order",
+  "asked": "common"
+ },
+ {
+  "id": "016",
+  "series": "LLD",
+  "kind": "pattern",
+  "concept": "Builder Pattern",
+  "example": "Travel booking with many options",
+  "asked": "common"
+ },
+ {
+  "id": "017",
+  "series": "LLD",
+  "kind": "pattern",
+  "concept": "Adapter Pattern",
+  "example": "Old payment system behind a new interface",
+  "asked": "common"
+ },
+ {
+  "id": "018",
+  "series": "LLD",
+  "kind": "pattern",
+  "concept": "Command Pattern",
+  "example": "Smart home remote with undo",
+  "asked": "common"
+ },
+ {
+  "id": "019",
+  "series": "LLD",
+  "kind": "pattern",
+  "concept": "Composite Pattern",
+  "example": "Folders and files",
+  "asked": "common"
+ },
+ {
+  "id": "020",
+  "series": "LLD",
+  "kind": "pattern",
+  "concept": "Template Method",
+  "example": "Import a file: CSV or JSON",
+  "asked": "occasional"
+ },
+ {
+  "id": "021",
+  "series": "LLD",
+  "kind": "pattern",
+  "concept": "Facade Pattern",
+  "example": "One button for movie night",
+  "asked": "occasional"
+ },
+ {
+  "id": "022",
+  "series": "LLD",
+  "kind": "pattern",
+  "concept": "Proxy Pattern",
+  "example": "Slow photo loader with a cache",
+  "asked": "occasional"
+ },
+ {
+  "id": "023",
+  "series": "LLD",
+  "kind": "pattern",
+  "concept": "Chain of Responsibility",
+  "example": "Expense approval",
+  "asked": "occasional"
+ },
+ {
+  "id": "024",
+  "series": "LLD",
+  "kind": "pattern",
+  "concept": "Abstract Factory",
+  "example": "Light and dark app themes",
+  "asked": "extra"
+ },
+ {
+  "id": "025",
+  "series": "LLD",
+  "kind": "pattern",
+  "concept": "Prototype Pattern",
+  "example": "Copying a game level",
+  "asked": "occasional"
+ },
+ {
+  "id": "026",
+  "series": "LLD",
+  "kind": "pattern",
+  "concept": "Strategy, State or Command?",
+  "example": "Choosing the right pattern",
+  "asked": "extra"
+ },
+ {
+  "id": "027",
+  "series": "LLD",
+  "kind": "pattern",
+  "concept": "Five Patterns Interviewers Rarely Ask",
+  "example": "Visitor, Mediator, Memento, Bridge and Flyweight",
+  "asked": "rare"
+ },
+ {
+  "id": "028",
+  "series": "LLD",
+  "kind": "concurrency",
+  "concept": "Race Conditions and Locks",
+  "example": "Two people buy the last ticket"
+ },
+ {
+  "id": "029",
+  "series": "LLD",
+  "kind": "concurrency",
+  "concept": "Producer and Consumer",
+  "example": "Restaurant kitchen orders"
+ },
+ {
+  "id": "030",
+  "series": "LLD",
+  "kind": "concurrency",
+  "concept": "Avoiding Deadlock",
+  "example": "Money transfers between two accounts"
+ },
+ {
+  "id": "031",
+  "series": "LLD",
+  "kind": "interview-method",
+  "concept": "How to Answer a Low-Level Design Interview",
+  "example": "Movie ticket kiosk, minute by minute"
+ },
+ {
+  "id": "032",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Parking Lot",
+  "example": "spots, tickets and fees",
+  "part": 1,
+  "parts": 2,
+  "lists": 5
+ },
+ {
+  "id": "033",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Parking Lot",
+  "example": "two cars, one spot",
+  "part": 2,
+  "parts": 2,
+  "lists": 5
+ },
+ {
+  "id": "034",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Tic-Tac-Toe",
+  "example": "Tic-Tac-Toe",
+  "part": 1,
+  "parts": 1,
+  "lists": 3
+ },
+ {
+  "id": "035",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Vending Machine",
+  "example": "Vending Machine",
+  "part": 1,
+  "parts": 1,
+  "lists": 4
+ },
+ {
+  "id": "036",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "LRU Cache",
+  "example": "LRU Cache",
+  "part": 1,
+  "parts": 1,
+  "lists": 5
+ },
+ {
+  "id": "037",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Elevator System",
+  "example": "requests and states",
+  "part": 1,
+  "parts": 2,
+  "lists": 5
+ },
+ {
+  "id": "038",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Elevator System",
+  "example": "choosing between several lifts",
+  "part": 2,
+  "parts": 2,
+  "lists": 5
+ },
+ {
+  "id": "039",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Splitwise",
+  "example": "splitting a bill",
+  "part": 1,
+  "parts": 2,
+  "lists": 4
+ },
+ {
+  "id": "040",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Splitwise",
+  "example": "settling up with fewer payments",
+  "part": 2,
+  "parts": 2,
+  "lists": 4
+ },
+ {
+  "id": "041",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Snake and Ladder",
+  "example": "Snake and Ladder",
+  "part": 1,
+  "parts": 1,
+  "lists": 4
+ },
+ {
+  "id": "042",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Logging Framework",
+  "example": "Logging Framework",
+  "part": 1,
+  "parts": 1,
+  "lists": 3
+ },
+ {
+  "id": "043",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Library Management System",
+  "example": "books, copies and loans",
+  "part": 1,
+  "parts": 2,
+  "lists": 5
+ },
+ {
+  "id": "044",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Library Management System",
+  "example": "holds and late fees",
+  "part": 2,
+  "parts": 2,
+  "lists": 5
+ },
+ {
+  "id": "045",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Movie Ticket Booking",
+  "example": "shows and seats",
+  "part": 1,
+  "parts": 2,
+  "lists": 4
+ },
+ {
+  "id": "046",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Movie Ticket Booking",
+  "example": "holding a seat without double booking",
+  "part": 2,
+  "parts": 2,
+  "lists": 4
+ },
+ {
+  "id": "047",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Rate Limiter",
+  "example": "fixed and sliding windows",
+  "part": 1,
+  "parts": 2,
+  "lists": 3
+ },
+ {
+  "id": "048",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Rate Limiter",
+  "example": "token bucket and many threads",
+  "part": 2,
+  "parts": 2,
+  "lists": 3
+ },
+ {
+  "id": "049",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Food Delivery",
+  "example": "restaurants, carts and orders",
+  "part": 1,
+  "parts": 2,
+  "lists": 5
+ },
+ {
+  "id": "050",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Food Delivery",
+  "example": "order states and delivery matching",
+  "part": 2,
+  "parts": 2,
+  "lists": 5
+ },
+ {
+  "id": "051",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Chess Game",
+  "example": "board and piece moves",
+  "part": 1,
+  "parts": 2,
+  "lists": 5
+ },
+ {
+  "id": "052",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Chess Game",
+  "example": "check, turns and undo",
+  "part": 2,
+  "parts": 2,
+  "lists": 5
+ },
+ {
+  "id": "053",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Publish-Subscribe System",
+  "example": "topics and subscribers",
+  "part": 1,
+  "parts": 2,
+  "lists": 4
+ },
+ {
+  "id": "054",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Publish-Subscribe System",
+  "example": "slow subscribers and retries",
+  "part": 2,
+  "parts": 2,
+  "lists": 4
+ },
+ {
+  "id": "055",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Car Rental System",
+  "example": "Car Rental System",
+  "part": 1,
+  "parts": 1,
+  "lists": 4
+ },
+ {
+  "id": "056",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "ATM",
+  "example": "ATM",
+  "part": 1,
+  "parts": 1,
+  "lists": 3
+ },
+ {
+  "id": "057",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Meeting Room Scheduler",
+  "example": "Meeting Room Scheduler",
+  "part": 1,
+  "parts": 1,
+  "lists": 3
+ },
+ {
+  "id": "058",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Hotel Booking",
+  "example": "Hotel Booking",
+  "part": 1,
+  "parts": 1,
+  "lists": 3
+ },
+ {
+  "id": "059",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Stock Trading System",
+  "example": "orders and accounts",
+  "part": 1,
+  "parts": 2,
+  "lists": 4
+ },
+ {
+  "id": "060",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Stock Trading System",
+  "example": "matching buyers with sellers",
+  "part": 2,
+  "parts": 2,
+  "lists": 4
+ },
+ {
+  "id": "061",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "In-Memory File System",
+  "example": "files, folders and paths",
+  "part": 1,
+  "parts": 2,
+  "lists": 2
+ },
+ {
+  "id": "062",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "In-Memory File System",
+  "example": "search with filters",
+  "part": 2,
+  "parts": 2,
+  "lists": 2
+ },
+ {
+  "id": "063",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Ride-Sharing App",
+  "example": "riders, drivers and trips",
+  "part": 1,
+  "parts": 2,
+  "lists": 2
+ },
+ {
+  "id": "064",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Ride-Sharing App",
+  "example": "matching and prices",
+  "part": 2,
+  "parts": 2,
+  "lists": 2
+ },
+ {
+  "id": "065",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Text Editor with Undo",
+  "example": "Text Editor with Undo",
+  "part": 1,
+  "parts": 1,
+  "lists": 2
+ },
+ {
+  "id": "066",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Leaderboard",
+  "example": "Leaderboard",
+  "part": 1,
+  "parts": 1,
+  "lists": 2
+ },
+ {
+  "id": "067",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Hit Counter",
+  "example": "Hit Counter",
+  "part": 1,
+  "parts": 1,
+  "lists": 2
+ },
+ {
+  "id": "068",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Online Auction",
+  "example": "Online Auction",
+  "part": 1,
+  "parts": 1,
+  "lists": 2
+ },
+ {
+  "id": "069",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Task Manager",
+  "example": "Task Manager",
+  "part": 1,
+  "parts": 1,
+  "lists": 2
+ },
+ {
+  "id": "070",
+  "series": "LLD",
+  "kind": "interview",
+  "concept": "Pizza Pricing",
+  "example": "Pizza Pricing",
+  "part": 1,
+  "parts": 1,
+  "lists": 1
+ },
+ {
+  "id": "071",
   "series": "DSA",
   "kind": "pattern",
   "pattern": "Arrays and Hashing",
@@ -79,7 +644,7 @@
   ]
  },
  {
-  "id": "012",
+  "id": "072",
   "series": "DSA",
   "kind": "question",
   "pattern": "Arrays and Hashing",
@@ -87,7 +652,7 @@
   "lists": 3
  },
  {
-  "id": "013",
+  "id": "073",
   "series": "DSA",
   "kind": "question",
   "pattern": "Arrays and Hashing",
@@ -95,7 +660,7 @@
   "lists": 2
  },
  {
-  "id": "014",
+  "id": "074",
   "series": "DSA",
   "kind": "question",
   "pattern": "Arrays and Hashing",
@@ -103,7 +668,7 @@
   "lists": 3
  },
  {
-  "id": "015",
+  "id": "075",
   "series": "DSA",
   "kind": "question",
   "pattern": "Arrays and Hashing",
@@ -111,7 +676,7 @@
   "lists": 2
  },
  {
-  "id": "016",
+  "id": "076",
   "series": "DSA",
   "kind": "question",
   "pattern": "Arrays and Hashing",
@@ -119,7 +684,7 @@
   "lists": 2
  },
  {
-  "id": "017",
+  "id": "077",
   "series": "DSA",
   "kind": "question",
   "pattern": "Arrays and Hashing",
@@ -127,7 +692,7 @@
   "lists": 3
  },
  {
-  "id": "018",
+  "id": "078",
   "series": "DSA",
   "kind": "question",
   "pattern": "Arrays and Hashing",
@@ -135,7 +700,7 @@
   "lists": 1
  },
  {
-  "id": "019",
+  "id": "079",
   "series": "DSA",
   "kind": "question",
   "pattern": "Arrays and Hashing",
@@ -143,7 +708,7 @@
   "lists": 2
  },
  {
-  "id": "020",
+  "id": "080",
   "series": "DSA",
   "kind": "question",
   "pattern": "Arrays and Hashing",
@@ -151,7 +716,7 @@
   "lists": 2
  },
  {
-  "id": "021",
+  "id": "081",
   "series": "DSA",
   "kind": "question",
   "pattern": "Arrays and Hashing",
@@ -159,7 +724,7 @@
   "lists": 3
  },
  {
-  "id": "022",
+  "id": "082",
   "series": "DSA",
   "kind": "pattern",
   "pattern": "Two Pointers",
@@ -178,7 +743,7 @@
   ]
  },
  {
-  "id": "023",
+  "id": "083",
   "series": "DSA",
   "kind": "question",
   "pattern": "Two Pointers",
@@ -186,7 +751,7 @@
   "lists": 3
  },
  {
-  "id": "024",
+  "id": "084",
   "series": "DSA",
   "kind": "question",
   "pattern": "Two Pointers",
@@ -194,7 +759,7 @@
   "lists": 1
  },
  {
-  "id": "025",
+  "id": "085",
   "series": "DSA",
   "kind": "question",
   "pattern": "Two Pointers",
@@ -202,7 +767,7 @@
   "lists": 1
  },
  {
-  "id": "026",
+  "id": "086",
   "series": "DSA",
   "kind": "question",
   "pattern": "Two Pointers",
@@ -210,7 +775,7 @@
   "lists": 1
  },
  {
-  "id": "027",
+  "id": "087",
   "series": "DSA",
   "kind": "question",
   "pattern": "Two Pointers",
@@ -218,7 +783,7 @@
   "lists": 1
  },
  {
-  "id": "028",
+  "id": "088",
   "series": "DSA",
   "kind": "question",
   "pattern": "Two Pointers",
@@ -226,7 +791,7 @@
   "lists": 1
  },
  {
-  "id": "029",
+  "id": "089",
   "series": "DSA",
   "kind": "question",
   "pattern": "Two Pointers",
@@ -234,7 +799,7 @@
   "lists": 1
  },
  {
-  "id": "030",
+  "id": "090",
   "series": "DSA",
   "kind": "question",
   "pattern": "Two Pointers",
@@ -242,7 +807,7 @@
   "lists": 3
  },
  {
-  "id": "031",
+  "id": "091",
   "series": "DSA",
   "kind": "question",
   "pattern": "Two Pointers",
@@ -250,7 +815,7 @@
   "lists": 3
  },
  {
-  "id": "032",
+  "id": "092",
   "series": "DSA",
   "kind": "question",
   "pattern": "Two Pointers",
@@ -258,7 +823,7 @@
   "lists": 2
  },
  {
-  "id": "033",
+  "id": "093",
   "series": "DSA",
   "kind": "pattern",
   "pattern": "Sliding Window",
@@ -277,7 +842,7 @@
   ]
  },
  {
-  "id": "034",
+  "id": "094",
   "series": "DSA",
   "kind": "question",
   "pattern": "Sliding Window",
@@ -285,7 +850,7 @@
   "lists": 3
  },
  {
-  "id": "035",
+  "id": "095",
   "series": "DSA",
   "kind": "question",
   "pattern": "Sliding Window",
@@ -293,7 +858,7 @@
   "lists": 0
  },
  {
-  "id": "036",
+  "id": "096",
   "series": "DSA",
   "kind": "question",
   "pattern": "Sliding Window",
@@ -301,7 +866,7 @@
   "lists": 3
  },
  {
-  "id": "037",
+  "id": "097",
   "series": "DSA",
   "kind": "question",
   "pattern": "Sliding Window",
@@ -309,7 +874,7 @@
   "lists": 1
  },
  {
-  "id": "038",
+  "id": "098",
   "series": "DSA",
   "kind": "question",
   "pattern": "Sliding Window",
@@ -317,7 +882,7 @@
   "lists": 0
  },
  {
-  "id": "039",
+  "id": "099",
   "series": "DSA",
   "kind": "question",
   "pattern": "Sliding Window",
@@ -325,7 +890,7 @@
   "lists": 0
  },
  {
-  "id": "040",
+  "id": "100",
   "series": "DSA",
   "kind": "question",
   "pattern": "Sliding Window",
@@ -333,7 +898,7 @@
   "lists": 2
  },
  {
-  "id": "041",
+  "id": "101",
   "series": "DSA",
   "kind": "question",
   "pattern": "Sliding Window",
@@ -341,7 +906,7 @@
   "lists": 1
  },
  {
-  "id": "042",
+  "id": "102",
   "series": "DSA",
   "kind": "question",
   "pattern": "Sliding Window",
@@ -349,7 +914,7 @@
   "lists": 3
  },
  {
-  "id": "043",
+  "id": "103",
   "series": "DSA",
   "kind": "question",
   "pattern": "Sliding Window",
@@ -357,7 +922,7 @@
   "lists": 1
  },
  {
-  "id": "044",
+  "id": "104",
   "series": "DSA",
   "kind": "pattern",
   "pattern": "Prefix Sum and Kadane",
@@ -376,7 +941,7 @@
   ]
  },
  {
-  "id": "045",
+  "id": "105",
   "series": "DSA",
   "kind": "question",
   "pattern": "Prefix Sum and Kadane",
@@ -384,7 +949,7 @@
   "lists": 0
  },
  {
-  "id": "046",
+  "id": "106",
   "series": "DSA",
   "kind": "question",
   "pattern": "Prefix Sum and Kadane",
@@ -392,7 +957,7 @@
   "lists": 0
  },
  {
-  "id": "047",
+  "id": "107",
   "series": "DSA",
   "kind": "question",
   "pattern": "Prefix Sum and Kadane",
@@ -400,7 +965,7 @@
   "lists": 3
  },
  {
-  "id": "048",
+  "id": "108",
   "series": "DSA",
   "kind": "question",
   "pattern": "Prefix Sum and Kadane",
@@ -408,7 +973,7 @@
   "lists": 1
  },
  {
-  "id": "049",
+  "id": "109",
   "series": "DSA",
   "kind": "question",
   "pattern": "Prefix Sum and Kadane",
@@ -416,7 +981,7 @@
   "lists": 1
  },
  {
-  "id": "050",
+  "id": "110",
   "series": "DSA",
   "kind": "question",
   "pattern": "Prefix Sum and Kadane",
@@ -424,7 +989,7 @@
   "lists": 0
  },
  {
-  "id": "051",
+  "id": "111",
   "series": "DSA",
   "kind": "question",
   "pattern": "Prefix Sum and Kadane",
@@ -432,7 +997,7 @@
   "lists": 1
  },
  {
-  "id": "052",
+  "id": "112",
   "series": "DSA",
   "kind": "question",
   "pattern": "Prefix Sum and Kadane",
@@ -440,7 +1005,7 @@
   "lists": 3
  },
  {
-  "id": "053",
+  "id": "113",
   "series": "DSA",
   "kind": "question",
   "pattern": "Prefix Sum and Kadane",
@@ -448,7 +1013,7 @@
   "lists": 1
  },
  {
-  "id": "054",
+  "id": "114",
   "series": "DSA",
   "kind": "question",
   "pattern": "Prefix Sum and Kadane",
@@ -456,7 +1021,7 @@
   "lists": 1
  },
  {
-  "id": "055",
+  "id": "115",
   "series": "DSA",
   "kind": "pattern",
   "pattern": "Binary Search",
@@ -475,7 +1040,7 @@
   ]
  },
  {
-  "id": "056",
+  "id": "116",
   "series": "DSA",
   "kind": "question",
   "pattern": "Binary Search",
@@ -483,7 +1048,7 @@
   "lists": 1
  },
  {
-  "id": "057",
+  "id": "117",
   "series": "DSA",
   "kind": "question",
   "pattern": "Binary Search",
@@ -491,7 +1056,7 @@
   "lists": 1
  },
  {
-  "id": "058",
+  "id": "118",
   "series": "DSA",
   "kind": "question",
   "pattern": "Binary Search",
@@ -499,7 +1064,7 @@
   "lists": 1
  },
  {
-  "id": "059",
+  "id": "119",
   "series": "DSA",
   "kind": "question",
   "pattern": "Binary Search",
@@ -507,7 +1072,7 @@
   "lists": 2
  },
  {
-  "id": "060",
+  "id": "120",
   "series": "DSA",
   "kind": "question",
   "pattern": "Binary Search",
@@ -515,7 +1080,7 @@
   "lists": 1
  },
  {
-  "id": "061",
+  "id": "121",
   "series": "DSA",
   "kind": "question",
   "pattern": "Binary Search",
@@ -523,7 +1088,7 @@
   "lists": 3
  },
  {
-  "id": "062",
+  "id": "122",
   "series": "DSA",
   "kind": "question",
   "pattern": "Binary Search",
@@ -531,7 +1096,7 @@
   "lists": 3
  },
  {
-  "id": "063",
+  "id": "123",
   "series": "DSA",
   "kind": "question",
   "pattern": "Binary Search",
@@ -539,7 +1104,7 @@
   "lists": 1
  },
  {
-  "id": "064",
+  "id": "124",
   "series": "DSA",
   "kind": "question",
   "pattern": "Binary Search",
@@ -547,7 +1112,7 @@
   "lists": 0
  },
  {
-  "id": "065",
+  "id": "125",
   "series": "DSA",
   "kind": "question",
   "pattern": "Binary Search",
@@ -555,7 +1120,7 @@
   "lists": 2
  },
  {
-  "id": "066",
+  "id": "126",
   "series": "DSA",
   "kind": "pattern",
   "pattern": "Stacks",
@@ -574,7 +1139,7 @@
   ]
  },
  {
-  "id": "067",
+  "id": "127",
   "series": "DSA",
   "kind": "question",
   "pattern": "Stacks",
@@ -582,7 +1147,7 @@
   "lists": 3
  },
  {
-  "id": "068",
+  "id": "128",
   "series": "DSA",
   "kind": "question",
   "pattern": "Stacks",
@@ -590,7 +1155,7 @@
   "lists": 1
  },
  {
-  "id": "069",
+  "id": "129",
   "series": "DSA",
   "kind": "question",
   "pattern": "Stacks",
@@ -598,7 +1163,7 @@
   "lists": 2
  },
  {
-  "id": "070",
+  "id": "130",
   "series": "DSA",
   "kind": "question",
   "pattern": "Stacks",
@@ -606,7 +1171,7 @@
   "lists": 2
  },
  {
-  "id": "071",
+  "id": "131",
   "series": "DSA",
   "kind": "question",
   "pattern": "Stacks",
@@ -614,7 +1179,7 @@
   "lists": 1
  },
  {
-  "id": "072",
+  "id": "132",
   "series": "DSA",
   "kind": "question",
   "pattern": "Stacks",
@@ -622,7 +1187,7 @@
   "lists": 1
  },
  {
-  "id": "073",
+  "id": "133",
   "series": "DSA",
   "kind": "question",
   "pattern": "Stacks",
@@ -630,7 +1195,7 @@
   "lists": 1
  },
  {
-  "id": "074",
+  "id": "134",
   "series": "DSA",
   "kind": "question",
   "pattern": "Stacks",
@@ -638,7 +1203,7 @@
   "lists": 1
  },
  {
-  "id": "075",
+  "id": "135",
   "series": "DSA",
   "kind": "question",
   "pattern": "Stacks",
@@ -646,7 +1211,7 @@
   "lists": 1
  },
  {
-  "id": "076",
+  "id": "136",
   "series": "DSA",
   "kind": "question",
   "pattern": "Stacks",
@@ -654,7 +1219,7 @@
   "lists": 1
  },
  {
-  "id": "077",
+  "id": "137",
   "series": "DSA",
   "kind": "pattern",
   "pattern": "Linked Lists",
@@ -673,7 +1238,7 @@
   ]
  },
  {
-  "id": "078",
+  "id": "138",
   "series": "DSA",
   "kind": "question",
   "pattern": "Linked Lists",
@@ -681,7 +1246,7 @@
   "lists": 2
  },
  {
-  "id": "079",
+  "id": "139",
   "series": "DSA",
   "kind": "question",
   "pattern": "Linked Lists",
@@ -689,7 +1254,7 @@
   "lists": 3
  },
  {
-  "id": "080",
+  "id": "140",
   "series": "DSA",
   "kind": "question",
   "pattern": "Linked Lists",
@@ -697,7 +1262,7 @@
   "lists": 3
  },
  {
-  "id": "081",
+  "id": "141",
   "series": "DSA",
   "kind": "question",
   "pattern": "Linked Lists",
@@ -705,7 +1270,7 @@
   "lists": 1
  },
  {
-  "id": "082",
+  "id": "142",
   "series": "DSA",
   "kind": "question",
   "pattern": "Linked Lists",
@@ -713,7 +1278,7 @@
   "lists": 3
  },
  {
-  "id": "083",
+  "id": "143",
   "series": "DSA",
   "kind": "question",
   "pattern": "Linked Lists",
@@ -721,7 +1286,7 @@
   "lists": 2
  },
  {
-  "id": "084",
+  "id": "144",
   "series": "DSA",
   "kind": "question",
   "pattern": "Linked Lists",
@@ -729,7 +1294,7 @@
   "lists": 2
  },
  {
-  "id": "085",
+  "id": "145",
   "series": "DSA",
   "kind": "question",
   "pattern": "Linked Lists",
@@ -737,7 +1302,7 @@
   "lists": 1
  },
  {
-  "id": "086",
+  "id": "146",
   "series": "DSA",
   "kind": "question",
   "pattern": "Linked Lists",
@@ -745,7 +1310,7 @@
   "lists": 2
  },
  {
-  "id": "087",
+  "id": "147",
   "series": "DSA",
   "kind": "question",
   "pattern": "Linked Lists",
@@ -753,7 +1318,7 @@
   "lists": 2
  },
  {
-  "id": "088",
+  "id": "148",
   "series": "DSA",
   "kind": "pattern",
   "pattern": "Tree Depth-First Search",
@@ -772,7 +1337,7 @@
   ]
  },
  {
-  "id": "089",
+  "id": "149",
   "series": "DSA",
   "kind": "question",
   "pattern": "Tree Depth-First Search",
@@ -780,7 +1345,7 @@
   "lists": 3
  },
  {
-  "id": "090",
+  "id": "150",
   "series": "DSA",
   "kind": "question",
   "pattern": "Tree Depth-First Search",
@@ -788,7 +1353,7 @@
   "lists": 3
  },
  {
-  "id": "091",
+  "id": "151",
   "series": "DSA",
   "kind": "question",
   "pattern": "Tree Depth-First Search",
@@ -796,7 +1361,7 @@
   "lists": 3
  },
  {
-  "id": "092",
+  "id": "152",
   "series": "DSA",
   "kind": "question",
   "pattern": "Tree Depth-First Search",
@@ -804,7 +1369,7 @@
   "lists": 2
  },
  {
-  "id": "093",
+  "id": "153",
   "series": "DSA",
   "kind": "question",
   "pattern": "Tree Depth-First Search",
@@ -812,7 +1377,7 @@
   "lists": 1
  },
  {
-  "id": "094",
+  "id": "154",
   "series": "DSA",
   "kind": "question",
   "pattern": "Tree Depth-First Search",
@@ -820,7 +1385,7 @@
   "lists": 2
  },
  {
-  "id": "095",
+  "id": "155",
   "series": "DSA",
   "kind": "question",
   "pattern": "Tree Depth-First Search",
@@ -828,7 +1393,7 @@
   "lists": 2
  },
  {
-  "id": "096",
+  "id": "156",
   "series": "DSA",
   "kind": "question",
   "pattern": "Tree Depth-First Search",
@@ -836,7 +1401,7 @@
   "lists": 3
  },
  {
-  "id": "097",
+  "id": "157",
   "series": "DSA",
   "kind": "question",
   "pattern": "Tree Depth-First Search",
@@ -844,7 +1409,7 @@
   "lists": 3
  },
  {
-  "id": "098",
+  "id": "158",
   "series": "DSA",
   "kind": "question",
   "pattern": "Tree Depth-First Search",
@@ -852,7 +1417,7 @@
   "lists": 2
  },
  {
-  "id": "099",
+  "id": "159",
   "series": "DSA",
   "kind": "pattern",
   "pattern": "Tree Levels and Binary Search Trees",
@@ -871,7 +1436,7 @@
   ]
  },
  {
-  "id": "100",
+  "id": "160",
   "series": "DSA",
   "kind": "question",
   "pattern": "Tree Levels and Binary Search Trees",
@@ -879,7 +1444,7 @@
   "lists": 3
  },
  {
-  "id": "101",
+  "id": "161",
   "series": "DSA",
   "kind": "question",
   "pattern": "Tree Levels and Binary Search Trees",
@@ -887,7 +1452,7 @@
   "lists": 1
  },
  {
-  "id": "102",
+  "id": "162",
   "series": "DSA",
   "kind": "question",
   "pattern": "Tree Levels and Binary Search Trees",
@@ -895,7 +1460,7 @@
   "lists": 2
  },
  {
-  "id": "103",
+  "id": "163",
   "series": "DSA",
   "kind": "question",
   "pattern": "Tree Levels and Binary Search Trees",
@@ -903,7 +1468,7 @@
   "lists": 2
  },
  {
-  "id": "104",
+  "id": "164",
   "series": "DSA",
   "kind": "question",
   "pattern": "Tree Levels and Binary Search Trees",
@@ -911,7 +1476,7 @@
   "lists": 2
  },
  {
-  "id": "105",
+  "id": "165",
   "series": "DSA",
   "kind": "question",
   "pattern": "Tree Levels and Binary Search Trees",
@@ -919,7 +1484,7 @@
   "lists": 3
  },
  {
-  "id": "106",
+  "id": "166",
   "series": "DSA",
   "kind": "question",
   "pattern": "Tree Levels and Binary Search Trees",
@@ -927,7 +1492,7 @@
   "lists": 2
  },
  {
-  "id": "107",
+  "id": "167",
   "series": "DSA",
   "kind": "question",
   "pattern": "Tree Levels and Binary Search Trees",
@@ -935,7 +1500,7 @@
   "lists": 3
  },
  {
-  "id": "108",
+  "id": "168",
   "series": "DSA",
   "kind": "question",
   "pattern": "Tree Levels and Binary Search Trees",
@@ -943,7 +1508,7 @@
   "lists": 1
  },
  {
-  "id": "109",
+  "id": "169",
   "series": "DSA",
   "kind": "question",
   "pattern": "Tree Levels and Binary Search Trees",
@@ -951,7 +1516,7 @@
   "lists": 1
  },
  {
-  "id": "110",
+  "id": "170",
   "series": "DSA",
   "kind": "pattern",
   "pattern": "Heaps",
@@ -970,7 +1535,7 @@
   ]
  },
  {
-  "id": "111",
+  "id": "171",
   "series": "DSA",
   "kind": "question",
   "pattern": "Heaps",
@@ -978,7 +1543,7 @@
   "lists": 0
  },
  {
-  "id": "112",
+  "id": "172",
   "series": "DSA",
   "kind": "question",
   "pattern": "Heaps",
@@ -986,7 +1551,7 @@
   "lists": 2
  },
  {
-  "id": "113",
+  "id": "173",
   "series": "DSA",
   "kind": "question",
   "pattern": "Heaps",
@@ -994,7 +1559,7 @@
   "lists": 1
  },
  {
-  "id": "114",
+  "id": "174",
   "series": "DSA",
   "kind": "question",
   "pattern": "Heaps",
@@ -1002,7 +1567,7 @@
   "lists": 1
  },
  {
-  "id": "115",
+  "id": "175",
   "series": "DSA",
   "kind": "question",
   "pattern": "Heaps",
@@ -1010,7 +1575,7 @@
   "lists": 1
  },
  {
-  "id": "116",
+  "id": "176",
   "series": "DSA",
   "kind": "question",
   "pattern": "Heaps",
@@ -1018,7 +1583,7 @@
   "lists": 1
  },
  {
-  "id": "117",
+  "id": "177",
   "series": "DSA",
   "kind": "question",
   "pattern": "Heaps",
@@ -1026,7 +1591,7 @@
   "lists": 3
  },
  {
-  "id": "118",
+  "id": "178",
   "series": "DSA",
   "kind": "question",
   "pattern": "Heaps",
@@ -1034,7 +1599,7 @@
   "lists": 1
  },
  {
-  "id": "119",
+  "id": "179",
   "series": "DSA",
   "kind": "question",
   "pattern": "Heaps",
@@ -1042,7 +1607,7 @@
   "lists": 1
  },
  {
-  "id": "120",
+  "id": "180",
   "series": "DSA",
   "kind": "question",
   "pattern": "Heaps",
@@ -1050,7 +1615,7 @@
   "lists": 3
  },
  {
-  "id": "121",
+  "id": "181",
   "series": "DSA",
   "kind": "pattern",
   "pattern": "Backtracking",
@@ -1069,7 +1634,7 @@
   ]
  },
  {
-  "id": "122",
+  "id": "182",
   "series": "DSA",
   "kind": "question",
   "pattern": "Backtracking",
@@ -1077,7 +1642,7 @@
   "lists": 1
  },
  {
-  "id": "123",
+  "id": "183",
   "series": "DSA",
   "kind": "question",
   "pattern": "Backtracking",
@@ -1085,7 +1650,7 @@
   "lists": 2
  },
  {
-  "id": "124",
+  "id": "184",
   "series": "DSA",
   "kind": "question",
   "pattern": "Backtracking",
@@ -1093,7 +1658,7 @@
   "lists": 1
  },
  {
-  "id": "125",
+  "id": "185",
   "series": "DSA",
   "kind": "question",
   "pattern": "Backtracking",
@@ -1101,7 +1666,7 @@
   "lists": 3
  },
  {
-  "id": "126",
+  "id": "186",
   "series": "DSA",
   "kind": "question",
   "pattern": "Backtracking",
@@ -1109,7 +1674,7 @@
   "lists": 2
  },
  {
-  "id": "127",
+  "id": "187",
   "series": "DSA",
   "kind": "question",
   "pattern": "Backtracking",
@@ -1117,7 +1682,7 @@
   "lists": 2
  },
  {
-  "id": "128",
+  "id": "188",
   "series": "DSA",
   "kind": "question",
   "pattern": "Backtracking",
@@ -1125,7 +1690,7 @@
   "lists": 0
  },
  {
-  "id": "129",
+  "id": "189",
   "series": "DSA",
   "kind": "question",
   "pattern": "Backtracking",
@@ -1133,7 +1698,7 @@
   "lists": 3
  },
  {
-  "id": "130",
+  "id": "190",
   "series": "DSA",
   "kind": "question",
   "pattern": "Backtracking",
@@ -1141,7 +1706,7 @@
   "lists": 1
  },
  {
-  "id": "131",
+  "id": "191",
   "series": "DSA",
   "kind": "question",
   "pattern": "Backtracking",
@@ -1149,7 +1714,7 @@
   "lists": 1
  },
  {
-  "id": "132",
+  "id": "192",
   "series": "DSA",
   "kind": "pattern",
   "pattern": "Graphs",
@@ -1169,7 +1734,7 @@
   ]
  },
  {
-  "id": "133",
+  "id": "193",
   "series": "DSA",
   "kind": "question",
   "pattern": "Graphs",
@@ -1177,7 +1742,7 @@
   "lists": 1
  },
  {
-  "id": "134",
+  "id": "194",
   "series": "DSA",
   "kind": "question",
   "pattern": "Graphs",
@@ -1185,7 +1750,7 @@
   "lists": 3
  },
  {
-  "id": "135",
+  "id": "195",
   "series": "DSA",
   "kind": "question",
   "pattern": "Graphs",
@@ -1193,7 +1758,7 @@
   "lists": 1
  },
  {
-  "id": "136",
+  "id": "196",
   "series": "DSA",
   "kind": "question",
   "pattern": "Graphs",
@@ -1201,7 +1766,7 @@
   "lists": 3
  },
  {
-  "id": "137",
+  "id": "197",
   "series": "DSA",
   "kind": "question",
   "pattern": "Graphs",
@@ -1209,7 +1774,7 @@
   "lists": 3
  },
  {
-  "id": "138",
+  "id": "198",
   "series": "DSA",
   "kind": "question",
   "pattern": "Graphs",
@@ -1217,7 +1782,7 @@
   "lists": 2
  },
  {
-  "id": "139",
+  "id": "199",
   "series": "DSA",
   "kind": "question",
   "pattern": "Graphs",
@@ -1225,7 +1790,7 @@
   "lists": 2
  },
  {
-  "id": "140",
+  "id": "200",
   "series": "DSA",
   "kind": "question",
   "pattern": "Graphs",
@@ -1233,7 +1798,7 @@
   "lists": 2
  },
  {
-  "id": "141",
+  "id": "201",
   "series": "DSA",
   "kind": "question",
   "pattern": "Graphs",
@@ -1241,7 +1806,7 @@
   "lists": 2
  },
  {
-  "id": "142",
+  "id": "202",
   "series": "DSA",
   "kind": "question",
   "pattern": "Graphs",
@@ -1249,7 +1814,7 @@
   "lists": 2
  },
  {
-  "id": "143",
+  "id": "203",
   "series": "DSA",
   "kind": "question",
   "pattern": "Graphs",
@@ -1257,7 +1822,7 @@
   "lists": 2
  },
  {
-  "id": "144",
+  "id": "204",
   "series": "DSA",
   "kind": "pattern",
   "pattern": "Intervals and Greedy",
@@ -1276,7 +1841,7 @@
   ]
  },
  {
-  "id": "145",
+  "id": "205",
   "series": "DSA",
   "kind": "question",
   "pattern": "Intervals and Greedy",
@@ -1284,7 +1849,7 @@
   "lists": 1
  },
  {
-  "id": "146",
+  "id": "206",
   "series": "DSA",
   "kind": "question",
   "pattern": "Intervals and Greedy",
@@ -1292,7 +1857,7 @@
   "lists": 3
  },
  {
-  "id": "147",
+  "id": "207",
   "series": "DSA",
   "kind": "question",
   "pattern": "Intervals and Greedy",
@@ -1300,7 +1865,7 @@
   "lists": 3
  },
  {
-  "id": "148",
+  "id": "208",
   "series": "DSA",
   "kind": "question",
   "pattern": "Intervals and Greedy",
@@ -1308,7 +1873,7 @@
   "lists": 2
  },
  {
-  "id": "149",
+  "id": "209",
   "series": "DSA",
   "kind": "question",
   "pattern": "Intervals and Greedy",
@@ -1316,7 +1881,7 @@
   "lists": 2
  },
  {
-  "id": "150",
+  "id": "210",
   "series": "DSA",
   "kind": "question",
   "pattern": "Intervals and Greedy",
@@ -1324,7 +1889,7 @@
   "lists": 2
  },
  {
-  "id": "151",
+  "id": "211",
   "series": "DSA",
   "kind": "question",
   "pattern": "Intervals and Greedy",
@@ -1332,7 +1897,7 @@
   "lists": 1
  },
  {
-  "id": "152",
+  "id": "212",
   "series": "DSA",
   "kind": "question",
   "pattern": "Intervals and Greedy",
@@ -1340,7 +1905,7 @@
   "lists": 3
  },
  {
-  "id": "153",
+  "id": "213",
   "series": "DSA",
   "kind": "question",
   "pattern": "Intervals and Greedy",
@@ -1348,7 +1913,7 @@
   "lists": 1
  },
  {
-  "id": "154",
+  "id": "214",
   "series": "DSA",
   "kind": "question",
   "pattern": "Intervals and Greedy",
@@ -1356,7 +1921,7 @@
   "lists": 2
  },
  {
-  "id": "155",
+  "id": "215",
   "series": "DSA",
   "kind": "pattern",
   "pattern": "One-Dimensional Dynamic Programming",
@@ -1375,7 +1940,7 @@
   ]
  },
  {
-  "id": "156",
+  "id": "216",
   "series": "DSA",
   "kind": "question",
   "pattern": "One-Dimensional Dynamic Programming",
@@ -1383,7 +1948,7 @@
   "lists": 3
  },
  {
-  "id": "157",
+  "id": "217",
   "series": "DSA",
   "kind": "question",
   "pattern": "One-Dimensional Dynamic Programming",
@@ -1391,7 +1956,7 @@
   "lists": 3
  },
  {
-  "id": "158",
+  "id": "218",
   "series": "DSA",
   "kind": "question",
   "pattern": "One-Dimensional Dynamic Programming",
@@ -1399,7 +1964,7 @@
   "lists": 1
  },
  {
-  "id": "159",
+  "id": "219",
   "series": "DSA",
   "kind": "question",
   "pattern": "One-Dimensional Dynamic Programming",
@@ -1407,7 +1972,7 @@
   "lists": 2
  },
  {
-  "id": "160",
+  "id": "220",
   "series": "DSA",
   "kind": "question",
   "pattern": "One-Dimensional Dynamic Programming",
@@ -1415,7 +1980,7 @@
   "lists": 3
  },
  {
-  "id": "161",
+  "id": "221",
   "series": "DSA",
   "kind": "question",
   "pattern": "One-Dimensional Dynamic Programming",
@@ -1423,7 +1988,7 @@
   "lists": 1
  },
  {
-  "id": "162",
+  "id": "222",
   "series": "DSA",
   "kind": "question",
   "pattern": "One-Dimensional Dynamic Programming",
@@ -1431,7 +1996,7 @@
   "lists": 3
  },
  {
-  "id": "163",
+  "id": "223",
   "series": "DSA",
   "kind": "question",
   "pattern": "One-Dimensional Dynamic Programming",
@@ -1439,7 +2004,7 @@
   "lists": 2
  },
  {
-  "id": "164",
+  "id": "224",
   "series": "DSA",
   "kind": "question",
   "pattern": "One-Dimensional Dynamic Programming",
@@ -1447,7 +2012,7 @@
   "lists": 3
  },
  {
-  "id": "165",
+  "id": "225",
   "series": "DSA",
   "kind": "question",
   "pattern": "One-Dimensional Dynamic Programming",
@@ -1455,7 +2020,7 @@
   "lists": 1
  },
  {
-  "id": "166",
+  "id": "226",
   "series": "DSA",
   "kind": "pattern",
   "pattern": "Grid and String Dynamic Programming",
@@ -1474,7 +2039,7 @@
   ]
  },
  {
-  "id": "167",
+  "id": "227",
   "series": "DSA",
   "kind": "question",
   "pattern": "Grid and String Dynamic Programming",
@@ -1482,7 +2047,7 @@
   "lists": 2
  },
  {
-  "id": "168",
+  "id": "228",
   "series": "DSA",
   "kind": "question",
   "pattern": "Grid and String Dynamic Programming",
@@ -1490,7 +2055,7 @@
   "lists": 1
  },
  {
-  "id": "169",
+  "id": "229",
   "series": "DSA",
   "kind": "question",
   "pattern": "Grid and String Dynamic Programming",
@@ -1498,7 +2063,7 @@
   "lists": 1
  },
  {
-  "id": "170",
+  "id": "230",
   "series": "DSA",
   "kind": "question",
   "pattern": "Grid and String Dynamic Programming",
@@ -1506,7 +2071,7 @@
   "lists": 2
  },
  {
-  "id": "171",
+  "id": "231",
   "series": "DSA",
   "kind": "question",
   "pattern": "Grid and String Dynamic Programming",
@@ -1514,7 +2079,7 @@
   "lists": 1
  },
  {
-  "id": "172",
+  "id": "232",
   "series": "DSA",
   "kind": "question",
   "pattern": "Grid and String Dynamic Programming",
@@ -1522,7 +2087,7 @@
   "lists": 1
  },
  {
-  "id": "173",
+  "id": "233",
   "series": "DSA",
   "kind": "question",
   "pattern": "Grid and String Dynamic Programming",
@@ -1530,7 +2095,7 @@
   "lists": 3
  },
  {
-  "id": "174",
+  "id": "234",
   "series": "DSA",
   "kind": "question",
   "pattern": "Grid and String Dynamic Programming",
@@ -1538,7 +2103,7 @@
   "lists": 1
  },
  {
-  "id": "175",
+  "id": "235",
   "series": "DSA",
   "kind": "question",
   "pattern": "Grid and String Dynamic Programming",
@@ -1546,7 +2111,7 @@
   "lists": 1
  },
  {
-  "id": "176",
+  "id": "236",
   "series": "DSA",
   "kind": "question",
   "pattern": "Grid and String Dynamic Programming",
@@ -1554,7 +2119,7 @@
   "lists": 1
  },
  {
-  "id": "177",
+  "id": "237",
   "series": "DSA",
   "kind": "pattern",
   "pattern": "Bit Manipulation",
@@ -1573,7 +2138,7 @@
   ]
  },
  {
-  "id": "178",
+  "id": "238",
   "series": "DSA",
   "kind": "question",
   "pattern": "Bit Manipulation",
@@ -1581,7 +2146,7 @@
   "lists": 2
  },
  {
-  "id": "179",
+  "id": "239",
   "series": "DSA",
   "kind": "question",
   "pattern": "Bit Manipulation",
@@ -1589,7 +2154,7 @@
   "lists": 3
  },
  {
-  "id": "180",
+  "id": "240",
   "series": "DSA",
   "kind": "question",
   "pattern": "Bit Manipulation",
@@ -1597,7 +2162,7 @@
   "lists": 2
  },
  {
-  "id": "181",
+  "id": "241",
   "series": "DSA",
   "kind": "question",
   "pattern": "Bit Manipulation",
@@ -1605,7 +2170,7 @@
   "lists": 2
  },
  {
-  "id": "182",
+  "id": "242",
   "series": "DSA",
   "kind": "question",
   "pattern": "Bit Manipulation",
@@ -1613,7 +2178,7 @@
   "lists": 3
  },
  {
-  "id": "183",
+  "id": "243",
   "series": "DSA",
   "kind": "question",
   "pattern": "Bit Manipulation",
@@ -1621,7 +2186,7 @@
   "lists": 2
  },
  {
-  "id": "184",
+  "id": "244",
   "series": "DSA",
   "kind": "question",
   "pattern": "Bit Manipulation",
@@ -1629,7 +2194,7 @@
   "lists": 1
  },
  {
-  "id": "185",
+  "id": "245",
   "series": "DSA",
   "kind": "question",
   "pattern": "Bit Manipulation",
@@ -1637,7 +2202,7 @@
   "lists": 1
  },
  {
-  "id": "186",
+  "id": "246",
   "series": "DSA",
   "kind": "question",
   "pattern": "Bit Manipulation",
@@ -1645,7 +2210,7 @@
   "lists": 1
  },
  {
-  "id": "187",
+  "id": "247",
   "series": "DSA",
   "kind": "question",
   "pattern": "Bit Manipulation",
@@ -1653,7 +2218,7 @@
   "lists": 1
  },
  {
-  "id": "188",
+  "id": "248",
   "series": "DSA",
   "kind": "pattern",
   "pattern": "Matrices and Tries",
@@ -1672,7 +2237,7 @@
   ]
  },
  {
-  "id": "189",
+  "id": "249",
   "series": "DSA",
   "kind": "question",
   "pattern": "Matrices and Tries",
@@ -1680,7 +2245,7 @@
   "lists": 3
  },
  {
-  "id": "190",
+  "id": "250",
   "series": "DSA",
   "kind": "question",
   "pattern": "Matrices and Tries",
@@ -1688,7 +2253,7 @@
   "lists": 3
  },
  {
-  "id": "191",
+  "id": "251",
   "series": "DSA",
   "kind": "question",
   "pattern": "Matrices and Tries",
@@ -1696,7 +2261,7 @@
   "lists": 3
  },
  {
-  "id": "192",
+  "id": "252",
   "series": "DSA",
   "kind": "question",
   "pattern": "Matrices and Tries",
@@ -1704,7 +2269,7 @@
   "lists": 1
  },
  {
-  "id": "193",
+  "id": "253",
   "series": "DSA",
   "kind": "question",
   "pattern": "Matrices and Tries",
@@ -1712,7 +2277,7 @@
   "lists": 1
  },
  {
-  "id": "194",
+  "id": "254",
   "series": "DSA",
   "kind": "question",
   "pattern": "Matrices and Tries",
@@ -1720,7 +2285,7 @@
   "lists": 3
  },
  {
-  "id": "195",
+  "id": "255",
   "series": "DSA",
   "kind": "question",
   "pattern": "Matrices and Tries",
@@ -1728,7 +2293,7 @@
   "lists": 3
  },
  {
-  "id": "196",
+  "id": "256",
   "series": "DSA",
   "kind": "question",
   "pattern": "Matrices and Tries",
@@ -1736,7 +2301,7 @@
   "lists": 3
  },
  {
-  "id": "197",
+  "id": "257",
   "series": "DSA",
   "kind": "question",
   "pattern": "Matrices and Tries",
@@ -1744,7 +2309,7 @@
   "lists": 1
  },
  {
-  "id": "198",
+  "id": "258",
   "series": "DSA",
   "kind": "question",
   "pattern": "Matrices and Tries",

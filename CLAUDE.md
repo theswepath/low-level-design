@@ -47,6 +47,15 @@ Copy the shapes in `episodes/001/`. Make three vertical clips of 25 to 60 second
 - `social.md` has a different YouTube title for each Short, a shared Shorts description, and an Instagram caption for each clip with a question, "link in bio", the AI voice note and five hashtags.
 - Check the layout: `python3 pipeline/render.py NNN --shorts --stills build/shorts-look`
 
+## Low-level design lessons by `kind` (`docs/LLD_PLAN.md`)
+Search the web first (2 to 6 searches or pages) for how the topic is asked, common follow-ups and common mistakes. Put short notes in your own words, with links, in the lesson's `README.md`. Never copy a site's text, diagrams or code. `lists` is how many of the five public lists include a question; never turn it into a percentage.
+- `foundation`, `concurrency`: the normal lesson shape. Concurrency tests must be repeatable: start threads together with a latch or barrier, never rely on sleeping, and show the wrong result with a fixed order of steps.
+- `pattern`: the problem first, then the pattern. Say its name only after the viewer has felt the need for it. Include the clue that points to it in an interview, the pattern it gets mixed up with, and when plain code is better. `asked` is one guide's rating, not a fact about all interviews.
+- `interview-method`: ask questions, list the rules, find the classes, draw them, code the main path, handle the tricky case, talk about changes.
+- `interview`: follow that same order. Agree a small scope out loud, name three to five main classes with what each is responsible for, show the one method that matters most, and point to the earlier lesson each pattern came from. Use a pattern only where it earns its place. End with one follow-up an interviewer may ask.
+- With `parts` 2, part 1 gives a working simple version, and part 2 starts from that code and solves the hard part. Each video must still make sense alone. Put "Part 1" or "Part 2" in the title.
+- In an interview lesson the question is the main example, so one small extra in `examples/` is enough.
+
 ## DSA lessons (`"series": "DSA"` in `curriculum.json`)
 Everything above still applies, with these changes.
 - **Languages:** Python on screen; tested code in Python, Java and C++ (no Go). Folder: `lessons/dsa/NNN-slug/` with `python/` (`solution.py`, `main.py`, `test_solution.py`), `java/src`, `java/test`, `cpp/` (`solution.hpp`, `main.cpp`, `test.cpp`), `cases.txt`, `expected_output.txt`, `README.md`. C++ tests print `PASS name`, like Java, and must exit with an error when a case fails. Put regions in `python/solution.py` with `# region: name` and `# endregion`. The `examples/` folder isn't needed.

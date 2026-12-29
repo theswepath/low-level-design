@@ -8,7 +8,7 @@ Watch on YouTube: [@theswepath](https://www.youtube.com/@theswepath)
 |---|---|---|
 | 1 | [Composition vs. Inheritance](lessons/001-composition-vs-inheritance) | [Coffee shop, smart home, online checkout](lessons/001-composition-vs-inheritance/examples) |
 
-Coming next: [the DSA plan](docs/DSA_PLAN.md), 17 patterns with at least ten questions each.
+Coming next: [the low-level design plan](docs/LLD_PLAN.md), with design patterns and 27 interview questions, then [the DSA plan](docs/DSA_PLAN.md).
 
 Found a mistake, or stuck on an exercise? Open an issue.
 
