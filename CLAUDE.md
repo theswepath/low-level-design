@@ -1,6 +1,6 @@
 # Rules for drafting episodes
 
-How it works now: a scheduled Claude session makes one lesson a day and sends the owner the finished files. The owner uploads them to YouTube and Instagram by hand.
+How it works now: a scheduled Claude session runs twice a day, makes one lesson each time, and sends the owner the finished files. The owner uploads them to YouTube and Instagram by hand.
 1. `pipeline/setup_session.sh` gets a fresh session ready.
 2. Write the lesson, its examples, `episode.json`, `shorts.json` and `social.md`.
 3. `pipeline/make_episode.sh NNN` tests, renders and checks everything. Results are in `build/episode-NNN/`, with copies small enough for Google Drive in its `drive/` folder.
