@@ -1,0 +1,2 @@
+Card declined
+Paid $45.00 with gift card, receipt sent to ana@example.com

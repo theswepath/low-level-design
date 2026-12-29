@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Video review{% endblock %}</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f7f6,#0f2229);--ink:light-dark(#10262d,#eef5f2);--dim:light-dark(#4d656c,#9db5ba);--card:light-dark(#fff,#17323b);--line:light-dark(#cfdcda,#2c4d57);--go:light-dark(#0b6b47,#74e2b3);--goink:light-dark(#fff,#0b2018);--no:light-dark(#a83420,#ff8570)}
+*{box-sizing:border-box}body{margin:0 auto;max-width:900px;padding:24px 16px 64px;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+h1{font-size:28px;line-height:1.2;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px}p{margin:8px 0}.dim{color:var(--dim)}
+video,img{display:block;width:100%;height:auto;background:#000}img{max-width:420px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--card);border:1px solid var(--line);padding:14px;margin:0}
+form{display:inline}button{font:inherit;font-weight:700;padding:14px 22px;min-height:48px;cursor:pointer;border:2px solid var(--go);background:var(--go);color:var(--goink);border-radius:6px;margin:0 8px 8px 0}button.no{background:none;border-color:var(--no);color:var(--no)}
+.box{border:2px solid var(--line);background:var(--card);padding:16px 18px;margin:20px 0}code{overflow-wrap:anywhere;font-size:14px}a{color:inherit}li{margin:4px 0}
+</style><body>{% block body %}{% endblock %}

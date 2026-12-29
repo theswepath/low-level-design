@@ -1,0 +1,6 @@
+[EMAIL] Ana: Order shipped
+[SMS] Ana: Order shipped
+[PUSH] Ben: Order shipped
+[EMAIL] Ana: Order delivered
+[SMS] Ana: Order delivered
+[SLACK] Ana: Order delivered

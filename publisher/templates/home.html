@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<h1>Videos to review</h1>
+{% if rows %}<ul>{% for ep, title, id, status in rows %}<li><a href="/review/{{ id }}">Episode {{ ep }}: {{ title }}</a> <span class="dim">{{ status }}</span></li>{% endfor %}</ul>
+{% else %}<p class="dim">Nothing yet. Drafts appear here when they pass every check.</p>{% endif %}{% endblock %}

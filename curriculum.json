@@ -1,0 +1,52 @@
+[
+  {
+    "id": "001",
+    "concept": "Composition vs. Inheritance",
+    "example": "Notification system"
+  },
+  {
+    "id": "002",
+    "concept": "Program to an Interface",
+    "example": "Payment processor"
+  },
+  {
+    "id": "003",
+    "concept": "Single Responsibility",
+    "example": "Invoice that calculates, saves and prints"
+  },
+  {
+    "id": "004",
+    "concept": "Strategy Pattern",
+    "example": "Shipping cost calculator"
+  },
+  {
+    "id": "005",
+    "concept": "Factory Method",
+    "example": "Document exporter"
+  },
+  {
+    "id": "006",
+    "concept": "Observer Pattern",
+    "example": "Order status updates"
+  },
+  {
+    "id": "007",
+    "concept": "Decorator Pattern",
+    "example": "Coffee order pricing"
+  },
+  {
+    "id": "008",
+    "concept": "State Pattern",
+    "example": "Vending machine"
+  },
+  {
+    "id": "009",
+    "concept": "Dependency Injection",
+    "example": "Report service with a fake clock"
+  },
+  {
+    "id": "010",
+    "concept": "Putting It Together",
+    "example": "Parking lot"
+  }
+]

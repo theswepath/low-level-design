@@ -1,0 +1,1401 @@
+{
+ "id": "001",
+ "lesson": "lessons/001-composition-vs-inheritance",
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "scenes": [
+  {
+   "chapter": "One notification, seven classes",
+   "type": "diagram",
+   "host": "big",
+   "texts": [
+    {
+     "id": "hk",
+     "x": 0,
+     "y": 300,
+     "text": "1 notification",
+     "size": 100
+    },
+    {
+     "id": "hk2",
+     "x": 0,
+     "y": 450,
+     "text": "7 classes?!",
+     "size": 130,
+     "tone": "bad",
+     "under": 760
+    }
+   ],
+   "elements": [
+    {
+     "id": "ana",
+     "kind": "person",
+     "who": "ana",
+     "name": "Ana",
+     "x": 150,
+     "y": 20,
+     "h": 270
+    },
+    {
+     "id": "ph",
+     "kind": "phone",
+     "x": 330,
+     "y": 10,
+     "w": 420,
+     "h": 290,
+     "items": [
+      {
+       "id": "e",
+       "app": "EMAIL",
+       "text": "Order shipped"
+      },
+      {
+       "id": "s",
+       "app": "SMS",
+       "text": "Order shipped"
+      }
+     ]
+    },
+    {
+     "id": "ben",
+     "kind": "person",
+     "who": "ben",
+     "name": "Ben",
+     "x": 150,
+     "y": 400,
+     "h": 270
+    },
+    {
+     "id": "ph2",
+     "kind": "phone",
+     "x": 330,
+     "y": 420,
+     "w": 420,
+     "h": 220,
+     "items": [
+      {
+       "id": "p",
+       "app": "PUSH",
+       "text": "Order shipped"
+      }
+     ]
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "hk",
+      "hk2"
+     ],
+     "pose": "open",
+     "mood": "aha",
+     "stagger": 0.9,
+     "say": [
+      {
+       "text": "Can one little notification really cost you seven classes?",
+       "pause": 0.9
+      },
+      {
+       "text": "Oh yes. Let me show you how.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "ana",
+      "ph",
+      "e"
+     ],
+     "pose": "point",
+     "stagger": 0.45,
+     "say": [
+      "So, this is Ana. She just bought headphones, and she'd like an email when they ship.",
+      {
+       "text": "Fine. You write one little class, and you go home early.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "ana",
+      "ph",
+      "e",
+      "s"
+     ],
+     "pose": "think",
+     "mood": "think",
+     "say": [
+      {
+       "text": "But the next day, she wants a text message as well.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "ana",
+      "ph",
+      "e",
+      "s",
+      "ben",
+      "ph2",
+      "p"
+     ],
+     "pose": "point",
+     "stagger": 0.35,
+     "say": [
+      {
+       "text": "And then there's Ben.",
+       "pause": 0.5
+      },
+      {
+       "text": "Ben hates email. Ben just wants push.",
+       "pause": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "One notification, seven classes",
+   "type": "diagram",
+   "host": "big",
+   "nodes": [
+    {
+     "id": "a",
+     "x": 0,
+     "y": 20,
+     "w": 310,
+     "h": 88,
+     "label": "Email",
+     "tone": "bad",
+     "size": 34
+    },
+    {
+     "id": "b",
+     "x": 335,
+     "y": 20,
+     "w": 310,
+     "h": 88,
+     "label": "Sms",
+     "tone": "bad",
+     "size": 34
+    },
+    {
+     "id": "c",
+     "x": 670,
+     "y": 20,
+     "w": 310,
+     "h": 88,
+     "label": "Push",
+     "tone": "bad",
+     "size": 34
+    },
+    {
+     "id": "d",
+     "x": 0,
+     "y": 130,
+     "w": 478,
+     "h": 88,
+     "label": "EmailAndSms",
+     "tone": "bad",
+     "size": 34
+    },
+    {
+     "id": "e",
+     "x": 502,
+     "y": 130,
+     "w": 478,
+     "h": 88,
+     "label": "EmailAndPush",
+     "tone": "bad",
+     "size": 34
+    },
+    {
+     "id": "f",
+     "x": 0,
+     "y": 240,
+     "w": 478,
+     "h": 88,
+     "label": "SmsAndPush",
+     "tone": "bad",
+     "size": 34
+    },
+    {
+     "id": "g",
+     "x": 502,
+     "y": 240,
+     "w": 478,
+     "h": 88,
+     "label": "EmailAndSmsAndPush",
+     "tone": "bad",
+     "size": 34
+    }
+   ],
+   "texts": [
+    {
+     "id": "n7",
+     "x": 0,
+     "y": 640,
+     "text": "7 classes",
+     "size": 170,
+     "tone": "bad"
+    },
+    {
+     "id": "n15",
+     "x": 0,
+     "y": 640,
+     "text": "15 classes",
+     "size": 140,
+     "tone": "bad"
+    },
+    {
+     "id": "slack",
+     "x": 300,
+     "y": 450,
+     "text": "…and that's just adding Slack!",
+     "size": 66,
+     "hand": true,
+     "tone": "main"
+    },
+    {
+     "id": "goal",
+     "x": 0,
+     "y": 380,
+     "text": "There's a better shape.",
+     "size": 104,
+     "hand": true,
+     "tone": "main",
+     "under": 780
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "n7"
+     ],
+     "pose": "count",
+     "mood": "think",
+     "stagger": 0.62,
+     "say": [
+      {
+       "text": "Now, if every mix of channels gets its own class, watch what happens.",
+       "pause": 0.5
+      },
+      {
+       "text": "One for each channel. Then the pairs. Then all three together.",
+       "pause": 0.6
+      },
+      {
+       "text": "That's seven.",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "n15",
+      "slack"
+     ],
+     "shake": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+     ],
+     "pose": "open",
+     "mood": "worried",
+     "stagger": 1.0,
+     "speed": 0.95,
+     "say": [
+      {
+       "text": "And somebody says, hey, could we add Slack?",
+       "pause": 1.0
+      },
+      {
+       "text": "Fifteen.",
+       "pause": 1.1
+      }
+     ]
+    },
+    {
+     "show": [
+      "goal"
+     ],
+     "pose": "point",
+     "say": [
+      {
+       "text": "None of that code is hard. We just picked the wrong shape for it.",
+       "pause": 0.6
+      },
+      "So let's find a better one."
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Born with it, or plugged in?",
+   "type": "diagram",
+   "host": "big",
+   "elements": [
+    {
+     "id": "mom",
+     "kind": "person",
+     "who": "mom",
+     "x": 230,
+     "y": 60,
+     "h": 380
+    },
+    {
+     "id": "kid",
+     "kind": "person",
+     "who": "kid",
+     "x": 660,
+     "y": 190,
+     "h": 250
+    },
+    {
+     "id": "st",
+     "kind": "strip",
+     "x": 0,
+     "y": 348,
+     "w": 940,
+     "h": 100,
+     "sockets": 4,
+     "label": ""
+    },
+    {
+     "id": "lamp",
+     "kind": "plug",
+     "x": 117,
+     "y": 212,
+     "label": "Lamp",
+     "tone": "main"
+    },
+    {
+     "id": "charger",
+     "kind": "plug",
+     "x": 352,
+     "y": 212,
+     "label": "Charger",
+     "tone": "main"
+    },
+    {
+     "id": "fan",
+     "kind": "plug",
+     "x": 587,
+     "y": 212,
+     "label": "Fan",
+     "tone": "main"
+    }
+   ],
+   "texts": [
+    {
+     "id": "t1",
+     "x": 60,
+     "y": 620,
+     "text": "born with it: “is a”",
+     "size": 96,
+     "hand": true,
+     "tone": "bad"
+    },
+    {
+     "id": "t2",
+     "x": 60,
+     "y": 620,
+     "text": "plugged in: “has a”",
+     "size": 96,
+     "hand": true,
+     "tone": "good"
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "mom",
+      "kid"
+     ],
+     "pose": "point",
+     "stagger": 0.6,
+     "say": [
+      {
+       "text": "Forget code for a second.",
+       "pause": 0.6
+      },
+      "Think about what you got from your parents. Your eyes. Your hair. Maybe your nose."
+     ]
+    },
+    {
+     "show": [
+      "mom",
+      "kid",
+      "t1"
+     ],
+     "pose": "open",
+     "stagger": 0.5,
+     "say": [
+      {
+       "text": "You didn't choose any of it, and you can't swap it on a Tuesday.",
+       "pause": 0.7
+      },
+      {
+       "text": "That's inheritance. You're born with it, and it stays.",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "st"
+     ],
+     "pose": "think",
+     "mood": "think",
+     "say": [
+      {
+       "text": "Now think of a power strip.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "st",
+      "lamp",
+      "charger",
+      "fan"
+     ],
+     "pose": "open",
+     "mood": "aha",
+     "stagger": 0.9,
+     "say": [
+      {
+       "text": "Does it care what you plug in?",
+       "pause": 1.1
+      },
+      {
+       "text": "Not at all. A lamp, a charger, a fan. If the plug fits, it works.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "st",
+      "lamp",
+      "charger",
+      "fan",
+      "t2"
+     ],
+     "pose": "point",
+     "say": [
+      {
+       "text": "Want something different tomorrow? Pull one out, and push another one in.",
+       "pause": 0.7
+      },
+      {
+       "text": "That's composition.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Where inheritance gets stuck",
+   "type": "code",
+   "file": "java/before/Before.java",
+   "region": "subclasses",
+   "beats": [
+    {
+     "focus": [
+      [
+       1,
+       5
+      ]
+     ],
+     "say": [
+      {
+       "text": "Okay, back to Ana.",
+       "pause": 0.6
+      },
+      {
+       "text": "This is what most of us would write first.",
+       "pause": 0.5
+      },
+      "An email notifier is born a notifier, so it has to know how to send."
+     ]
+    },
+    {
+     "focus": [
+      [
+       7,
+       11
+      ]
+     ],
+     "say": [
+      {
+       "text": "And SMS is its sibling. Same parent, slightly different message.",
+       "pause": 0.7
+      },
+      {
+       "text": "Honestly? For two channels, this is fine.",
+       "pause": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Where inheritance gets stuck",
+   "type": "code",
+   "file": "java/before/Before.java",
+   "region": "combo",
+   "beats": [
+    {
+     "focus": [
+      [
+       1,
+       2
+      ]
+     ],
+     "mood": "worried",
+     "marks": [
+      {
+       "line": 2,
+       "text": "EmailNotifier, SmsNotifier",
+       "kind": "strike",
+       "tone": "bad",
+       "note": "only one parent!",
+       "x": 1245,
+       "y": 335
+      }
+     ],
+     "say": [
+      {
+       "text": "But Ana wants both. So can one class have two parents?",
+       "pause": 1.1
+      },
+      {
+       "text": "In Java, no. You get one.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       6,
+       7
+      ]
+     ],
+     "mood": "worried",
+     "marks": [
+      {
+       "line": 6,
+       "text": "\"[EMAIL] \"",
+       "tone": "bad"
+      },
+      {
+       "line": 7,
+       "text": "SMS",
+       "tone": "bad",
+       "note": "copy, paste…",
+       "x": 1090,
+       "y": 620
+      }
+     ],
+     "say": [
+      {
+       "text": "So you do the thing we've all done. You copy, and you paste.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       6,
+       6
+      ]
+     ],
+     "mood": "think",
+     "marks": [
+      {
+       "line": 6,
+       "text": "\"[EMAIL] \"",
+       "tone": "bad"
+      }
+     ],
+     "speed": 0.97,
+     "say": [
+      {
+       "text": "And that's the real problem.",
+       "pause": 0.6
+      },
+      {
+       "text": "When the email wording changes, you have to remember every place you pasted it.",
+       "pause": 0.6
+      },
+      {
+       "text": "You'll miss one.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Build the power strip",
+   "type": "code",
+   "file": "java/src/Channel.java",
+   "region": "channel",
+   "beats": [
+    {
+     "focus": [],
+     "mood": "aha",
+     "say": [
+      {
+       "text": "So let's build the power strip instead.",
+       "pause": 0.7
+      },
+      {
+       "text": "What makes any plug fit? It's the shape. Every plug has the same shape.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       2,
+       2
+      ]
+     ],
+     "marks": [
+      {
+       "line": 2,
+       "text": "send",
+       "note": "the shape of the plug",
+       "x": 430,
+       "y": 600
+      }
+     ],
+     "say": [
+      {
+       "text": "In Java, that shape is an interface.",
+       "pause": 0.6
+      },
+      "Ours says one thing: give me a user and a message, and I'll deliver it."
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Build the power strip",
+   "type": "code",
+   "file": "java/src/EmailChannel.java",
+   "region": "class",
+   "beats": [
+    {
+     "focus": [
+      [
+       1,
+       1
+      ]
+     ],
+     "say": [
+      {
+       "text": "Then email is just a plug. It fits the shape, and it knows its own wording.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       3,
+       3
+      ]
+     ],
+     "marks": [
+      {
+       "line": 3,
+       "text": "[EMAIL]",
+       "tone": "good",
+       "note": "one place to change",
+       "x": 620,
+       "y": 640
+      }
+     ],
+     "say": [
+      {
+       "text": "If that wording ever changes, you come here, you fix it once, and you're done.",
+       "pause": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Build the power strip",
+   "type": "code",
+   "file": "java/src/NotificationService.java",
+   "region": "service",
+   "label": "NotificationService.java (main part)",
+   "beats": [
+    {
+     "focus": [
+      [
+       2,
+       2
+      ]
+     ],
+     "marks": [
+      {
+       "line": 2,
+       "text": "List<Channel>",
+       "note": "the sockets",
+       "x": 1030,
+       "y": 165
+      }
+     ],
+     "say": [
+      {
+       "text": "And here's the strip itself.",
+       "pause": 0.6
+      },
+      {
+       "text": "See that list? Those are the sockets.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       4,
+       6
+      ]
+     ],
+     "say": [
+      "When you create the service, you hand it whatever plugs you want."
+     ]
+    },
+    {
+     "focus": [
+      [
+       10,
+       12
+      ]
+     ],
+     "say": [
+      {
+       "text": "Then somebody says, send this.",
+       "pause": 0.5
+      },
+      {
+       "text": "And it walks down the list, and asks each one to do its job.",
+       "pause": 0.9
+      }
+     ]
+    },
+    {
+     "mood": "aha",
+     "marks": [
+      {
+       "line": 10,
+       "text": "Channel channel",
+       "tone": "good",
+       "note": "any channel!",
+       "x": 1120,
+       "y": 530
+      }
+     ],
+     "say": [
+      {
+       "text": "Now look for the word email in here.",
+       "pause": 1.2
+      },
+      {
+       "text": "You won't find it.",
+       "pause": 0.7
+      },
+      {
+       "text": "The service has no idea what's plugged in, and that's exactly why it never has to change.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "The two designs, side by side",
+   "type": "diagram",
+   "nodes": [
+    {
+     "id": "svc",
+     "x": 60,
+     "y": 70,
+     "w": 660,
+     "h": 170,
+     "label": "NotificationService",
+     "sub": "loops over its channels",
+     "tone": "main"
+    },
+    {
+     "id": "ch",
+     "x": 1080,
+     "y": 70,
+     "w": 560,
+     "h": 170,
+     "label": "Channel",
+     "sub": "interface: send(user, message)",
+     "tone": "main"
+    },
+    {
+     "id": "e",
+     "x": 0,
+     "y": 470,
+     "w": 380,
+     "h": 130,
+     "label": "EmailChannel",
+     "tone": "good"
+    },
+    {
+     "id": "s",
+     "x": 440,
+     "y": 470,
+     "w": 380,
+     "h": 130,
+     "label": "SmsChannel",
+     "tone": "good"
+    },
+    {
+     "id": "p",
+     "x": 880,
+     "y": 470,
+     "w": 380,
+     "h": 130,
+     "label": "PushChannel",
+     "tone": "good"
+    },
+    {
+     "id": "k",
+     "x": 1320,
+     "y": 470,
+     "w": 380,
+     "h": 130,
+     "label": "SlackChannel",
+     "tone": "good"
+    }
+   ],
+   "texts": [
+    {
+     "id": "t",
+     "x": 0,
+     "y": 720,
+     "text": "4 channels = 4 classes, not 15",
+     "size": 72,
+     "tone": "good",
+     "under": 1150
+    }
+   ],
+   "edges": [
+    {
+     "from": "svc",
+     "to": "ch",
+     "kind": "has",
+     "label": "has many"
+    },
+    {
+     "from": "e",
+     "to": "ch",
+     "kind": "implements"
+    },
+    {
+     "from": "s",
+     "to": "ch",
+     "kind": "implements"
+    },
+    {
+     "from": "p",
+     "to": "ch",
+     "kind": "implements"
+    },
+    {
+     "from": "k",
+     "to": "ch",
+     "kind": "implements"
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "ch",
+      "svc"
+     ],
+     "mood": "think",
+     "say": [
+      {
+       "text": "So what's really different?",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "ch",
+      "svc",
+      "e",
+      "s",
+      "p"
+     ],
+     "stagger": 0.3,
+     "say": [
+      {
+       "text": "Before, every new mix meant a new class.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "svc",
+      "ch",
+      "e",
+      "s",
+      "p"
+     ],
+     "flow": [
+      [
+       "svc>ch"
+      ],
+      [
+       "ch>e",
+       "ch>s"
+      ]
+     ],
+     "say": [
+      {
+       "text": "Now, a mix is just a list. Ana's has two things in it, and Ben's has one.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "svc",
+      "ch",
+      "e",
+      "s",
+      "p",
+      "k",
+      "t"
+     ],
+     "mood": "aha",
+     "stagger": 0.9,
+     "say": [
+      {
+       "text": "And Slack? One more plug.",
+       "pause": 0.7
+      },
+      {
+       "text": "Four channels, four classes.",
+       "pause": 0.5
+      },
+      {
+       "text": "Not fifteen.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Does it really work?",
+   "type": "code",
+   "file": "java/src/Main.java",
+   "region": "main",
+   "beats": [
+    {
+     "focus": [
+      [
+       1,
+       4
+      ]
+     ],
+     "say": [
+      {
+       "text": "Let's see if I'm telling the truth.",
+       "pause": 0.6
+      },
+      {
+       "text": "Ana's service gets two channels. Ben's gets one.",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       9,
+       10
+      ]
+     ],
+     "mood": "aha",
+     "say": [
+      {
+       "text": "Then, while the program is still running, we plug in Slack for Ana.",
+       "pause": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Does it really work?",
+   "type": "terminal",
+   "command": "java -cp out Main",
+   "beats": [
+    {
+     "show": 3,
+     "say": [
+      {
+       "text": "There's Ana's email, her text, and Ben's push.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": 6,
+     "mood": "aha",
+     "say": [
+      {
+       "text": "And on her next message, Slack shows up too.",
+       "pause": 0.8
+      },
+      {
+       "text": "How much of the service did we rewrite for that?",
+       "pause": 1.0
+      },
+      {
+       "text": "Nothing. Not one line.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "When is inheritance right?",
+   "type": "diagram",
+   "host": "big",
+   "nodes": [
+    {
+     "id": "bird",
+     "x": 180,
+     "y": 60,
+     "w": 560,
+     "h": 150,
+     "label": "Bird",
+     "sub": "fly()",
+     "tone": "main",
+     "size": 46
+    },
+    {
+     "id": "peng",
+     "x": 180,
+     "y": 390,
+     "w": 560,
+     "h": 150,
+     "label": "Penguin",
+     "sub": "fly()  …?",
+     "tone": "bad",
+     "size": 46
+    }
+   ],
+   "edges": [
+    {
+     "from": "peng",
+     "to": "bird",
+     "kind": "is"
+    }
+   ],
+   "texts": [
+    {
+     "id": "q",
+     "x": 20,
+     "y": 360,
+     "text": "extends… or not?",
+     "size": 120,
+     "hand": true,
+     "tone": "main"
+    },
+    {
+     "id": "uh",
+     "x": 330,
+     "y": 680,
+     "text": "uh oh.",
+     "size": 120,
+     "hand": true,
+     "tone": "bad"
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "q"
+     ],
+     "pose": "think",
+     "mood": "think",
+     "say": [
+      {
+       "text": "So should you stop using inheritance?",
+       "pause": 1.0
+      },
+      {
+       "text": "No. But test it first.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "bird",
+      "peng"
+     ],
+     "pose": "point",
+     "stagger": 0.8,
+     "say": [
+      {
+       "text": "Say you have a Bird class, and birds can fly.",
+       "pause": 0.6
+      },
+      {
+       "text": "Then you add a penguin. A penguin is a bird, right?",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "bird",
+      "peng",
+      "uh"
+     ],
+     "shake": [
+      "peng"
+     ],
+     "pose": "open",
+     "mood": "worried",
+     "stagger": 1.0,
+     "say": [
+      {
+       "text": "So... what happens when somebody tells the penguin to fly?",
+       "pause": 1.2
+      }
+     ]
+    },
+    {
+     "show": [
+      "bird",
+      "peng",
+      "uh"
+     ],
+     "pose": "point",
+     "say": [
+      {
+       "text": "That's the test.",
+       "pause": 0.5
+      },
+      {
+       "text": "If the child can do everything the parent promises, inherit.",
+       "pause": 0.8
+      },
+      {
+       "text": "If you just wanted to borrow some of its code, plug it in instead.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "One question to keep",
+   "type": "diagram",
+   "host": "big",
+   "elements": [
+    {
+     "id": "st",
+     "kind": "strip",
+     "x": 0,
+     "y": 348,
+     "w": 940,
+     "h": 160,
+     "sockets": 4,
+     "label": "NotificationService"
+    },
+    {
+     "id": "e",
+     "kind": "plug",
+     "x": 117,
+     "y": 212,
+     "label": "Email",
+     "tone": "good"
+    },
+    {
+     "id": "s",
+     "kind": "plug",
+     "x": 352,
+     "y": 212,
+     "label": "SMS",
+     "tone": "good"
+    },
+    {
+     "id": "p",
+     "kind": "plug",
+     "x": 587,
+     "y": 212,
+     "label": "Push",
+     "tone": "good"
+    },
+    {
+     "id": "w",
+     "kind": "plug",
+     "x": 822,
+     "y": 212,
+     "label": "WhatsApp",
+     "tone": "main",
+     "w": 210
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "st",
+      "e",
+      "s",
+      "p"
+     ],
+     "pose": "count",
+     "stagger": 0.5,
+     "speed": 0.95,
+     "say": [
+      {
+       "text": "If you remember one thing today, make it this.",
+       "pause": 0.7
+      },
+      {
+       "text": "Before you type extends, stop, and ask yourself:",
+       "pause": 0.6
+      },
+      {
+       "text": "is it really one of those?",
+       "pause": 0.7
+      },
+      {
+       "text": "Or does it just need to have one?",
+       "pause": 1.2
+      }
+     ]
+    },
+    {
+     "show": [
+      "st",
+      "e",
+      "s",
+      "p",
+      "w"
+     ],
+     "pose": "point",
+     "mood": "aha",
+     "stagger": 0.9,
+     "say": [
+      {
+       "text": "Now you try. Ana's family is all on WhatsApp.",
+       "pause": 0.6
+      },
+      {
+       "text": "Can you plug that in without opening the service?",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "st",
+      "e",
+      "s",
+      "p",
+      "w"
+     ],
+     "pose": "open",
+     "say": [
+      {
+       "text": "The code's below, in Java, Python, and Go. If you get stuck, tell me where, and we'll sort it out.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "st",
+      "e",
+      "s",
+      "p",
+      "w"
+     ],
+     "pose": "wave",
+     "say": [
+      {
+       "text": "Next time, we'll look closer at that plug shape, because it's doing more than you think.",
+       "pause": 0.6
+      },
+      "See you then."
+     ]
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "big": "15 CLASSES?",
+  "small": ""
+ },
+ "metadata": {
+  "title": "Composition vs Inheritance in Java: 15 Classes to 4",
+  "description": "Ana wants email and SMS. Ben wants push. Do you really need seven classes? Learn when to use composition instead of inheritance in Java, with a runnable notification system you can extend.\n\nInheritance says a class is a kind of something. Composition says it has parts you can swap. We start with the inheritance version, see where it gets stuck, then rebuild it as one service that has a list of channels.\n\nChapters\n{{CHAPTERS}}\n\nCode in Java, Python and Go, with matching tests:\n{{CODE_URL}}\n\nYour turn: add a WhatsApp channel without editing NotificationService.\n\nThe host is an illustrated character with AI-generated narration. The code is run and tested before each video is made.\n\n#Java #LowLevelDesign #ObjectOrientedProgramming",
+  "tags": [
+   "low level design",
+   "composition vs inheritance",
+   "java",
+   "object oriented design",
+   "composition over inheritance",
+   "lld for beginners",
+   "java interfaces"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "privacyStatus": "public",
+  "selfDeclaredMadeForKids": false,
+  "containsSyntheticMedia": false
+ }
+}

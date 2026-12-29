@@ -1,0 +1,817 @@
+{
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "clips": [
+  {
+   "name": "short-1-seven-classes",
+   "scenes": [
+    {
+     "chapter": "How Java classes explode",
+     "type": "diagram",
+     "host": "big",
+     "texts": [
+      {
+       "id": "hk",
+       "x": 0,
+       "y": 300,
+       "text": "1 notification",
+       "size": 100
+      },
+      {
+       "id": "hk2",
+       "x": 0,
+       "y": 450,
+       "text": "7 classes?!",
+       "size": 130,
+       "tone": "bad",
+       "under": 760
+      }
+     ],
+     "elements": [
+      {
+       "id": "ana",
+       "kind": "person",
+       "who": "ana",
+       "name": "Ana",
+       "x": 150,
+       "y": 20,
+       "h": 270
+      },
+      {
+       "id": "ph",
+       "kind": "phone",
+       "x": 330,
+       "y": 10,
+       "w": 420,
+       "h": 290,
+       "items": [
+        {
+         "id": "e",
+         "app": "EMAIL",
+         "text": "Order shipped"
+        },
+        {
+         "id": "s",
+         "app": "SMS",
+         "text": "Order shipped"
+        }
+       ]
+      },
+      {
+       "id": "ben",
+       "kind": "person",
+       "who": "ben",
+       "name": "Ben",
+       "x": 150,
+       "y": 400,
+       "h": 270
+      },
+      {
+       "id": "ph2",
+       "kind": "phone",
+       "x": 330,
+       "y": 420,
+       "w": 420,
+       "h": 220,
+       "items": [
+        {
+         "id": "p",
+         "app": "PUSH",
+         "text": "Order shipped"
+        }
+       ]
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "hk",
+        "hk2"
+       ],
+       "pose": "open",
+       "mood": "aha",
+       "stagger": 0.9,
+       "say": [
+        {
+         "text": "Can one little notification really cost you seven classes?",
+         "pause": 0.9
+        },
+        {
+         "text": "Oh yes. Let me show you how.",
+         "pause": 0.7
+        }
+       ]
+      },
+      {
+       "show": [
+        "ana",
+        "ph",
+        "e"
+       ],
+       "pose": "point",
+       "stagger": 0.45,
+       "say": [
+        "So, this is Ana. She just bought headphones, and she'd like an email when they ship.",
+        {
+         "text": "Fine. You write one little class, and you go home early.",
+         "pause": 0.8
+        }
+       ]
+      },
+      {
+       "show": [
+        "ana",
+        "ph",
+        "e",
+        "s"
+       ],
+       "pose": "think",
+       "mood": "think",
+       "say": [
+        {
+         "text": "But the next day, she wants a text message as well.",
+         "pause": 0.7
+        }
+       ]
+      },
+      {
+       "show": [
+        "ana",
+        "ph",
+        "e",
+        "s",
+        "ben",
+        "ph2",
+        "p"
+       ],
+       "pose": "point",
+       "stagger": 0.35,
+       "say": [
+        {
+         "text": "And then there's Ben.",
+         "pause": 0.5
+        },
+        {
+         "text": "Ben hates email. Ben just wants push.",
+         "pause": 0.9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "chapter": "How Java classes explode",
+     "type": "diagram",
+     "host": "big",
+     "nodes": [
+      {
+       "id": "a",
+       "x": 0,
+       "y": 20,
+       "w": 310,
+       "h": 88,
+       "label": "Email",
+       "tone": "bad",
+       "size": 34
+      },
+      {
+       "id": "b",
+       "x": 335,
+       "y": 20,
+       "w": 310,
+       "h": 88,
+       "label": "Sms",
+       "tone": "bad",
+       "size": 34
+      },
+      {
+       "id": "c",
+       "x": 670,
+       "y": 20,
+       "w": 310,
+       "h": 88,
+       "label": "Push",
+       "tone": "bad",
+       "size": 34
+      },
+      {
+       "id": "d",
+       "x": 0,
+       "y": 130,
+       "w": 478,
+       "h": 88,
+       "label": "EmailAndSms",
+       "tone": "bad",
+       "size": 34
+      },
+      {
+       "id": "e",
+       "x": 502,
+       "y": 130,
+       "w": 478,
+       "h": 88,
+       "label": "EmailAndPush",
+       "tone": "bad",
+       "size": 34
+      },
+      {
+       "id": "f",
+       "x": 0,
+       "y": 240,
+       "w": 478,
+       "h": 88,
+       "label": "SmsAndPush",
+       "tone": "bad",
+       "size": 34
+      },
+      {
+       "id": "g",
+       "x": 502,
+       "y": 240,
+       "w": 478,
+       "h": 88,
+       "label": "EmailAndSmsAndPush",
+       "tone": "bad",
+       "size": 34
+      }
+     ],
+     "texts": [
+      {
+       "id": "n7",
+       "x": 0,
+       "y": 640,
+       "text": "7 classes",
+       "size": 170,
+       "tone": "bad"
+      },
+      {
+       "id": "n15",
+       "x": 0,
+       "y": 640,
+       "text": "15 classes",
+       "size": 140,
+       "tone": "bad"
+      },
+      {
+       "id": "slack",
+       "x": 300,
+       "y": 450,
+       "text": "…and that's just adding Slack!",
+       "size": 66,
+       "hand": true,
+       "tone": "main"
+      },
+      {
+       "id": "goal",
+       "x": 0,
+       "y": 380,
+       "text": "There's a better shape.",
+       "size": 104,
+       "hand": true,
+       "tone": "main",
+       "under": 780
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "n7"
+       ],
+       "pose": "count",
+       "mood": "think",
+       "stagger": 0.62,
+       "say": [
+        {
+         "text": "Now, if every mix of channels gets its own class, watch what happens.",
+         "pause": 0.5
+        },
+        {
+         "text": "One for each channel. Then the pairs. Then all three together.",
+         "pause": 0.6
+        },
+        {
+         "text": "That's seven.",
+         "pause": 1.0
+        }
+       ]
+      },
+      {
+       "show": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "n15",
+        "slack"
+       ],
+       "shake": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g"
+       ],
+       "pose": "open",
+       "mood": "worried",
+       "stagger": 1.0,
+       "speed": 0.95,
+       "say": [
+        {
+         "text": "And somebody says, hey, could we add Slack?",
+         "pause": 1.0
+        },
+        {
+         "text": "Fifteen.",
+         "pause": 1.1
+        }
+       ]
+      },
+      {
+       "show": [
+        "goal"
+       ],
+       "pose": "point",
+       "say": [
+        {
+         "text": "The code isn't hard. The shape is wrong.",
+         "pause": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "chapter": "How Java classes explode",
+     "type": "diagram",
+     "host": "big",
+     "elements": [
+      {
+       "id": "st",
+       "kind": "strip",
+       "x": 0,
+       "y": 348,
+       "w": 940,
+       "h": 160,
+       "sockets": 4,
+       "label": "NotificationService"
+      },
+      {
+       "id": "e",
+       "kind": "plug",
+       "x": 117,
+       "y": 212,
+       "label": "Email",
+       "tone": "good"
+      },
+      {
+       "id": "s",
+       "kind": "plug",
+       "x": 352,
+       "y": 212,
+       "label": "SMS",
+       "tone": "good"
+      },
+      {
+       "id": "p",
+       "kind": "plug",
+       "x": 587,
+       "y": 212,
+       "label": "Push",
+       "tone": "good"
+      },
+      {
+       "id": "w",
+       "kind": "plug",
+       "x": 822,
+       "y": 212,
+       "label": "Slack",
+       "tone": "main",
+       "w": 190
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "st",
+        "e",
+        "s",
+        "p"
+       ],
+       "pose": "point",
+       "stagger": 0.7,
+       "say": [
+        {
+         "text": "Think of a power strip instead.",
+         "pause": 0.5
+        },
+        {
+         "text": "The service is the strip. Every channel is a plug.",
+         "pause": 0.7
+        }
+       ]
+      },
+      {
+       "show": [
+        "st",
+        "e",
+        "s",
+        "p",
+        "w"
+       ],
+       "pose": "open",
+       "mood": "aha",
+       "say": [
+        {
+         "text": "Need Slack? Just plug it in.",
+         "pause": 0.7
+        },
+        {
+         "text": "Any mix you like, and not one extra class.",
+         "pause": 0.8
+        }
+       ]
+      },
+      {
+       "show": [
+        "st",
+        "e",
+        "s",
+        "p",
+        "w"
+       ],
+       "pose": "wave",
+       "say": [
+        {
+         "text": "That's composition.",
+         "pause": 0.5
+        },
+        {
+         "text": "Full lesson on the SWE Path.",
+         "speak": "Full lesson, on the S W E Path."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "short-2-power-strip",
+   "scenes": [
+    {
+     "chapter": "Inheritance vs composition, no code",
+     "type": "diagram",
+     "host": "big",
+     "elements": [
+      {
+       "id": "mom",
+       "kind": "person",
+       "who": "mom",
+       "x": 230,
+       "y": 60,
+       "h": 380
+      },
+      {
+       "id": "kid",
+       "kind": "person",
+       "who": "kid",
+       "x": 660,
+       "y": 190,
+       "h": 250
+      },
+      {
+       "id": "st",
+       "kind": "strip",
+       "x": 0,
+       "y": 348,
+       "w": 940,
+       "h": 100,
+       "sockets": 4,
+       "label": ""
+      },
+      {
+       "id": "lamp",
+       "kind": "plug",
+       "x": 117,
+       "y": 212,
+       "label": "Lamp",
+       "tone": "main"
+      },
+      {
+       "id": "charger",
+       "kind": "plug",
+       "x": 352,
+       "y": 212,
+       "label": "Charger",
+       "tone": "main"
+      },
+      {
+       "id": "fan",
+       "kind": "plug",
+       "x": 587,
+       "y": 212,
+       "label": "Fan",
+       "tone": "main"
+      }
+     ],
+     "texts": [
+      {
+       "id": "t1",
+       "x": 60,
+       "y": 620,
+       "text": "born with it: “is a”",
+       "size": 96,
+       "hand": true,
+       "tone": "bad"
+      },
+      {
+       "id": "t2",
+       "x": 60,
+       "y": 620,
+       "text": "plugged in: “has a”",
+       "size": 96,
+       "hand": true,
+       "tone": "good"
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "mom",
+        "kid"
+       ],
+       "pose": "point",
+       "stagger": 0.6,
+       "say": [
+        {
+         "text": "Inheritance or composition? You already know the difference.",
+         "pause": 0.8
+        },
+        "Think about what you got from your parents. Your eyes. Your hair. Maybe your nose."
+       ]
+      },
+      {
+       "show": [
+        "mom",
+        "kid",
+        "t1"
+       ],
+       "pose": "open",
+       "stagger": 0.5,
+       "say": [
+        {
+         "text": "You didn't choose any of it, and you can't swap it on a Tuesday.",
+         "pause": 0.7
+        },
+        {
+         "text": "That's inheritance. You're born with it, and it stays.",
+         "pause": 1.0
+        }
+       ]
+      },
+      {
+       "show": [
+        "st"
+       ],
+       "pose": "think",
+       "mood": "think",
+       "say": [
+        {
+         "text": "Now think of a power strip.",
+         "pause": 0.7
+        }
+       ]
+      },
+      {
+       "show": [
+        "st",
+        "lamp",
+        "charger",
+        "fan"
+       ],
+       "pose": "open",
+       "mood": "aha",
+       "stagger": 0.9,
+       "say": [
+        {
+         "text": "Does it care what you plug in?",
+         "pause": 1.1
+        },
+        {
+         "text": "Not at all. A lamp, a charger, a fan. If the plug fits, it works.",
+         "pause": 0.7
+        }
+       ]
+      },
+      {
+       "show": [
+        "st",
+        "lamp",
+        "charger",
+        "fan",
+        "t2"
+       ],
+       "pose": "point",
+       "say": [
+        {
+         "text": "Want something different tomorrow? Pull one out, and push another one in.",
+         "pause": 0.7
+        },
+        {
+         "text": "That's composition.",
+         "pause": 1.0
+        }
+       ]
+      },
+      {
+       "show": [
+        "st",
+        "lamp",
+        "charger",
+        "fan",
+        "t2"
+       ],
+       "pose": "wave",
+       "say": [
+        {
+         "text": "So before you type extends, ask: born with it, or plugged in?",
+         "pause": 1.0
+        },
+        {
+         "text": "Full lesson on the SWE Path.",
+         "speak": "Full lesson, on the S W E Path."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "short-3-penguin",
+   "scenes": [
+    {
+     "chapter": "The penguin that breaks your code",
+     "type": "diagram",
+     "host": "big",
+     "nodes": [
+      {
+       "id": "bird",
+       "x": 180,
+       "y": 60,
+       "w": 560,
+       "h": 150,
+       "label": "Bird",
+       "sub": "fly()",
+       "tone": "main",
+       "size": 46
+      },
+      {
+       "id": "peng",
+       "x": 180,
+       "y": 390,
+       "w": 560,
+       "h": 150,
+       "label": "Penguin",
+       "sub": "fly()  …?",
+       "tone": "bad",
+       "size": 46
+      }
+     ],
+     "edges": [
+      {
+       "from": "peng",
+       "to": "bird",
+       "kind": "is"
+      }
+     ],
+     "texts": [
+      {
+       "id": "q",
+       "x": 20,
+       "y": 360,
+       "text": "extends… or not?",
+       "size": 120,
+       "hand": true,
+       "tone": "main"
+      },
+      {
+       "id": "uh",
+       "x": 330,
+       "y": 680,
+       "text": "uh oh.",
+       "size": 120,
+       "hand": true,
+       "tone": "bad"
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "bird",
+        "peng"
+       ],
+       "pose": "open",
+       "mood": "aha",
+       "stagger": 0.5,
+       "say": [
+        {
+         "text": "This penguin is about to break your code.",
+         "pause": 0.9
+        }
+       ]
+      },
+      {
+       "show": [
+        "bird",
+        "peng"
+       ],
+       "pose": "point",
+       "say": [
+        {
+         "text": "You have a Bird class, and birds can fly.",
+         "pause": 0.6
+        },
+        {
+         "text": "You add a penguin. A penguin is a bird, right?",
+         "pause": 1.0
+        }
+       ]
+      },
+      {
+       "show": [
+        "bird",
+        "peng",
+        "uh"
+       ],
+       "shake": [
+        "peng"
+       ],
+       "pose": "open",
+       "mood": "worried",
+       "stagger": 1.0,
+       "say": [
+        {
+         "text": "So... what happens when somebody tells the penguin to fly?",
+         "pause": 1.2
+        }
+       ]
+      },
+      {
+       "show": [
+        "bird",
+        "peng",
+        "uh"
+       ],
+       "pose": "point",
+       "say": [
+        {
+         "text": "That's the test.",
+         "pause": 0.5
+        },
+        {
+         "text": "If the child can do everything the parent promises, inherit.",
+         "pause": 0.8
+        },
+        {
+         "text": "If you just wanted to borrow some of its code, plug it in instead.",
+         "pause": 1.0
+        }
+       ]
+      },
+      {
+       "show": [
+        "bird",
+        "peng",
+        "uh"
+       ],
+       "pose": "wave",
+       "say": [
+        {
+         "text": "Would you have caught it?",
+         "pause": 0.8
+        },
+        {
+         "text": "Full lesson on the SWE Path.",
+         "speak": "Full lesson, on the S W E Path."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

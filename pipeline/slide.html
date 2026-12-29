@@ -1,0 +1,110 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Mono;font-weight:500;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(fonts/jetbrains-mono-latin-700-normal.woff2)}
+@font-face{font-family:Archivo;font-weight:500;src:url(fonts/archivo-latin-500-normal.woff2)}
+@font-face{font-family:Archivo;font-weight:700;src:url(fonts/archivo-latin-700-normal.woff2)}
+@font-face{font-family:Archivo;font-weight:900;src:url(fonts/archivo-latin-900-normal.woff2)}
+:root{--bg:#0f2229;--panel:#17323b;--line:#2c4d57;--ink:#eef5f2;--dim:#9db5ba;--yellow:#ffc547;--bad:#ff8570;--good:#74e2b3}
+*{box-sizing:border-box;margin:0;font-variant-ligatures:none}
+body{width:1920px;height:1080px;background:var(--bg);color:var(--ink);font-family:Archivo;overflow:hidden;position:relative}
+#head{position:absolute;left:110px;right:110px;top:52px;display:flex;justify-content:space-between;align-items:center;font-size:38px;font-weight:700}
+#ticks{display:flex;gap:10px}#ticks i{width:44px;height:8px;background:var(--line)}#ticks i.on{background:var(--yellow)}
+#stage{position:absolute;left:110px;top:140px;width:1700px;height:750px}
+#cap{position:absolute;left:0;right:0;bottom:0;height:158px;background:#081419;display:flex;align-items:center;justify-content:center;text-align:center;font-size:44px;line-height:1.24;font-weight:500;padding:0 220px;text-wrap:balance}
+.code{position:absolute;inset:0;background:var(--panel);display:flex;flex-direction:column}
+.file{font:500 27px Mono;color:var(--dim);padding:20px 36px;border-bottom:2px solid var(--line)}
+.lines{flex:1;display:flex;flex-direction:column;justify-content:center;font-family:Mono;font-weight:500;white-space:pre}
+.lines div{padding:0 36px;border-left:10px solid transparent}
+.lines.f div{opacity:.38}.lines.f div.on{opacity:1;border-color:var(--yellow);background:#1f414c}
+.kw{color:#8fc7ff}.ty{color:var(--yellow)}.st{color:var(--good)}.cm{color:#9db5ba}
+.cols{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.col{background:var(--panel);padding:50px 54px;border-top:12px solid var(--tone)}
+.col h2{font-size:78px;font-weight:900;color:var(--tone);letter-spacing:-1px}
+.col p{font-size:54px;line-height:1.2;font-weight:500;margin-top:38px}
+.col code{font:700 45px Mono}
+.list{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:52px}
+.list div{display:grid;grid-template-columns:110px 1fr;font-size:62px;line-height:1.15;font-weight:700;align-items:baseline}
+.list b{color:var(--yellow);font-weight:900}
+.term{position:absolute;inset:0;background:#081419;border:2px solid var(--line);padding:50px 60px;font:500 42px/1.72 Mono;white-space:pre}
+.term .p{color:var(--yellow)}
+.off{visibility:hidden}
+svg{position:absolute;inset:0;width:1700px;height:750px;overflow:visible}
+@font-face{font-family:Caveat;font-weight:700;src:url(fonts/caveat-latin-700-normal.woff2)}
+.inner{position:relative}#bar{position:absolute;left:0;right:0;background:#1f414c;border-left:10px solid var(--yellow)}.inner div.l{position:relative;background:none!important;border-color:transparent!important}
+#ink{position:absolute;inset:0;width:1700px;height:750px;overflow:visible;pointer-events:none}.hand{font-family:Caveat;font-weight:700}
+#cap.side{padding:0 250px 0 290px}
+body.v{width:1080px;height:1920px}.v #ticks{display:none}.v #head{left:70px;right:130px;top:190px;font-size:74px;line-height:1.05;font-weight:900;color:var(--yellow);text-wrap:balance}
+.v #stage{left:66px;top:390px;transform:scale(.92);transform-origin:0 0}.v #cap{top:1010px;bottom:auto;height:240px;background:none;font-size:56px;line-height:1.16;font-weight:700;padding:0 110px 0 70px}
+</style><script src="people.js"></script>
+<div id="head"><span id="chap"></span><span id="ticks"></span></div><div id="stage"></div><div id="cap"></div>
+<script>
+const $=q=>document.querySelector(q),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const TONE={bad:'var(--bad)',good:'var(--good)',main:'var(--yellow)',plain:'var(--dim)'};
+const KW=/^(abstract|class|interface|extends|implements|return|new|private|public|final|static|for|if|else|var|void|this|import|enum|switch|case|throw|try|catch|while|boolean|int|double|long|null|true|false|record|default|package|protected|super|throws|instanceof)$/;
+function hi(l){return l.replace(/(\/\/.*$)|("(?:[^"\\]|\\.)*")|([A-Za-z_]\w*)|([\s\S])/g,(m,c,s,w,o)=>c?`<span class=cm>${esc(c)}</span>`:s?`<span class=st>${esc(s)}</span>`:w?(KW.test(w)?`<span class=kw>${w}</span>`:/^[A-Z]/.test(w)?`<span class=ty>${w}</span>`:w):esc(o))}
+const cl=x=>Math.max(0,Math.min(1,x)),P=(t,d,l=.35)=>cl((t-d)/l),out=x=>1-(1-x)**3,io=x=>x<.5?4*x**3:1-(2-2*x)**3/2,back=x=>x<=0?0:1+2.2*(x-1)**3+1.2*(x-1)**2;
+let D=0;const at=(d,l=.35)=>{D=Math.max(D,d+l);return d};           // remember when the last movement ends
+const rnd=k=>{const x=Math.sin(k*127.1+3.7)*43758.5;return x-Math.floor(x)-.5};
+function ring(x,y,w,h,k){let d='';for(let i=0;i<=44;i++){const a=-2.2+i/44*(Math.PI*2+.5),r=1+rnd(k)*.04+i/44*.09;d+=(i?'L':'M')+(x+w/2+Math.cos(a)*(w/2+22)*r)+','+(y+h/2+Math.sin(a)*(h/2+10)*r)}return d}
+function wavy(x,y,w,k){let d=`M${x-6},${y}`;for(let i=1;i<=6;i++)d+=` L${x+w*i/6},${y+rnd(k+i)*7}`;return d}
+const ink=(d,p,c,w=6)=>p>0?`<path d="${d}" pathLength="1" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="${1-p}"/>`:'';
+const T={
+code(s,b,q,t){const L=s.code,n=L.length,c=Math.max(...L.map(l=>l.length));
+ const fs=Math.min(42,Math.floor(640/(n*1.45)),Math.floor(1600/(c*.6))),lh=Math.round(fs*1.45);if(fs<28)throw Error(`code too small (${fs}px): ${n} lines, ${c} columns`);
+ const f=b.focus||[],g=q?.focus||[];for(const[a,z]of f)if(a<1||z>n||a>z)throw Error('focus outside code');
+ const on=(f,i)=>f.length?f.some(([a,z])=>i>=a&&i<=z)?1:.36:1,intro=q?0:.1,k=io(P(t,at(q?0:.35+n*.035,.4),.4));
+ const F=f[0]||g[0],G=g[0]||f[0];let bar='';
+ if(F){const y=(G[0]-1)+((F[0]-1)-(G[0]-1))*k,h=(G[1]-G[0]+1)+((F[1]-F[0])-(G[1]-G[0]))*k,o=f.length?(g.length?1:k):1-k;bar=`<div id=bar style="top:${y*lh}px;height:${h*lh}px;opacity:${o};transform-origin:left;transform:scaleX(${g.length?1:k})"></div>`}
+ const lines=L.map((l,i)=>{const e=q?1:out(P(t,at(.1+i*.035,.3),.3));const o=(on(g,i+1)+(on(f,i+1)-on(g,i+1))*k)*e;return `<div class=l data-l=${i+1} style="opacity:${o};transform:translateX(${(1-e)*-26}px)">${hi(l)||' '}</div>`}).join('');
+ return `<div class=code><div class=file>${esc(s.label||s.file.split('/').pop())}</div><div class=lines style="font-size:${fs}px;line-height:${lh}px"><div class=inner>${bar}${lines}</div></div></div><svg id=ink></svg>`},
+compare(s,b,q,t){const cols=s.columns.length,L=v=>Array.isArray(v)?v:[...Array(Math.min(v??99,40)).keys()],now=L(b.show),old=q?L(q.show):[],fresh=now.filter(j=>!old.includes(j));return `<div class=cols>${s.columns.map((c,ci)=>{const e=q?1:out(P(t,at(.08+ci*.14,.45),.45));
+  return `<div class=col style="--tone:${TONE[c.tone]};opacity:${e};transform:translateY(${(1-e)*50}px)"><h2>${esc(c.title)}</h2>${c.items.map((x,k)=>{const j=k*cols+ci,v=!now.includes(j)?0:old.includes(j)?1:out(P(t,at((q?.05:.5)+fresh.indexOf(j)*.5,.4),.4));return `<p style="opacity:${v};transform:translateX(${(1-v)*-34}px)">${esc(x).replace(/`([^`]+)`/g,'<code>$1</code>')}</p>`}).join('')}</div>`}).join('')}</div>`},
+list(s,b,q,t){const n=b.show??99,o=q?(q.show??99):0;return `<div class=list>${s.items.map((x,i)=>{const v=i>=n?0:i<o?1:P(t,at(.1+(i-o)*.2,.45),.45);return `<div style="opacity:${cl(v*2)};transform:translateX(${(1-out(v))*-60}px)"><b style="transform:scale(${back(v)});transform-origin:left">${i+1}</b><span>${esc(x)}</span></div>`}).join('')}</div>`},
+terminal(s,b,q,t){const n=b.show??99,o=q?(q.show??99):0,c=s.command,k=q?c.length:Math.round(P(t,at(.2,.8),.8)*c.length);
+ return `<div class=term><span class=p>$ ${esc(c.slice(0,k))}${k<c.length?'▌':''}</span>\n${s.output.map((l,i)=>{const v=i>=n?0:i<o?1:out(P(t,at((q?.1:1.15)+(i-o)*.28,.2),.2));return `<span style="opacity:${v}">${esc(l)}</span>`}).join('\n')}</div>`},
+diagram(s,b,q,t){const E=s.elements||[];const ids=new Set();for(const e of [...s.nodes||[],...s.texts||[],...E]){ids.add(e.id);for(const i of e.items||[])ids.add(i.id)}
+ const show=b.show||[...ids];for(const i of show)if(!ids.has(i))throw Error('unknown element '+i);
+ const old=new Set(q?q.show||[...ids]:[]),now=new Set(show),fresh=show.filter(i=>!old.has(i));
+ const V=(id,l=.42)=>now.has(id)?(old.has(id)?1:P(t,at(.1+fresh.indexOf(id)*(b.stagger||.13),l),l)):old.has(id)?1-P(t,at(0,.2),.2):0;
+ const pop=(x,y,v,g)=>v<=0?'':`<g opacity="${cl(v*2.5)}" transform="translate(${x} ${y}) scale(${v>=1?1:Math.max(.01,back(v))}) translate(${-x} ${-y})">${g}</g>`;
+ const N=Object.fromEntries((s.nodes||[]).map(n=>[n.id,n])),R={};let o='<svg>';
+ o+=`<defs><marker id=tri markerWidth=26 markerHeight=26 refX=22 refY=12 orient=auto-start-reverse markerUnits=userSpaceOnUse><path d="M2,2 L22,12 L2,22 Z" fill="#0f2229" stroke="#eef5f2" stroke-width=3 /></marker><marker id=dia markerWidth=40 markerHeight=24 refX=2 refY=11 orient=auto markerUnits=userSpaceOnUse><path d="M2,11 L18,2 L34,11 L18,20 Z" fill="#ffc547"/></marker></defs>`;
+ for(const e of s.edges||[]){const a=N[e.from],z=N[e.to],v=Math.min(V(e.from),V(e.to));const ax=a.x+a.w/2,zx=z.x+z.w/2;let p,rev=0;
+  if(a.y>=z.y+z.h){const m=(a.y+z.y+z.h)/2;p=[[zx,z.y+z.h],[zx,m],[ax,m],[ax,a.y]];rev=1}
+  else if(z.y>=a.y+a.h){const m=(z.y+a.y+a.h)/2;p=[[ax,a.y+a.h],[ax,m],[zx,m],[zx,z.y]]}
+  else{const r=z.x>a.x,y=Math.max(a.y,z.y)+Math.min(a.h,z.h)/2;p=[[r?a.x+a.w:a.x,y],[r?z.x:z.x+z.w,y]]}
+  R[e.from+'>'+e.to]=rev?[...p].reverse():p;R[e.to+'>'+e.from]=rev?p:[...p].reverse();
+  if(v<=0)continue;o+=`<path opacity="${cl(v*2-1)}" d="M${p.map(x=>x.join(',')).join(' L')}" fill=none stroke="#eef5f2" stroke-width=4 ${e.kind=='has'?'marker-start="url(#dia)"':(rev?'marker-start="url(#tri)"':'marker-end="url(#tri)"')} ${e.kind=='implements'?'stroke-dasharray="14 10"':''}/>`;
+  if(e.label)o+=`<text opacity="${cl(v*2-1)}" x="${(ax+zx)/2}" y="${Math.max(a.y,z.y)+Math.min(a.h,z.h)/2-24}" text-anchor=middle fill="#9db5ba" font-family=Archivo font-weight=700 font-size=34>${esc(e.label)}</text>`}
+ for(const n of s.nodes||[]){const c=TONE[n.tone||'plain'],fs=n.size||38,y=n.y+n.h/2;
+  if(n.label.length*fs*.6>n.w-20)throw Error('label too wide: '+n.label);
+  const sh=(b.shake||[]).includes(n.id)?Math.sin(t*46)*7*(1-P(t,at(.1,.6),.6)):0;
+  o+=pop(n.x+n.w/2,y,V(n.id),`<g transform="translate(${sh} 0)"><rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} fill="#17323b" stroke="${c}" stroke-width=5 /><text x=${n.x+n.w/2} y=${y+(n.sub?-6:fs*.34)} text-anchor=middle fill="#eef5f2" font-family=Mono font-weight=700 font-size=${fs}>${esc(n.label)}</text>${n.sub?`<text x=${n.x+n.w/2} y=${y+38} text-anchor=middle fill="#9db5ba" font-family=Archivo font-weight=500 font-size=32>${esc(n.sub)}</text>`:''}</g>`)}
+ for(const e of E){const v=V(e.id);
+  if(e.kind=='person'){const w=e.h*540/490,m=(b.moods||{})[e.id]||'happy';o+=v<=0?'':`<g opacity="${cl(v*2)}" transform="translate(0 ${(1-out(v))*70})"><svg data-free x=${e.x-w/2} y=${e.y} width=${w} height=${e.h} viewBox="-70 0 540 490" style="overflow:hidden">${person({who:e.who,mood:m})}</svg><text x=${e.x} y=${e.y+e.h+44} text-anchor=middle fill="#eef5f2" font-family=Archivo font-weight=700 font-size=38>${esc(e.name||'')}</text></g>`}
+  if(e.kind=='strip'){const n=e.sockets||4,g=e.w/n;o+=pop(e.x+e.w/2,e.y+e.h/2,v,`<rect x=${e.x} y=${e.y} width=${e.w} height=${e.h} rx=30 fill="#eef5f2"/><path d="M${e.x+e.w},${e.y+e.h/2} h30" stroke="#eef5f2" stroke-width=14 stroke-linecap=round />${[...Array(n).keys()].map(i=>`<rect x=${e.x+g*i+g/2-46} y=${e.y+18} width=92 height=62 rx=14 fill="#c9d6d3"/><rect x=${e.x+g*i+g/2-22} y=${e.y+32} width=10 height=32 rx=4 fill="#17323b"/><rect x=${e.x+g*i+g/2+12} y=${e.y+32} width=10 height=32 rx=4 fill="#17323b"/>`).join('')}${e.label?`<text x=${e.x+e.w/2} y=${e.y+e.h-20} text-anchor=middle fill="#10262d" font-family=Archivo font-weight=700 font-size=36>${esc(e.label)}</text>`:''}`)}
+  if(e.kind=='plug'){const c=TONE[e.tone||'good'],w=e.w||190,q=out(v);o+=v<=0?'':`<g opacity="${cl(v*3)}" transform="translate(0 ${-(1-q)*150})"><rect x=${e.x-22} y=${e.y+100} width=10 height=42 fill="#9db5ba"/><rect x=${e.x+12} y=${e.y+100} width=10 height=42 fill="#9db5ba"/><rect x=${e.x-w/2} y=${e.y} width=${w} height=104 rx=20 fill="#17323b" stroke="${c}" stroke-width=6 /><text x=${e.x} y=${e.y+64} text-anchor=middle fill="#eef5f2" font-family=Archivo font-weight=700 font-size=38>${esc(e.label)}</text></g>`}
+  if(e.kind=='phone'){const hit=e.items.filter(i=>fresh.includes(i.id));let sh=0;for(const i of hit){const d=.1+fresh.indexOf(i.id)*(b.stagger||.13);if(t>d)sh+=Math.sin((t-d)*70)*7*(1-P(t,at(d,.45),.45))}
+   o+=pop(e.x+e.w/2,e.y+e.h/2,v,`<g transform="translate(${sh} 0)"><rect x=${e.x} y=${e.y} width=${e.w} height=${e.h} rx=34 fill="#081419" stroke="#9db5ba" stroke-width=6 /><rect x=${e.x+e.w/2-34} y=${e.y+16} width=68 height=9 rx=4 fill="#2c4d57"/>${e.items.map((i,k)=>{const y=e.y+46+k*106;return pop(e.x+e.w/2,y+45,V(i.id),`<rect x=${e.x+18} y=${y} width=${e.w-36} height=92 rx=14 fill="#eef5f2"/><text x=${e.x+36} y=${y+37} fill="#4d656c" font-family=Archivo font-weight=700 font-size=25>${esc(i.app)}</text><text x=${e.x+36} y=${y+72} fill="#10262d" font-family=Archivo font-weight=700 font-size=31>${esc(i.text)}</text>`)}).join('')}</g>`)}}
+ for(const x of s.texts||[]){const v=V(x.id),f=x.hand?'Caveat':'Archivo';o+=pop(x.x,x.y-(x.size||64)*.35,v,`<text x=${x.x} y=${x.y} text-anchor="${x.anchor||'start'}" ${x.hand?`transform="rotate(${x.turn??-3} ${x.x} ${x.y})"`:''} fill="${TONE[x.tone]||'#eef5f2'}" font-family=${f} font-weight=${x.hand?700:900} font-size=${x.size||64}>${esc(x.text)}</text>`);
+  if(x.under)o+=ink(wavy(x.x,x.y+18,x.under,x.x+x.y),out(P(t,old.has(x.id)?-9:at(.45+fresh.indexOf(x.id)*.13,.4),.4))*(now.has(x.id)?1:0),TONE[x.tone]||'#eef5f2',8)}
+ (b.flow||[]).forEach((step,k)=>{const d=.45+k*.75,p=io(P(t,at(d,.75),.75));if(p<=0||p>=1)return;for(const key of step){const r=R[key];if(!r)throw Error('no edge '+key);
+  const S=r.slice(1).map((x,i)=>Math.hypot(x[0]-r[i][0],x[1]-r[i][1]));let l=p*S.reduce((a,b)=>a+b),i=0;while(l>S[i]&&i<S.length-1)l-=S[i++];const u=l/(S[i]||1),x=r[i][0]+(r[i+1][0]-r[i][0])*u,y=r[i][1]+(r[i+1][1]-r[i][1])*u;
+  o+=`<g transform="translate(${x} ${y})"><rect x=-34 y=-23 width=68 height=46 rx=6 fill="#ffc547"/><path d="M-32,-20 L0,6 L32,-20" fill=none stroke="#0f2229" stroke-width=5 /></g>`}});
+ return o+'</svg>'}};
+function marks(b,q,t,start){const S=$('#ink');if(!S)return;const B=$('#stage').getBoundingClientRect();let o='';(b.marks||[]).forEach((m,k)=>{
+  const line=$(`[data-l="${m.line}"]`);if(!line)throw Error('mark line '+m.line);const w=document.createTreeWalker(line,4);let full='',nodes=[];while(w.nextNode()){nodes.push([w.currentNode,full.length]);full+=w.currentNode.data}
+  const i=full.indexOf(m.text);if(i<0)throw Error(`mark text not on line ${m.line}: ${m.text}`);const loc=p=>{for(const[n,s]of nodes)if(p<=s+n.data.length)return[n,p-s]};
+  const r=document.createRange();r.setStart(...loc(i+(i?.5:0)|0));r.setEnd(...loc(i+m.text.length));const c=r.getBoundingClientRect(),x=c.left-B.left,y=c.top-B.top,d=at(start+k*.5,.45),p=out(P(t,d,.45)),col=TONE[m.tone||'main'];
+  o+=ink(m.kind=='strike'?`M${x-10},${y+c.height*.62} L${x+c.width+12},${y+c.height*.4}`:m.kind=='underline'?wavy(x,y+c.height+2,c.width,m.line):ring(x,y,c.width,c.height,m.line),p,col);
+  if(m.note){const v=P(t,at(d+.35,.35),.35);if(v>0)o+=`<text class=hand x="${m.x}" y="${m.y}" font-size="${m.size||62}" fill="${col}" opacity="${v}" transform="rotate(-3 ${m.x} ${m.y})">${esc(m.note)}</text>`}});S.innerHTML=o}
+// Draw one frame. t is seconds since this beat began; 1e3 means "finished". Returns how long the movement lasts.
+window.draw=(s,b,q,cap,i,n,t)=>{D=0;$('#chap').textContent=s.chapter;$('#ticks').innerHTML=Array.from({length:n},(_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('');
+ $('#stage').innerHTML=T[s.type](s,b,q,t);marks(b,q,t,q?.45:.5+(s.code?.length||0)*.035);
+ $('#cap').textContent=cap;$('#cap').className=s.host?'':'side';return D};
+window.vertical=()=>document.body.classList.add('v');
+window.check=(s)=>{const V=document.body.classList.contains('v'),bad=[],st=$('#stage').getBoundingClientRect(),right=s.host?st.left+1030*(V?.92:1):st.right;
+ document.querySelectorAll('#stage *').forEach(e=>{if(e.closest('defs,[data-free],[style*="opacity:0;"]')||e.tagName=='svg')return;const r=e.getBoundingClientRect();if(!r.width)return;if(r.right>right+6||r.bottom>st.bottom+6||r.left<st.left-6||r.top<st.top-6)bad.push(e.tagName+' '+e.textContent.slice(0,40))});
+ const rg=document.createRange();rg.selectNodeContents($('#cap'));if(rg.getBoundingClientRect().height>(V?200:125))bad.push('caption too long');if(V&&$('#head').offsetHeight>170)bad.push('title too long');return bad}
+</script>

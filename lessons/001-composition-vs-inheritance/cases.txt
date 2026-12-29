@@ -1,0 +1,4 @@
+sends_through_every_channel_in_order
+no_channels_sends_nothing
+channel_can_be_added_at_runtime
+service_accepts_a_channel_it_has_never_seen

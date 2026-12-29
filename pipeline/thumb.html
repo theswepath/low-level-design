@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Archivo;font-weight:900;src:url(fonts/archivo-latin-900-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1280px;height:720px;background:#0f2229;color:#eef5f2;font-family:Archivo;font-weight:900;overflow:hidden;position:relative}
+#big{position:absolute;left:56px;top:70px;width:770px;font-size:190px;line-height:.92;letter-spacing:-5px}
+#small{position:absolute;left:60px;bottom:64px;font-size:74px;color:#0f2229;background:#ffc547;padding:8px 26px 12px}
+#art{position:absolute;right:-60px;bottom:0;width:680px;height:617px}
+</style><div id="big"></div><div id="small"></div><svg id="art" style="overflow:visible" viewBox="-70 0 540 490"></svg><script src="people.js"></script><script>
+window.draw=t=>{document.querySelector('#big').textContent=t.big;document.querySelector('#small').textContent=t.small||'';document.querySelector('#small').hidden=!t.small;
+document.querySelector('#art').innerHTML=person({pose:t.pose||'open',mood:t.mood||'worried',mouth:t.mouth??0});
+const g=document.querySelector('#big');for(let s=190;s>110&&g.scrollWidth>770;s-=4)g.style.fontSize=s+'px';return g.scrollHeight>470||g.scrollWidth>770}
+</script>

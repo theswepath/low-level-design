@@ -1,0 +1,28 @@
+# The SWE Path: low-level design
+
+Short video lessons on low-level design, with code you can run in Java, Python and Go.
+
+Watch on YouTube: [@theswepath](https://www.youtube.com/@theswepath)
+
+| # | Lesson | Real-life examples |
+|---|---|---|
+| 1 | [Composition vs. Inheritance](lessons/001-composition-vs-inheritance) | [Coffee shop, smart home, online checkout](lessons/001-composition-vs-inheritance/examples) |
+
+Found a mistake, or stuck on an exercise? Open an issue.
+
+## How this repository is organized
+
+| Folder | What it does |
+|---|---|
+| `lessons/` | Code and tests for each lesson, with run instructions |
+| `episodes/` | The script and slides for each video |
+| `pipeline/` | Tests the lesson and renders the video |
+| `publisher/` | Private approval page and the YouTube publishing job |
+| `infra/` | One-time Google Cloud and YouTube setup, run by the owner |
+| `docs/` | Setup guide, channel plan and the daily task prompt |
+
+How an episode moves: Claude drafts it on a `claude/episode-NNN` branch → GitHub Actions tests, renders and checks it → the video goes to private storage → the owner gets an email → the owner signs in and approves that exact version → the publishing job uploads it.
+
+Check the publishing rules: `python3 -m unittest discover -s publisher/tests`
+
+Fonts: Archivo, Caveat and JetBrains Mono (SIL Open Font License, in `pipeline/fonts/`). Voice: Kokoro (Apache 2.0). Speech check: Whisper (MIT) through sherpa-onnx (Apache 2.0).

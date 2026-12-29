@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Review: {{ m.title }}{% endblock %}{% block body %}
+<h1>{{ m.title }}</h1>
+<p class="dim">Episode {{ b.episode }}, {{ (b.checks.duration_seconds // 60)|int }}:{{ "%02d"|format((b.checks.duration_seconds % 60)|int) }}{% if b.dry_run %}, dry run: this version can never be uploaded{% endif %}</p>
+<video controls playsinline preload="metadata" poster="/media/{{ b.id }}/thumbnail.jpg" src="/media/{{ b.id }}/video.mp4"></video>
+{% if message %}<p><b>{{ message }}</b></p>{% endif %}
+<div class="box">
+{% if d %}<p><b>{{ d.decision|capitalize }}</b> by {{ d.by }} at {{ d.at[:16]|replace("T", " ") }} UTC. This can't be changed.</p>
+{% if r %}<p>YouTube result: <b>{{ r.status|replace("_", " ")|lower }}</b>. <a href="https://youtu.be/{{ r.video_id }}">Open on YouTube</a></p>{% if r.thumbnail != "set" %}<p>Thumbnail: {{ r.thumbnail }}</p>{% endif %}{% endif %}
+{% if note %}<p>Not uploaded: {{ note }}</p>{% endif %}
+{% if d.decision == "approved" and (not r or r.status not in ("PUBLISHED", "UPLOADED_BUT_NOT_PUBLIC")) and not b.dry_run %}<form method="post" action="/retry/{{ b.id }}"><button>Try publishing again</button></form>
+<p class="dim">To upload by hand in YouTube Studio instead: <a href="/media/{{ b.id }}/video.mp4?download=1">video</a>, <a href="/media/{{ b.id }}/thumbnail.jpg?download=1">thumbnail</a>, and the text below.</p>{% endif %}
+{% else %}<p>Approving publishes exactly this video, thumbnail and text to YouTube as <b>{{ m.privacyStatus }}</b>. Any change needs a new approval.</p>
+<form method="post" action="/decide/{{ b.id }}"><button name="decision" value="approved">Approve and publish</button><button class="no" name="decision" value="rejected">Reject</button></form>{% endif %}
+</div>
+<h2>Thumbnail</h2><img src="/media/{{ b.id }}/thumbnail.jpg" alt="Video thumbnail">
+<h2>Description</h2><pre>{{ m.description }}</pre>
+<h2>Tags</h2><p>{{ m.tags|join(", ") }}</p>
+<h2>Other settings</h2><p>Category {{ m.categoryId }}, language {{ m.defaultLanguage }}, made for kids: {{ m.selfDeclaredMadeForKids }}, altered or synthetic content label: {{ m.containsSyntheticMedia }}</p>
+<h2>Checks</h2><ul>{% for k, v in b.checks.checks.items() %}<li>{{ k|replace("_", " ") }}: {{ "passed" if v else "FAILED" }}</li>{% endfor %}</ul>
+<p class="dim">Version ID<br><code>{{ b.id }}</code></p>{% endblock %}

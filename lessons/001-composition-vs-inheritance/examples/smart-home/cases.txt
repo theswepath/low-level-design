@@ -1,0 +1,3 @@
+good_night_reaches_every_device
+empty_room_does_nothing
+new_device_joins_the_routine
