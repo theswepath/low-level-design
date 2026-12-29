@@ -1,0 +1,1512 @@
+{
+ "id": "002",
+ "lesson": "lessons/002-program-to-an-interface",
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "thumbnail": {
+  "big": "JUST 1 SWAP?",
+  "small": ""
+ },
+ "metadata": {
+  "title": "Program to an Interface in Java: 4 Broken Lines to 0",
+  "description": "What does \"program to an interface\" mean? Nina wants to swap her payment processor, and four lines of her Java checkout break. We fix the design so the next swap changes none of them.\n\nThe checkout knows one company by name, so it also knows that company's methods, replies and codes. We write down what the checkout needs instead, in its own words, and let each payment company keep that promise in its own class. You'll also see how to test a declined card with a tiny stand-in, and when an interface isn't worth it.\n\nChapters\n{{CHAPTERS}}\n\nCode in Java, Python and Go, with matching tests:\n{{CODE_URL}}\n\nYour turn: add a cash processor without editing Checkout.\n\nSwiftPay and PennyPay are made-up companies. The host is an illustrated character with AI-generated narration. The code is run and tested before each video is made.\n\n#Java #LowLevelDesign #ObjectOrientedProgramming",
+  "tags": [
+   "low level design",
+   "program to an interface",
+   "java interfaces",
+   "java",
+   "object oriented design",
+   "code to an interface",
+   "payment processor design",
+   "lld for beginners"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "privacyStatus": "public",
+  "selfDeclaredMadeForKids": false,
+  "containsSyntheticMedia": false
+ },
+ "scenes": [
+  {
+   "chapter": "One small change, four broken lines",
+   "type": "diagram",
+   "host": "big",
+   "texts": [
+    {
+     "id": "hk",
+     "x": 0,
+     "y": 300,
+     "text": "1 small change",
+     "size": 100
+    },
+    {
+     "id": "hk2",
+     "x": 0,
+     "y": 450,
+     "text": "4 broken lines",
+     "size": 120,
+     "tone": "bad",
+     "under": 905
+    },
+    {
+     "id": "fee",
+     "x": 470,
+     "y": 696,
+     "text": "fees went up!",
+     "size": 64,
+     "hand": true,
+     "tone": "bad"
+    },
+    {
+     "id": "less",
+     "x": 500,
+     "y": 696,
+     "text": "smaller fee",
+     "size": 64,
+     "hand": true,
+     "tone": "good"
+    }
+   ],
+   "elements": [
+    {
+     "id": "nina",
+     "kind": "person",
+     "who": "nina",
+     "name": "Nina",
+     "x": 170,
+     "y": 10,
+     "h": 290
+    },
+    {
+     "id": "ph",
+     "kind": "phone",
+     "x": 400,
+     "y": 60,
+     "w": 520,
+     "h": 200,
+     "items": [
+      {
+       "id": "o",
+       "app": "NEW ORDER",
+       "text": "Lemon cake, $24.50"
+      }
+     ]
+    }
+   ],
+   "nodes": [
+    {
+     "id": "co",
+     "x": 0,
+     "y": 470,
+     "w": 360,
+     "h": 130,
+     "label": "Checkout",
+     "tone": "main"
+    },
+    {
+     "id": "sw",
+     "x": 500,
+     "y": 470,
+     "w": 350,
+     "h": 130,
+     "label": "SwiftPay",
+     "tone": "plain"
+    },
+    {
+     "id": "pe",
+     "x": 500,
+     "y": 470,
+     "w": 350,
+     "h": 130,
+     "label": "PennyPay",
+     "tone": "good"
+    }
+   ],
+   "edges": [
+    {
+     "from": "co",
+     "to": "sw",
+     "kind": "arrow"
+    },
+    {
+     "from": "co",
+     "to": "pe",
+     "kind": "arrow"
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "hk",
+      "hk2"
+     ],
+     "pose": "open",
+     "mood": "aha",
+     "stagger": 1.6,
+     "say": [
+      {
+       "text": "Nina wants to change one small thing in her online shop.",
+       "pause": 0.5
+      },
+      {
+       "text": "So why are four lines of her checkout about to break?",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "nina",
+      "ph",
+      "o",
+      "co",
+      "sw"
+     ],
+     "pose": "point",
+     "stagger": 0.4,
+     "say": [
+      {
+       "text": "Nina bakes cakes. When somebody orders one, a company called SwiftPay charges the card.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "nina",
+      "ph",
+      "o",
+      "co",
+      "sw",
+      "fee"
+     ],
+     "shake": [
+      "sw"
+     ],
+     "pose": "think",
+     "mood": "worried",
+     "say": [
+      {
+       "text": "It all works fine, until SwiftPay puts its fees up.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "nina",
+      "ph",
+      "o",
+      "co",
+      "pe",
+      "less"
+     ],
+     "pose": "open",
+     "mood": "happy",
+     "say": [
+      {
+       "text": "But there's PennyPay. Same job, smaller fee.",
+       "pause": 0.5
+      },
+      {
+       "text": "So we just swap them, right?",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Where the checkout gets stuck",
+   "type": "code",
+   "file": "java/before/Before.java",
+   "region": "checkout",
+   "label": "Before.java (tied to one company)",
+   "beats": [
+    {
+     "focus": [
+      [
+       4,
+       10
+      ]
+     ],
+     "say": [
+      {
+       "text": "Here's her checkout. Charge the card, look at the reply, hand back a receipt.",
+       "pause": 0.5
+      },
+      {
+       "text": "It's not bad code. It works.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       2,
+       2
+      ]
+     ],
+     "mood": "think",
+     "marks": [
+      {
+       "line": 2,
+       "text": "SwiftPay",
+       "tone": "bad",
+       "note": "by name!",
+       "x": 1345,
+       "y": 205
+      }
+     ],
+     "say": [
+      {
+       "text": "But look what it asks for. Not a payment company. SwiftPay, by name.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       5,
+       6
+      ]
+     ],
+     "mood": "worried",
+     "marks": [
+      {
+       "line": 5,
+       "text": "SwiftReply",
+       "tone": "bad"
+      },
+      {
+       "line": 6,
+       "text": "200",
+       "tone": "bad",
+       "note": "SwiftPay's way to say yes",
+       "x": 1010,
+       "y": 440
+      }
+     ],
+     "say": [
+      {
+       "text": "Then it reads SwiftPay's reply, and it even knows SwiftPay's private code for yes.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       2,
+       2
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       9,
+       9
+      ]
+     ],
+     "mood": "worried",
+     "marks": [
+      {
+       "line": 2,
+       "text": "SwiftPay",
+       "tone": "bad"
+      },
+      {
+       "line": 5,
+       "text": "SwiftReply",
+       "tone": "bad"
+      },
+      {
+       "line": 6,
+       "text": "200",
+       "tone": "bad"
+      },
+      {
+       "line": 9,
+       "text": "chargeId",
+       "tone": "bad"
+      }
+     ],
+     "speed": 0.97,
+     "say": [
+      {
+       "text": "So how many lines have to change?",
+       "pause": 1.0
+      },
+      {
+       "text": "There they are. Four.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Where the checkout gets stuck",
+   "type": "diagram",
+   "nodes": [
+    {
+     "id": "s",
+     "x": 0,
+     "y": 30,
+     "w": 760,
+     "h": 130,
+     "label": "SwiftPay",
+     "tone": "main",
+     "size": 46
+    },
+    {
+     "id": "s1",
+     "x": 0,
+     "y": 220,
+     "w": 760,
+     "h": 130,
+     "label": "charge(card, 2450, \"USD\")",
+     "tone": "plain",
+     "size": 38
+    },
+    {
+     "id": "s2",
+     "x": 0,
+     "y": 410,
+     "w": 760,
+     "h": 130,
+     "label": "status: 200",
+     "tone": "plain",
+     "size": 42
+    },
+    {
+     "id": "p",
+     "x": 940,
+     "y": 30,
+     "w": 760,
+     "h": 130,
+     "label": "PennyPay",
+     "tone": "good",
+     "size": 46
+    },
+    {
+     "id": "p1",
+     "x": 940,
+     "y": 220,
+     "w": 760,
+     "h": 130,
+     "label": "send(card, \"24.50\")",
+     "tone": "plain",
+     "size": 38
+    },
+    {
+     "id": "p2",
+     "x": 940,
+     "y": 410,
+     "w": 760,
+     "h": 130,
+     "label": "ok: true",
+     "tone": "plain",
+     "size": 42
+    }
+   ],
+   "texts": [
+    {
+     "id": "t",
+     "x": 850,
+     "y": 690,
+     "text": "same job, different words",
+     "size": 96,
+     "hand": true,
+     "tone": "main",
+     "anchor": "middle"
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "s",
+      "p"
+     ],
+     "mood": "think",
+     "say": [
+      {
+       "text": "Could we just find and replace the name?",
+       "pause": 1.0
+      },
+      {
+       "text": "Sadly, no.",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "show": [
+      "s",
+      "p",
+      "s1",
+      "p1"
+     ],
+     "stagger": 1.3,
+     "say": [
+      {
+       "text": "SwiftPay wants the price in cents. PennyPay wants dollars, written as text.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "s",
+      "p",
+      "s1",
+      "p1",
+      "s2",
+      "p2"
+     ],
+     "stagger": 1.0,
+     "say": [
+      {
+       "text": "One answers with a number. The other just says okay.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "s",
+      "p",
+      "s1",
+      "p1",
+      "s2",
+      "p2",
+      "t"
+     ],
+     "mood": "aha",
+     "say": [
+      {
+       "text": "Neither one is wrong. Our checkout just learned to speak one company's language.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "The rental car",
+   "type": "diagram",
+   "host": "big",
+   "elements": [
+    {
+     "id": "omar",
+     "kind": "person",
+     "who": "omar",
+     "name": "Omar",
+     "x": 150,
+     "y": 0,
+     "h": 250
+    }
+   ],
+   "nodes": [
+    {
+     "id": "w",
+     "x": 330,
+     "y": 60,
+     "w": 190,
+     "h": 190,
+     "label": "steer",
+     "tone": "main",
+     "round": true,
+     "size": 36
+    },
+    {
+     "id": "g",
+     "x": 550,
+     "y": 60,
+     "w": 190,
+     "h": 190,
+     "label": "go",
+     "tone": "main",
+     "round": true,
+     "size": 36
+    },
+    {
+     "id": "b",
+     "x": 770,
+     "y": 60,
+     "w": 190,
+     "h": 190,
+     "label": "stop",
+     "tone": "main",
+     "round": true,
+     "size": 36
+    },
+    {
+     "id": "c1r",
+     "x": 90,
+     "y": 322,
+     "w": 220,
+     "h": 80,
+     "label": "",
+     "tone": "plain"
+    },
+    {
+     "id": "c1",
+     "x": 0,
+     "y": 400,
+     "w": 410,
+     "h": 120,
+     "label": "gas",
+     "tone": "plain"
+    },
+    {
+     "id": "c1a",
+     "x": 50,
+     "y": 486,
+     "w": 100,
+     "h": 100,
+     "label": "",
+     "tone": "plain",
+     "round": true
+    },
+    {
+     "id": "c1b",
+     "x": 260,
+     "y": 486,
+     "w": 100,
+     "h": 100,
+     "label": "",
+     "tone": "plain",
+     "round": true
+    },
+    {
+     "id": "c2r",
+     "x": 550,
+     "y": 322,
+     "w": 220,
+     "h": 80,
+     "label": "",
+     "tone": "plain"
+    },
+    {
+     "id": "c2",
+     "x": 460,
+     "y": 400,
+     "w": 410,
+     "h": 120,
+     "label": "electric",
+     "tone": "plain",
+     "size": 32
+    },
+    {
+     "id": "c2a",
+     "x": 510,
+     "y": 486,
+     "w": 100,
+     "h": 100,
+     "label": "",
+     "tone": "plain",
+     "round": true
+    },
+    {
+     "id": "c2b",
+     "x": 720,
+     "y": 486,
+     "w": 100,
+     "h": 100,
+     "label": "",
+     "tone": "plain",
+     "round": true
+    }
+   ],
+   "texts": [
+    {
+     "id": "q",
+     "x": 330,
+     "y": 370,
+     "text": "new car. can he drive it?",
+     "size": 70,
+     "hand": true,
+     "tone": "main"
+    },
+    {
+     "id": "pr",
+     "x": 40,
+     "y": 690,
+     "text": "the pedals are a promise",
+     "size": 98,
+     "hand": true,
+     "tone": "good"
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "omar",
+      "q"
+     ],
+     "pose": "point",
+     "stagger": 0.7,
+     "say": [
+      {
+       "text": "Leave the code for a second, and meet Omar. He's just picked up a rental car.",
+       "pause": 0.5
+      },
+      {
+       "text": "He's never seen this model. Can he drive it?",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "omar",
+      "w",
+      "g",
+      "b"
+     ],
+     "pose": "open",
+     "mood": "aha",
+     "stagger": 0.5,
+     "say": [
+      {
+       "text": "Sure he can. There's a wheel, there's a go pedal, there's a stop pedal.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "omar",
+      "w",
+      "g",
+      "b",
+      "c1r",
+      "c1",
+      "c1a",
+      "c1b",
+      "c2r",
+      "c2",
+      "c2a",
+      "c2b"
+     ],
+     "pose": "think",
+     "mood": "think",
+     "stagger": 0.25,
+     "say": [
+      {
+       "text": "Does he ask what's under the hood?",
+       "pause": 1.0
+      },
+      {
+       "text": "Why would he? Gas or electric, stop still means stop.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "omar",
+      "w",
+      "g",
+      "b",
+      "c1r",
+      "c1",
+      "c1a",
+      "c1b",
+      "c2r",
+      "c2",
+      "c2a",
+      "c2b",
+      "pr"
+     ],
+     "tones": {
+      "w": "good",
+      "g": "good",
+      "b": "good"
+     },
+     "pose": "count",
+     "mood": "aha",
+     "speed": 0.95,
+     "say": [
+      {
+       "text": "Those pedals are a promise, and it helps both sides.",
+       "pause": 0.7
+      },
+      {
+       "text": "Omar can drive any car. And the car maker can change the engine.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Write down the promise",
+   "type": "code",
+   "file": "java/src/PaymentProcessor.java",
+   "region": "processor",
+   "beats": [
+    {
+     "focus": [],
+     "mood": "think",
+     "say": [
+      {
+       "text": "So what are the pedals for Nina's checkout?",
+       "pause": 1.0
+      },
+      {
+       "text": "Here's the trick. Don't start from what SwiftPay offers.",
+       "pause": 0.6
+      },
+      {
+       "text": "Start from what the checkout needs.",
+       "pause": 0.9
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       2,
+       2
+      ]
+     ],
+     "marks": [
+      {
+       "line": 2,
+       "text": "pay",
+       "note": "what the checkout needs",
+       "x": 560,
+       "y": 600
+      }
+     ],
+     "say": [
+      {
+       "text": "Here's a card, and here's an amount. Please take the payment.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       2,
+       2
+      ]
+     ],
+     "mood": "aha",
+     "marks": [
+      {
+       "line": 2,
+       "text": "PaymentResult",
+       "tone": "good",
+       "note": "yes or no, and a receipt",
+       "x": 180,
+       "y": 600
+      }
+     ],
+     "say": [
+      {
+       "text": "And tell me two things: did it work, and what's the receipt?",
+       "pause": 0.7
+      },
+      {
+       "text": "No secret codes. Nothing in here belongs to any one company.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Write down the promise",
+   "type": "code",
+   "file": "java/src/Checkout.java",
+   "region": "checkout",
+   "beats": [
+    {
+     "focus": [
+      [
+       2,
+       6
+      ]
+     ],
+     "marks": [
+      {
+       "line": 4,
+       "text": "PaymentProcessor",
+       "tone": "good",
+       "note": "any company!",
+       "x": 1000,
+       "y": 235
+      }
+     ],
+     "say": [
+      {
+       "text": "Now the checkout holds a payment processor. Any payment processor.",
+       "pause": 0.6
+      },
+      "Somebody else picks one and hands it in."
+     ]
+    },
+    {
+     "focus": [
+      [
+       8,
+       14
+      ]
+     ],
+     "say": [
+      {
+       "text": "The rest reads almost like English. Pay. Not approved? Say so. Otherwise, here's your receipt.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "focus": [],
+     "mood": "aha",
+     "say": [
+      {
+       "text": "Can you spot SwiftPay anywhere?",
+       "pause": 1.2
+      },
+      {
+       "text": "Me neither.",
+       "pause": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Write down the promise",
+   "type": "code",
+   "file": "java/src/PennyPayProcessor.java",
+   "region": "class",
+   "label": "PennyPayProcessor.java (main part)",
+   "beats": [
+    {
+     "focus": [
+      [
+       1,
+       2
+      ]
+     ],
+     "mood": "think",
+     "say": [
+      {
+       "text": "So where did all those company words go?",
+       "pause": 1.0
+      },
+      {
+       "text": "Into one small class for each company. This one's for PennyPay.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       5,
+       6
+      ]
+     ],
+     "marks": [
+      {
+       "line": 5,
+       "text": "dollars(cents)",
+       "tone": "good",
+       "note": "their words in…",
+       "x": 1330,
+       "y": 330
+      },
+      {
+       "line": 6,
+       "text": "PaymentResult",
+       "tone": "good",
+       "note": "…our words out",
+       "x": 1000,
+       "y": 645
+      }
+     ],
+     "say": [
+      {
+       "text": "It turns our cents into their dollars, then turns their answer back into ours.",
+       "pause": 0.6
+      },
+      {
+       "text": "Like a translator, standing at the door.",
+       "pause": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Both sides meet at the promise",
+   "type": "diagram",
+   "nodes": [
+    {
+     "id": "co",
+     "x": 60,
+     "y": 60,
+     "w": 560,
+     "h": 160,
+     "label": "Checkout",
+     "tone": "main",
+     "sub": "only knows the promise",
+     "size": 46
+    },
+    {
+     "id": "pp",
+     "x": 980,
+     "y": 60,
+     "w": 660,
+     "h": 160,
+     "label": "PaymentProcessor",
+     "tone": "main",
+     "sub": "interface: pay(card, cents)",
+     "size": 46
+    },
+    {
+     "id": "s",
+     "x": 300,
+     "y": 470,
+     "w": 600,
+     "h": 140,
+     "label": "SwiftPayProcessor",
+     "tone": "plain"
+    },
+    {
+     "id": "p",
+     "x": 1010,
+     "y": 470,
+     "w": 600,
+     "h": 140,
+     "label": "PennyPayProcessor",
+     "tone": "good"
+    }
+   ],
+   "edges": [
+    {
+     "from": "co",
+     "to": "pp",
+     "kind": "has",
+     "label": "has a"
+    },
+    {
+     "from": "s",
+     "to": "pp",
+     "kind": "implements"
+    },
+    {
+     "from": "p",
+     "to": "pp",
+     "kind": "implements"
+    }
+   ],
+   "texts": [
+    {
+     "id": "t",
+     "x": 0,
+     "y": 725,
+     "text": "program to an interface",
+     "size": 80,
+     "tone": "good",
+     "under": 1000
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "co",
+      "pp"
+     ],
+     "stagger": 0.6,
+     "say": [
+      {
+       "text": "Step back and look at the shape. The checkout only touches the promise.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "co",
+      "pp",
+      "s",
+      "p"
+     ],
+     "stagger": 0.6,
+     "say": [
+      {
+       "text": "Down here, each company keeps that promise in its own way.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "co",
+      "pp",
+      "s",
+      "p"
+     ],
+     "flow": [
+      [
+       "co>pp"
+      ],
+      [
+       "pp>p"
+      ]
+     ],
+     "say": [
+      {
+       "text": "So the checkout says pay, and whoever's plugged in does the work.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "co",
+      "pp",
+      "s",
+      "p",
+      "t"
+     ],
+     "mood": "aha",
+     "speed": 0.95,
+     "say": [
+      {
+       "text": "That's what people mean by programming to an interface.",
+       "pause": 0.6
+      },
+      {
+       "text": "You lean on the promise, not on whoever's keeping it today.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Swap it and run it",
+   "type": "code",
+   "file": "java/src/Main.java",
+   "region": "main",
+   "beats": [
+    {
+     "focus": [
+      [
+       1,
+       2
+      ]
+     ],
+     "say": [
+      {
+       "text": "Let's try it. One lemon cake, paid through SwiftPay.",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       4,
+       6
+      ]
+     ],
+     "marks": [
+      {
+       "line": 4,
+       "text": "PennyPayProcessor",
+       "tone": "good",
+       "note": "the whole swap",
+       "x": 1290,
+       "y": 462
+      }
+     ],
+     "say": [
+      {
+       "text": "Then we swap to PennyPay. Same cake. And one more order, with a card that gets declined.",
+       "pause": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Swap it and run it",
+   "type": "terminal",
+   "command": "java -cp out Main",
+   "beats": [
+    {
+     "show": 2,
+     "say": [
+      {
+       "text": "Two cakes, two companies, and two receipts.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": 3,
+     "mood": "aha",
+     "say": [
+      {
+       "text": "And the bad card gets a polite no.",
+       "pause": 0.8
+      },
+      {
+       "text": "So how many lines of the checkout changed for that swap?",
+       "pause": 1.0
+      },
+      {
+       "text": "Zero.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "A pretend payment company",
+   "type": "code",
+   "file": "java/test/CheckoutTest.java",
+   "region": "fake",
+   "label": "CheckoutTest.java (one of the tests)",
+   "beats": [
+    {
+     "focus": [
+      [
+       1,
+       2
+      ]
+     ],
+     "mood": "think",
+     "say": [
+      {
+       "text": "Oh, and you get a bonus. How would you test a declined card, without calling a real company?",
+       "pause": 1.0
+      },
+      {
+       "text": "Make up a payment company that always says no. That's all it takes.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       4,
+       5
+      ]
+     ],
+     "mood": "aha",
+     "marks": [
+      {
+       "line": 4,
+       "text": "alwaysNo",
+       "tone": "good",
+       "note": "it can't tell!",
+       "x": 1130,
+       "y": 490
+      }
+     ],
+     "say": [
+      {
+       "text": "Hand it to the checkout. The checkout can't tell, and it doesn't need to.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "When not to bother",
+   "type": "diagram",
+   "host": "big",
+   "nodes": [
+    {
+     "id": "m",
+     "x": 180,
+     "y": 60,
+     "w": 560,
+     "h": 150,
+     "label": "Menu",
+     "tone": "main",
+     "sub": "interface",
+     "size": 46
+    },
+    {
+     "id": "mi",
+     "x": 180,
+     "y": 390,
+     "w": 560,
+     "h": 150,
+     "label": "MenuImpl",
+     "tone": "bad",
+     "sub": "the only one there is",
+     "size": 46
+    }
+   ],
+   "edges": [
+    {
+     "from": "mi",
+     "to": "m",
+     "kind": "implements"
+    }
+   ],
+   "texts": [
+    {
+     "id": "q",
+     "x": 10,
+     "y": 360,
+     "text": "interfaces everywhere?",
+     "size": 112,
+     "hand": true,
+     "tone": "main"
+    },
+    {
+     "id": "uh",
+     "x": 270,
+     "y": 690,
+     "text": "but… why?",
+     "size": 120,
+     "hand": true,
+     "tone": "bad"
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "q"
+     ],
+     "pose": "think",
+     "mood": "think",
+     "say": [
+      {
+       "text": "So does every class need an interface now?",
+       "pause": 1.0
+      },
+      {
+       "text": "Please, no.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "m",
+      "mi",
+      "uh"
+     ],
+     "shake": [
+      "mi"
+     ],
+     "pose": "open",
+     "mood": "worried",
+     "stagger": 0.8,
+     "say": [
+      {
+       "text": "Nina's shop has one menu, and nobody's planning a second.",
+       "pause": 0.6
+      },
+      {
+       "text": "An interface there is just one more file to click through.",
+       "pause": 0.9
+      }
+     ]
+    },
+    {
+     "show": [
+      "m",
+      "mi",
+      "uh"
+     ],
+     "pose": "point",
+     "say": [
+      {
+       "text": "Wait for a second version. A real one, or a stand-in for your tests.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "One question to keep",
+   "type": "diagram",
+   "host": "big",
+   "nodes": [
+    {
+     "id": "co",
+     "x": 0,
+     "y": 30,
+     "w": 380,
+     "h": 130,
+     "label": "Checkout",
+     "tone": "main"
+    },
+    {
+     "id": "pp",
+     "x": 500,
+     "y": 30,
+     "w": 480,
+     "h": 130,
+     "label": "PaymentProcessor",
+     "tone": "main"
+    },
+    {
+     "id": "s",
+     "x": 0,
+     "y": 330,
+     "w": 300,
+     "h": 120,
+     "label": "SwiftPay",
+     "tone": "plain"
+    },
+    {
+     "id": "p",
+     "x": 335,
+     "y": 330,
+     "w": 300,
+     "h": 120,
+     "label": "PennyPay",
+     "tone": "plain"
+    },
+    {
+     "id": "c",
+     "x": 670,
+     "y": 330,
+     "w": 310,
+     "h": 120,
+     "label": "Cash?",
+     "tone": "good"
+    }
+   ],
+   "edges": [
+    {
+     "from": "co",
+     "to": "pp",
+     "kind": "has"
+    },
+    {
+     "from": "s",
+     "to": "pp",
+     "kind": "implements"
+    },
+    {
+     "from": "p",
+     "to": "pp",
+     "kind": "implements"
+    },
+    {
+     "from": "c",
+     "to": "pp",
+     "kind": "implements"
+    }
+   ],
+   "texts": [
+    {
+     "id": "k",
+     "x": 40,
+     "y": 650,
+     "text": "what do I need?",
+     "size": 120,
+     "hand": true,
+     "tone": "good",
+     "under": 700
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "k"
+     ],
+     "pose": "count",
+     "stagger": 0.6,
+     "speed": 0.95,
+     "say": [
+      {
+       "text": "If you keep one question from today, keep this one.",
+       "pause": 0.6
+      },
+      {
+       "text": "What does my code need?",
+       "pause": 0.8
+      },
+      {
+       "text": "Not, who happens to do it right now.",
+       "pause": 1.1
+      }
+     ]
+    },
+    {
+     "show": [
+      "k",
+      "co",
+      "pp",
+      "s",
+      "p",
+      "c"
+     ],
+     "pose": "point",
+     "mood": "aha",
+     "stagger": 0.35,
+     "say": [
+      {
+       "text": "Now you try. Some of Nina's customers pay cash at the counter.",
+       "pause": 0.6
+      },
+      {
+       "text": "Can you add a cash processor without opening the checkout?",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "k",
+      "co",
+      "pp",
+      "s",
+      "p",
+      "c"
+     ],
+     "pose": "open",
+     "say": [
+      {
+       "text": "The code's below, in Java, Python, and Go. If something won't fit, tell me where you got stuck.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "k",
+      "co",
+      "pp",
+      "s",
+      "p",
+      "c"
+     ],
+     "pose": "wave",
+     "say": [
+      {
+       "text": "Next time: one invoice class that adds up, saves, and prints. What could go wrong?",
+       "pause": 0.9
+      },
+      "See you then."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+counts_saved_photos
+reports_photos_that_did_not_fit
+backup_works_with_any_store

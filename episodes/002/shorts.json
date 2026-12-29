@@ -1,0 +1,924 @@
+{
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "clips": [
+  {
+   "name": "short-1-four-broken-lines",
+   "scenes": [
+    {
+     "chapter": "The swap that broke the checkout",
+     "type": "diagram",
+     "host": "big",
+     "texts": [
+      {
+       "id": "hk",
+       "x": 0,
+       "y": 300,
+       "text": "1 small change",
+       "size": 100
+      },
+      {
+       "id": "hk2",
+       "x": 0,
+       "y": 450,
+       "text": "4 broken lines",
+       "size": 120,
+       "tone": "bad",
+       "under": 905
+      },
+      {
+       "id": "fee",
+       "x": 470,
+       "y": 696,
+       "text": "fees went up!",
+       "size": 64,
+       "hand": true,
+       "tone": "bad"
+      },
+      {
+       "id": "less",
+       "x": 500,
+       "y": 696,
+       "text": "smaller fee",
+       "size": 64,
+       "hand": true,
+       "tone": "good"
+      }
+     ],
+     "elements": [
+      {
+       "id": "nina",
+       "kind": "person",
+       "who": "nina",
+       "name": "Nina",
+       "x": 170,
+       "y": 10,
+       "h": 290
+      },
+      {
+       "id": "ph",
+       "kind": "phone",
+       "x": 400,
+       "y": 60,
+       "w": 520,
+       "h": 200,
+       "items": [
+        {
+         "id": "o",
+         "app": "NEW ORDER",
+         "text": "Lemon cake, $24.50"
+        }
+       ]
+      }
+     ],
+     "nodes": [
+      {
+       "id": "co",
+       "x": 0,
+       "y": 470,
+       "w": 360,
+       "h": 130,
+       "label": "Checkout",
+       "tone": "main"
+      },
+      {
+       "id": "sw",
+       "x": 500,
+       "y": 470,
+       "w": 350,
+       "h": 130,
+       "label": "SwiftPay",
+       "tone": "plain"
+      },
+      {
+       "id": "pe",
+       "x": 500,
+       "y": 470,
+       "w": 350,
+       "h": 130,
+       "label": "PennyPay",
+       "tone": "good"
+      }
+     ],
+     "edges": [
+      {
+       "from": "co",
+       "to": "sw",
+       "kind": "arrow"
+      },
+      {
+       "from": "co",
+       "to": "pe",
+       "kind": "arrow"
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "hk",
+        "hk2"
+       ],
+       "pose": "open",
+       "mood": "aha",
+       "stagger": 1.2,
+       "say": [
+        {
+         "text": "One small change. Four broken lines. Whose fault is it?",
+         "pause": 0.9
+        }
+       ]
+      },
+      {
+       "show": [
+        "nina",
+        "ph",
+        "o",
+        "co",
+        "sw"
+       ],
+       "pose": "point",
+       "stagger": 0.35,
+       "say": [
+        {
+         "text": "Nina sells cakes online, and a company called SwiftPay charges the cards.",
+         "pause": 0.6
+        }
+       ]
+      },
+      {
+       "show": [
+        "nina",
+        "ph",
+        "o",
+        "co",
+        "pe",
+        "less"
+       ],
+       "pose": "open",
+       "say": [
+        {
+         "text": "PennyPay does the same job for a smaller fee. Easy swap, right?",
+         "pause": 0.9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "chapter": "The swap that broke the checkout",
+     "type": "diagram",
+     "host": "big",
+     "nodes": [
+      {
+       "id": "a",
+       "x": 0,
+       "y": 20,
+       "w": 960,
+       "h": 110,
+       "label": "SwiftPay swift",
+       "tone": "plain",
+       "size": 38
+      },
+      {
+       "id": "b",
+       "x": 0,
+       "y": 150,
+       "w": 960,
+       "h": 110,
+       "label": "SwiftReply reply = swift.charge(…)",
+       "tone": "plain",
+       "size": 38
+      },
+      {
+       "id": "c",
+       "x": 0,
+       "y": 280,
+       "w": 960,
+       "h": 110,
+       "label": "reply.status() != 200",
+       "tone": "plain",
+       "size": 38
+      },
+      {
+       "id": "d",
+       "x": 0,
+       "y": 410,
+       "w": 960,
+       "h": 110,
+       "label": "reply.chargeId()",
+       "tone": "plain",
+       "size": 38
+      }
+     ],
+     "texts": [
+      {
+       "id": "t",
+       "x": 0,
+       "y": 680,
+       "text": "all SwiftPay's words",
+       "size": 110,
+       "hand": true,
+       "tone": "bad",
+       "under": 760
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "pose": "count",
+       "mood": "think",
+       "stagger": 0.55,
+       "say": [
+        {
+         "text": "But look what her checkout knows. The company's name, its method, its codes, its receipt.",
+         "pause": 0.7
+        }
+       ]
+      },
+      {
+       "show": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "t"
+       ],
+       "tones": {
+        "a": "bad",
+        "b": "bad",
+        "c": "bad",
+        "d": "bad"
+       },
+       "shake": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "pose": "open",
+       "mood": "worried",
+       "say": [
+        {
+         "text": "Four lines, all in SwiftPay's words. So all four break.",
+         "pause": 0.9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "chapter": "The swap that broke the checkout",
+     "type": "diagram",
+     "host": "big",
+     "nodes": [
+      {
+       "id": "co",
+       "x": 200,
+       "y": 20,
+       "w": 560,
+       "h": 130,
+       "label": "Checkout",
+       "tone": "main",
+       "size": 44
+      },
+      {
+       "id": "pp",
+       "x": 200,
+       "y": 250,
+       "w": 560,
+       "h": 150,
+       "label": "PaymentProcessor",
+       "tone": "main",
+       "sub": "pay(card, cents)",
+       "size": 44
+      },
+      {
+       "id": "s",
+       "x": 0,
+       "y": 520,
+       "w": 460,
+       "h": 130,
+       "label": "SwiftPay",
+       "tone": "plain",
+       "size": 40
+      },
+      {
+       "id": "p",
+       "x": 500,
+       "y": 520,
+       "w": 460,
+       "h": 130,
+       "label": "PennyPay",
+       "tone": "good",
+       "size": 40
+      }
+     ],
+     "edges": [
+      {
+       "from": "co",
+       "to": "pp",
+       "kind": "arrow"
+      },
+      {
+       "from": "s",
+       "to": "pp",
+       "kind": "implements"
+      },
+      {
+       "from": "p",
+       "to": "pp",
+       "kind": "implements"
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "co",
+        "pp"
+       ],
+       "pose": "point",
+       "mood": "aha",
+       "stagger": 0.5,
+       "say": [
+        {
+         "text": "So write down what the checkout needs. Take this card, and this amount.",
+         "pause": 0.6
+        }
+       ]
+      },
+      {
+       "show": [
+        "co",
+        "pp",
+        "s",
+        "p"
+       ],
+       "pose": "open",
+       "stagger": 0.4,
+       "say": [
+        {
+         "text": "Each company fits itself to that. Next time you swap, the checkout doesn't change.",
+         "pause": 0.8
+        }
+       ]
+      },
+      {
+       "show": [
+        "co",
+        "pp",
+        "s",
+        "p"
+       ],
+       "flow": [
+        [
+         "co>pp"
+        ],
+        [
+         "pp>p"
+        ]
+       ],
+       "pose": "wave",
+       "say": [
+        {
+         "text": "That's programming to an interface.",
+         "pause": 0.6
+        },
+        {
+         "text": "Full lesson on the SWE Path.",
+         "speak": "Full lesson, on the S W E Path."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "short-2-rental-car",
+   "scenes": [
+    {
+     "chapter": "Interfaces, explained with a car",
+     "type": "diagram",
+     "host": "big",
+     "elements": [
+      {
+       "id": "omar",
+       "kind": "person",
+       "who": "omar",
+       "name": "Omar",
+       "x": 150,
+       "y": 0,
+       "h": 250
+      }
+     ],
+     "nodes": [
+      {
+       "id": "w",
+       "x": 330,
+       "y": 60,
+       "w": 190,
+       "h": 190,
+       "label": "steer",
+       "tone": "main",
+       "round": true,
+       "size": 36
+      },
+      {
+       "id": "g",
+       "x": 550,
+       "y": 60,
+       "w": 190,
+       "h": 190,
+       "label": "go",
+       "tone": "main",
+       "round": true,
+       "size": 36
+      },
+      {
+       "id": "b",
+       "x": 770,
+       "y": 60,
+       "w": 190,
+       "h": 190,
+       "label": "stop",
+       "tone": "main",
+       "round": true,
+       "size": 36
+      },
+      {
+       "id": "c1r",
+       "x": 90,
+       "y": 322,
+       "w": 220,
+       "h": 80,
+       "label": "",
+       "tone": "plain"
+      },
+      {
+       "id": "c1",
+       "x": 0,
+       "y": 400,
+       "w": 410,
+       "h": 120,
+       "label": "gas",
+       "tone": "plain"
+      },
+      {
+       "id": "c1a",
+       "x": 50,
+       "y": 486,
+       "w": 100,
+       "h": 100,
+       "label": "",
+       "tone": "plain",
+       "round": true
+      },
+      {
+       "id": "c1b",
+       "x": 260,
+       "y": 486,
+       "w": 100,
+       "h": 100,
+       "label": "",
+       "tone": "plain",
+       "round": true
+      },
+      {
+       "id": "c2r",
+       "x": 550,
+       "y": 322,
+       "w": 220,
+       "h": 80,
+       "label": "",
+       "tone": "plain"
+      },
+      {
+       "id": "c2",
+       "x": 460,
+       "y": 400,
+       "w": 410,
+       "h": 120,
+       "label": "electric",
+       "tone": "plain",
+       "size": 32
+      },
+      {
+       "id": "c2a",
+       "x": 510,
+       "y": 486,
+       "w": 100,
+       "h": 100,
+       "label": "",
+       "tone": "plain",
+       "round": true
+      },
+      {
+       "id": "c2b",
+       "x": 720,
+       "y": 486,
+       "w": 100,
+       "h": 100,
+       "label": "",
+       "tone": "plain",
+       "round": true
+      }
+     ],
+     "texts": [
+      {
+       "id": "q",
+       "x": 330,
+       "y": 370,
+       "text": "new car. can he drive it?",
+       "size": 70,
+       "hand": true,
+       "tone": "main"
+      },
+      {
+       "id": "pr",
+       "x": 40,
+       "y": 690,
+       "text": "the pedals are a promise",
+       "size": 98,
+       "hand": true,
+       "tone": "good"
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "omar",
+        "q"
+       ],
+       "pose": "open",
+       "mood": "aha",
+       "stagger": 0.5,
+       "say": [
+        {
+         "text": "If you've ever driven a rental car, you already understand interfaces.",
+         "pause": 0.8
+        },
+        {
+         "text": "Omar's never seen this model. Can he drive it?",
+         "pause": 1.0
+        }
+       ]
+      },
+      {
+       "show": [
+        "omar",
+        "w",
+        "g",
+        "b"
+       ],
+       "pose": "point",
+       "stagger": 0.5,
+       "say": [
+        {
+         "text": "Sure he can. There's a wheel, there's a go pedal, there's a stop pedal.",
+         "pause": 0.7
+        }
+       ]
+      },
+      {
+       "show": [
+        "omar",
+        "w",
+        "g",
+        "b",
+        "c1r",
+        "c1",
+        "c1a",
+        "c1b",
+        "c2r",
+        "c2",
+        "c2a",
+        "c2b"
+       ],
+       "pose": "think",
+       "mood": "think",
+       "stagger": 0.25,
+       "say": [
+        {
+         "text": "Does he ask what's under the hood?",
+         "pause": 1.0
+        },
+        {
+         "text": "Why would he? Gas or electric, stop still means stop.",
+         "pause": 0.8
+        }
+       ]
+      },
+      {
+       "show": [
+        "omar",
+        "w",
+        "g",
+        "b",
+        "c1r",
+        "c1",
+        "c1a",
+        "c1b",
+        "c2r",
+        "c2",
+        "c2a",
+        "c2b",
+        "pr"
+       ],
+       "tones": {
+        "w": "good",
+        "g": "good",
+        "b": "good"
+       },
+       "pose": "count",
+       "mood": "aha",
+       "say": [
+        {
+         "text": "Those pedals are a promise, and it helps both sides.",
+         "pause": 0.7
+        },
+        {
+         "text": "Omar can drive any car. And the car maker can change the engine.",
+         "pause": 0.9
+        }
+       ]
+      },
+      {
+       "show": [
+        "omar",
+        "w",
+        "g",
+        "b",
+        "c1r",
+        "c1",
+        "c1a",
+        "c1b",
+        "c2r",
+        "c2",
+        "c2a",
+        "c2b",
+        "pr"
+       ],
+       "pose": "open",
+       "say": [
+        {
+         "text": "In code, that promise is called an interface.",
+         "pause": 0.6
+        },
+        {
+         "text": "Write your code for the pedals, not for the engine.",
+         "pause": 0.9
+        }
+       ]
+      },
+      {
+       "show": [
+        "omar",
+        "w",
+        "g",
+        "b",
+        "c1r",
+        "c1",
+        "c1a",
+        "c1b",
+        "c2r",
+        "c2",
+        "c2a",
+        "c2b",
+        "pr"
+       ],
+       "pose": "wave",
+       "say": [
+        {
+         "text": "Full lesson on the SWE Path.",
+         "speak": "Full lesson, on the S W E Path."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "short-3-always-no",
+   "scenes": [
+    {
+     "chapter": "How to test a declined payment",
+     "type": "diagram",
+     "host": "big",
+     "nodes": [
+      {
+       "id": "co",
+       "x": 0,
+       "y": 60,
+       "w": 400,
+       "h": 140,
+       "label": "Checkout",
+       "tone": "main",
+       "size": 44
+      },
+      {
+       "id": "real",
+       "x": 560,
+       "y": 60,
+       "w": 420,
+       "h": 140,
+       "label": "SwiftPay",
+       "tone": "plain",
+       "size": 44
+      },
+      {
+       "id": "no",
+       "x": 560,
+       "y": 60,
+       "w": 420,
+       "h": 140,
+       "label": "AlwaysNo",
+       "tone": "good",
+       "size": 44,
+       "sub": "pay(…) says no"
+      },
+      {
+       "id": "r",
+       "x": 0,
+       "y": 380,
+       "w": 980,
+       "h": 140,
+       "label": "Pie: card declined",
+       "tone": "good",
+       "size": 48
+      }
+     ],
+     "edges": [
+      {
+       "from": "co",
+       "to": "real",
+       "kind": "arrow"
+      },
+      {
+       "from": "co",
+       "to": "no",
+       "kind": "arrow"
+      }
+     ],
+     "texts": [
+      {
+       "id": "q",
+       "x": 10,
+       "y": 330,
+       "text": "real company, every test?",
+       "size": 92,
+       "hand": true,
+       "tone": "bad"
+      },
+      {
+       "id": "pr",
+       "x": 10,
+       "y": 330,
+       "text": "same promise",
+       "size": 92,
+       "hand": true,
+       "tone": "main"
+      },
+      {
+       "id": "ok",
+       "x": 10,
+       "y": 645,
+       "text": "tested. no card needed.",
+       "size": 96,
+       "hand": true,
+       "tone": "good"
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "co",
+        "real"
+       ],
+       "pose": "open",
+       "mood": "aha",
+       "stagger": 0.4,
+       "say": [
+        {
+         "text": "How do you test a declined card, without a declined card?",
+         "pause": 1.0
+        }
+       ]
+      },
+      {
+       "show": [
+        "co",
+        "real",
+        "q"
+       ],
+       "flow": [
+        [
+         "co>real"
+        ]
+       ],
+       "pose": "think",
+       "mood": "worried",
+       "say": [
+        {
+         "text": "Call a real payment company every time you run your tests? Slow, and a bit scary.",
+         "pause": 0.8
+        }
+       ]
+      },
+      {
+       "show": [
+        "co",
+        "real"
+       ],
+       "pose": "point",
+       "say": [
+        {
+         "text": "But your checkout only needs one promise: give me a card and an amount, and I'll say yes or no.",
+         "pause": 0.7
+        }
+       ]
+      },
+      {
+       "show": [
+        "co",
+        "no",
+        "pr"
+       ],
+       "pose": "open",
+       "mood": "aha",
+       "say": [
+        {
+         "text": "So make up a company that keeps that promise, and always says no.",
+         "pause": 0.7
+        }
+       ]
+      },
+      {
+       "show": [
+        "co",
+        "no",
+        "pr",
+        "r"
+       ],
+       "flow": [
+        [
+         "co>no"
+        ],
+        [
+         "no>co"
+        ]
+       ],
+       "pose": "point",
+       "say": [
+        {
+         "text": "Hand it to the checkout. It asks, it hears no, and it says card declined.",
+         "pause": 0.7
+        }
+       ]
+      },
+      {
+       "show": [
+        "co",
+        "no",
+        "r",
+        "ok"
+       ],
+       "pose": "count",
+       "mood": "happy",
+       "say": [
+        {
+         "text": "The checkout can't tell the difference, because it only ever knew the promise.",
+         "pause": 0.9
+        }
+       ]
+      },
+      {
+       "show": [
+        "co",
+        "no",
+        "r",
+        "ok"
+       ],
+       "pose": "wave",
+       "say": [
+        {
+         "text": "What would you swap for a stand-in?",
+         "pause": 0.9
+        },
+        {
+         "text": "Full lesson on the SWE Path.",
+         "speak": "Full lesson, on the S W E Path."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
