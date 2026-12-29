@@ -1,0 +1,1408 @@
+{
+ "id": "003",
+ "lesson": "lessons/003-single-responsibility",
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "thumbnail": {
+  "big": "WHO ASKED?",
+  "small": ""
+ },
+ "metadata": {
+  "title": "Single Responsibility in Java: 1 Class, 3 Jobs, 1 Broken File",
+  "description": "What is the single responsibility principle, and how do you know where to split a class? Maya wants a dollar sign on her printed invoice. One line of Java later, the page looks great and her saved files won't load.\n\nHer Invoice class adds up, prints and saves, and two of those jobs share one hidden helper. We find who would ask for each part to change, then give each reason its own class. You'll also see why two loops that look alike can be fine, and when splitting a class is a bad idea.\n\nChapters\n{{CHAPTERS}}\n\nCode in Java, Python and Go, with matching tests:\n{{CODE_URL}}\n\nYour turn: add a \"your bike's ready\" text message without opening the printer or the file class.\n\nIn the code, \"the file\" is the text that would be saved in it. The host is an illustrated character with AI-generated narration. The code is run and tested before each video is made.\n\n#Java #LowLevelDesign #SOLID",
+  "tags": [
+   "low level design",
+   "single responsibility principle",
+   "solid principles",
+   "java",
+   "srp java",
+   "object oriented design",
+   "clean code java",
+   "lld for beginners"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "privacyStatus": "public",
+  "selfDeclaredMadeForKids": false,
+  "containsSyntheticMedia": false
+ },
+ "scenes": [
+  {
+   "chapter": "Fix the paper, break the file",
+   "type": "diagram",
+   "host": "big",
+   "texts": [
+    {
+     "id": "hk",
+     "x": 0,
+     "y": 300,
+     "text": "+ 1 dollar sign",
+     "size": 104
+    },
+    {
+     "id": "hk2",
+     "x": 0,
+     "y": 450,
+     "text": "0 files load",
+     "size": 130,
+     "tone": "bad",
+     "under": 790
+    },
+    {
+     "id": "huh",
+     "x": 330,
+     "y": 630,
+     "text": "$4,500?!",
+     "size": 110,
+     "tone": "bad",
+     "hand": true
+    },
+    {
+     "id": "nice",
+     "x": 330,
+     "y": 630,
+     "text": "much better",
+     "size": 100,
+     "tone": "good",
+     "hand": true
+    }
+   ],
+   "elements": [
+    {
+     "id": "maya",
+     "kind": "person",
+     "who": "maya",
+     "name": "Maya",
+     "x": 135,
+     "y": 10,
+     "h": 290
+    }
+   ],
+   "nodes": [
+    {
+     "id": "inv",
+     "x": 300,
+     "y": 30,
+     "w": 580,
+     "h": 130,
+     "label": "Invoice",
+     "tone": "main",
+     "size": 46
+    },
+    {
+     "id": "a1",
+     "x": 300,
+     "y": 200,
+     "w": 580,
+     "h": 120,
+     "label": "New chain: 4500",
+     "tone": "plain",
+     "size": 44
+    },
+    {
+     "id": "a2",
+     "x": 300,
+     "y": 360,
+     "w": 580,
+     "h": 120,
+     "label": "Brake pads: 1850",
+     "tone": "plain",
+     "size": 44
+    },
+    {
+     "id": "b1",
+     "x": 300,
+     "y": 200,
+     "w": 580,
+     "h": 120,
+     "label": "New chain: $45.00",
+     "tone": "good",
+     "size": 44
+    },
+    {
+     "id": "b2",
+     "x": 300,
+     "y": 360,
+     "w": 580,
+     "h": 120,
+     "label": "Brake pads: $18.50",
+     "tone": "good",
+     "size": 44
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "hk",
+      "hk2"
+     ],
+     "pose": "open",
+     "mood": "worried",
+     "stagger": 1.6,
+     "say": [
+      {
+       "text": "You add one dollar sign to an invoice, and your saved files stop loading.",
+       "pause": 0.5
+      },
+      {
+       "text": "How?",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "maya",
+      "inv",
+      "a1",
+      "a2"
+     ],
+     "pose": "point",
+     "stagger": 0.4,
+     "say": [
+      {
+       "text": "Maya fixes bikes. When you pick yours up, she hands you this.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "maya",
+      "inv",
+      "a1",
+      "a2",
+      "huh"
+     ],
+     "pose": "think",
+     "mood": "worried",
+     "moods": {
+      "maya": "worried"
+     },
+     "say": [
+      {
+       "text": "See the problem? That's forty-five dollars, in cents.",
+       "pause": 0.5
+      },
+      {
+       "text": "Imagine getting that bill for a bike chain.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "maya",
+      "inv",
+      "b1",
+      "b2",
+      "nice"
+     ],
+     "pose": "open",
+     "mood": "happy",
+     "stagger": 0.4,
+     "say": [
+      {
+       "text": "So you add a dollar sign and a dot. One line of code, and the page looks great.",
+       "pause": 0.7
+      },
+      {
+       "text": "Done, right?",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Fix the paper, break the file",
+   "type": "diagram",
+   "elements": [
+    {
+     "id": "leo",
+     "kind": "person",
+     "who": "leo",
+     "name": "Leo",
+     "x": 170,
+     "y": 30,
+     "h": 300
+    }
+   ],
+   "nodes": [
+    {
+     "id": "f1",
+     "x": 420,
+     "y": 60,
+     "w": 560,
+     "h": 120,
+     "label": "New chain: $45.00",
+     "tone": "plain",
+     "size": 44
+    },
+    {
+     "id": "f2",
+     "x": 420,
+     "y": 220,
+     "w": 560,
+     "h": 120,
+     "label": "Brake pads: $18.50",
+     "tone": "plain",
+     "size": 44
+    },
+    {
+     "id": "prog",
+     "x": 1200,
+     "y": 110,
+     "w": 440,
+     "h": 180,
+     "label": "load()",
+     "tone": "main",
+     "size": 54
+    },
+    {
+     "id": "err",
+     "x": 420,
+     "y": 420,
+     "w": 1220,
+     "h": 130,
+     "label": "For input string: \"$45.00\"",
+     "tone": "bad",
+     "size": 48
+    }
+   ],
+   "edges": [
+    {
+     "from": "f1",
+     "to": "prog",
+     "kind": "line"
+    },
+    {
+     "from": "f2",
+     "to": "prog",
+     "kind": "line"
+    }
+   ],
+   "texts": [
+    {
+     "id": "t",
+     "x": 560,
+     "y": 700,
+     "text": "who told the file?",
+     "size": 100,
+     "tone": "main",
+     "hand": true
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "leo",
+      "f1",
+      "f2"
+     ],
+     "stagger": 0.5,
+     "say": [
+      {
+       "text": "Next morning, Leo sits down to do her books. He needs yesterday's invoices.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "leo",
+      "f1",
+      "f2",
+      "prog",
+      "err"
+     ],
+     "stagger": 0.9,
+     "mood": "worried",
+     "shake": [
+      "prog"
+     ],
+     "moods": {
+      "leo": "worried"
+     },
+     "say": [
+      {
+       "text": "He loads the first one, and it falls over.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "leo",
+      "f1",
+      "f2",
+      "prog",
+      "err",
+      "t"
+     ],
+     "mood": "think",
+     "moods": {
+      "leo": "worried"
+     },
+     "say": [
+      {
+       "text": "The loading code wants a plain number. It got a dollar sign.",
+       "pause": 0.7
+      },
+      {
+       "text": "But we only changed the paper. We never touched the saving. Did we?",
+       "pause": 1.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Three jobs, one shared line",
+   "type": "code",
+   "file": "java/before/Before.java",
+   "region": "jobs",
+   "label": "Before.java (inside the Invoice class)",
+   "beats": [
+    {
+     "focus": [],
+     "say": [
+      {
+       "text": "Here's the class. It does three jobs.",
+       "pause": 0.6
+      },
+      {
+       "text": "It adds up, it prints, and it saves.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       5,
+       8
+      ]
+     ],
+     "mood": "think",
+     "marks": [
+      {
+       "line": 6,
+       "text": "rows()",
+       "tone": "main"
+      },
+      {
+       "line": 8,
+       "text": "rows()",
+       "tone": "main",
+       "note": "same one!",
+       "x": 1000,
+       "y": 430
+      }
+     ],
+     "say": [
+      {
+       "text": "Now, look at how print makes its rows. It calls a helper.",
+       "pause": 0.6
+      },
+      {
+       "text": "And what does save call?",
+       "pause": 1.0
+      },
+      {
+       "text": "The same helper.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       13,
+       13
+      ]
+     ],
+     "mood": "worried",
+     "marks": [
+      {
+       "line": 13,
+       "text": "dollars(i.cents())",
+       "tone": "bad",
+       "note": "paper AND file",
+       "x": 1010,
+       "y": 725
+      }
+     ],
+     "say": [
+      {
+       "text": "Now find your one little change. This line used to say cents. Now it says dollars.",
+       "pause": 0.6
+      },
+      {
+       "text": "You made it for the paper.",
+       "pause": 0.7
+      },
+      {
+       "text": "The file got it too.",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       10,
+       15
+      ]
+     ],
+     "mood": "think",
+     "say": [
+      {
+       "text": "And sharing that code felt smart, didn't it? Why write the same loop twice?",
+       "pause": 0.7
+      },
+      {
+       "text": "On the day you wrote it, it even worked.",
+       "pause": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "The shower and the kitchen tap",
+   "type": "diagram",
+   "host": "big",
+   "elements": [
+    {
+     "id": "kid",
+     "kind": "person",
+     "who": "kid",
+     "name": "",
+     "x": 150,
+     "y": 0,
+     "h": 240
+    },
+    {
+     "id": "mom",
+     "kind": "person",
+     "who": "mom",
+     "name": "",
+     "x": 770,
+     "y": 0,
+     "h": 240
+    }
+   ],
+   "nodes": [
+    {
+     "id": "sh",
+     "x": 0,
+     "y": 290,
+     "w": 300,
+     "h": 110,
+     "label": "shower",
+     "tone": "good",
+     "size": 44
+    },
+    {
+     "id": "tap",
+     "x": 620,
+     "y": 290,
+     "w": 300,
+     "h": 110,
+     "label": "kitchen",
+     "tone": "plain",
+     "size": 44
+    },
+    {
+     "id": "pipe",
+     "x": 210,
+     "y": 540,
+     "w": 500,
+     "h": 110,
+     "label": "one hidden pipe",
+     "tone": "main",
+     "size": 44
+    }
+   ],
+   "edges": [
+    {
+     "from": "pipe",
+     "to": "sh",
+     "kind": "line"
+    },
+    {
+     "from": "pipe",
+     "to": "tap",
+     "kind": "line"
+    }
+   ],
+   "texts": [
+    {
+     "id": "warm",
+     "x": 330,
+     "y": 150,
+     "text": "ahh, warm",
+     "size": 84,
+     "tone": "good",
+     "hand": true
+    },
+    {
+     "id": "cold",
+     "x": 330,
+     "y": 150,
+     "text": "COLD!",
+     "size": 130,
+     "tone": "bad",
+     "hand": true
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "kid",
+      "sh",
+      "warm"
+     ],
+     "pose": "open",
+     "stagger": 0.4,
+     "say": [
+      {
+       "text": "You might know this feeling already. You're in the shower, and it's lovely and warm.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "kid",
+      "sh",
+      "mom",
+      "tap",
+      "cold"
+     ],
+     "pose": "open",
+     "mood": "worried",
+     "tones": {
+      "sh": "bad"
+     },
+     "stagger": 0.5,
+     "moods": {
+      "kid": "worried"
+     },
+     "say": [
+      {
+       "text": "Then somebody in the kitchen wants to wash a cup.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "kid",
+      "sh",
+      "mom",
+      "tap",
+      "cold"
+     ],
+     "pose": "think",
+     "mood": "think",
+     "tones": {
+      "sh": "bad"
+     },
+     "moods": {
+      "kid": "worried"
+     },
+     "say": [
+      {
+       "text": "Whose fault is that?",
+       "pause": 1.0
+      },
+      {
+       "text": "Nobody's. She turned on a tap. That's what taps are for.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "kid",
+      "sh",
+      "mom",
+      "tap",
+      "pipe"
+     ],
+     "pose": "point",
+     "mood": "aha",
+     "stagger": 0.4,
+     "moods": {
+      "kid": "worried"
+     },
+     "tones": {
+      "sh": "bad"
+     },
+     "flow": [
+      [
+       "pipe>tap"
+      ],
+      [
+       "pipe>sh"
+      ]
+     ],
+     "say": [
+      {
+       "text": "The trouble's in the wall. Two people, two needs, and one pipe they didn't know they shared.",
+       "pause": 0.9
+      }
+     ]
+    },
+    {
+     "show": [
+      "kid",
+      "sh",
+      "mom",
+      "tap",
+      "pipe"
+     ],
+     "pose": "count",
+     "mood": "aha",
+     "speed": 0.95,
+     "tones": {
+      "sh": "bad",
+      "pipe": "bad"
+     },
+     "moods": {
+      "kid": "worried"
+     },
+     "say": [
+      {
+       "text": "That helper is our pipe.",
+       "pause": 0.8
+      },
+      {
+       "text": "Printing asked for something new, and saving got the cold water.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Who would ask for this?",
+   "type": "diagram",
+   "elements": [
+    {
+     "id": "cu",
+     "kind": "person",
+     "who": "omar",
+     "name": "the customer",
+     "x": 270,
+     "y": 170,
+     "h": 250
+    },
+    {
+     "id": "leo",
+     "kind": "person",
+     "who": "leo",
+     "name": "Leo",
+     "x": 850,
+     "y": 170,
+     "h": 250
+    },
+    {
+     "id": "maya",
+     "kind": "person",
+     "who": "maya",
+     "name": "Maya",
+     "x": 1430,
+     "y": 170,
+     "h": 250
+    }
+   ],
+   "nodes": [
+    {
+     "id": "one",
+     "x": 50,
+     "y": 10,
+     "w": 1600,
+     "h": 110,
+     "label": "class Invoice",
+     "tone": "bad",
+     "size": 48
+    },
+    {
+     "id": "pr",
+     "x": 50,
+     "y": 500,
+     "w": 440,
+     "h": 110,
+     "label": "print",
+     "tone": "plain",
+     "size": 46
+    },
+    {
+     "id": "sa",
+     "x": 630,
+     "y": 500,
+     "w": 440,
+     "h": 110,
+     "label": "save",
+     "tone": "plain",
+     "size": 46
+    },
+    {
+     "id": "ad",
+     "x": 1210,
+     "y": 500,
+     "w": 440,
+     "h": 110,
+     "label": "add up",
+     "tone": "plain",
+     "size": 46
+    }
+   ],
+   "texts": [
+    {
+     "id": "q",
+     "x": 850,
+     "y": 430,
+     "text": "where do we cut?",
+     "size": 150,
+     "tone": "main",
+     "hand": true,
+     "anchor": "middle"
+    },
+    {
+     "id": "t",
+     "x": 850,
+     "y": 725,
+     "text": "one reason to change",
+     "size": 84,
+     "tone": "good",
+     "anchor": "middle"
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "one",
+      "q"
+     ],
+     "mood": "think",
+     "speed": 0.97,
+     "say": [
+      {
+       "text": "So where do we split this class? By size? By number of methods?",
+       "pause": 1.0
+      },
+      {
+       "text": "Neither. Ask who would want each part to change.",
+       "pause": 0.9
+      }
+     ]
+    },
+    {
+     "show": [
+      "one",
+      "cu",
+      "pr"
+     ],
+     "stagger": 0.6,
+     "say": [
+      {
+       "text": "Who cares how the page looks? The people who pay the bill.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "one",
+      "cu",
+      "pr",
+      "leo",
+      "sa"
+     ],
+     "stagger": 0.6,
+     "say": [
+      {
+       "text": "Who cares about the file? Leo, because his program has to read it.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "one",
+      "cu",
+      "pr",
+      "leo",
+      "sa",
+      "maya",
+      "ad"
+     ],
+     "stagger": 0.6,
+     "say": [
+      {
+       "text": "And the adding up? That's Maya. They're her prices.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "cu",
+      "pr",
+      "leo",
+      "sa",
+      "maya",
+      "ad",
+      "t"
+     ],
+     "mood": "aha",
+     "speed": 0.95,
+     "tones": {
+      "pr": "good",
+      "sa": "good",
+      "ad": "good"
+     },
+     "say": [
+      {
+       "text": "Three people, three reasons to change. So give each one a home.",
+       "pause": 0.7
+      },
+      {
+       "text": "That's the single responsibility principle. One class, one reason to change.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "One home for each reason",
+   "type": "code",
+   "file": "java/src/Invoice.java",
+   "region": "invoice",
+   "beats": [
+    {
+     "focus": [
+      [
+       8,
+       12
+      ]
+     ],
+     "marks": [
+      {
+       "line": 10,
+       "text": "total()",
+       "tone": "good",
+       "note": "Maya's part",
+       "x": 640,
+       "y": 560
+      }
+     ],
+     "say": [
+      {
+       "text": "So here's the new invoice. It knows the items, and it knows the total.",
+       "pause": 0.7
+      },
+      {
+       "text": "Paper? Files? Never heard of them.",
+       "pause": 0.7
+      },
+      {
+       "text": "If Maya changes how she adds things up, this is the file you open.",
+       "pause": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "One home for each reason",
+   "type": "code",
+   "file": "java/src/InvoicePrinter.java",
+   "region": "printer",
+   "label": "InvoicePrinter.java (main part)",
+   "beats": [
+    {
+     "focus": [
+      [
+       5,
+       6
+      ]
+     ],
+     "marks": [
+      {
+       "line": 6,
+       "text": "dollars(i.cents())",
+       "tone": "good",
+       "note": "for customers",
+       "x": 1300,
+       "y": 490
+      }
+     ],
+     "say": [
+      {
+       "text": "The printer makes the page. Here's your dollar sign, safe at home.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "focus": [],
+     "say": [
+      {
+       "text": "Want a logo tomorrow? You come here, and nowhere else.",
+       "pause": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "One home for each reason",
+   "type": "code",
+   "file": "java/src/InvoiceFile.java",
+   "region": "file",
+   "label": "InvoiceFile.java (the writing part)",
+   "beats": [
+    {
+     "focus": [
+      [
+       5,
+       6
+      ]
+     ],
+     "marks": [
+      {
+       "line": 6,
+       "text": "i.cents()",
+       "tone": "good",
+       "note": "for Leo",
+       "x": 1080,
+       "y": 490
+      }
+     ],
+     "say": [
+      {
+       "text": "And the file keeps plain cents, the way Leo needs them.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       4,
+       7
+      ]
+     ],
+     "mood": "think",
+     "say": [
+      {
+       "text": "Hold on. Isn't that nearly the same loop again?",
+       "pause": 1.0
+      },
+      {
+       "text": "It is, and that's okay. They look alike today, but they answer to different people.",
+       "pause": 0.8
+      },
+      {
+       "text": "Share them again, and you're back in that shower.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Run it",
+   "type": "code",
+   "file": "java/src/Main.java",
+   "region": "main",
+   "beats": [
+    {
+     "focus": [
+      [
+       1,
+       5
+      ]
+     ],
+     "say": [
+      {
+       "text": "Let's try it. Same bike, same two items. We print the page.",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       7,
+       9
+      ]
+     ],
+     "marks": [
+      {
+       "line": 9,
+       "text": "read",
+       "tone": "main"
+      }
+     ],
+     "say": [
+      {
+       "text": "Then we write the text for the file, and read it straight back. That's the part that broke.",
+       "pause": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Run it",
+   "type": "terminal",
+   "command": "java -cp out Main",
+   "beats": [
+    {
+     "show": 3,
+     "say": [
+      {
+       "text": "There's the page, dollar signs and all.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": 5,
+     "say": [
+      {
+       "text": "In the file, plain numbers.",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "show": 6,
+     "mood": "aha",
+     "say": [
+      {
+       "text": "And it reads back. Sixty-three fifty, both times.",
+       "pause": 0.8
+      },
+      {
+       "text": "How much does the file class know about dollar signs? Nothing at all.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "When to leave it alone",
+   "type": "diagram",
+   "host": "big",
+   "nodes": [
+    {
+     "id": "box",
+     "x": 60,
+     "y": 40,
+     "w": 860,
+     "h": 130,
+     "label": "InvoiceFile",
+     "tone": "main",
+     "size": 48
+    },
+    {
+     "id": "w",
+     "x": 60,
+     "y": 270,
+     "w": 400,
+     "h": 130,
+     "label": "write",
+     "tone": "plain",
+     "size": 46
+    },
+    {
+     "id": "r",
+     "x": 520,
+     "y": 270,
+     "w": 400,
+     "h": 130,
+     "label": "read",
+     "tone": "plain",
+     "size": 46
+    }
+   ],
+   "texts": [
+    {
+     "id": "q",
+     "x": 10,
+     "y": 350,
+     "text": "a class for everything?",
+     "size": 108,
+     "tone": "main",
+     "hand": true
+    },
+    {
+     "id": "same",
+     "x": 70,
+     "y": 600,
+     "text": "they change together",
+     "size": 96,
+     "tone": "good",
+     "hand": true
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "q"
+     ],
+     "pose": "think",
+     "mood": "think",
+     "say": [
+      {
+       "text": "So should every method get its own class now?",
+       "pause": 1.0
+      },
+      {
+       "text": "Oh, please don't. Ten tiny files for one tiny idea is its own kind of mess.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "w",
+      "r"
+     ],
+     "pose": "point",
+     "mood": "think",
+     "stagger": 0.6,
+     "say": [
+      {
+       "text": "Look at our file class. It writes, and it reads. Is that two jobs?",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "w",
+      "r",
+      "box",
+      "same"
+     ],
+     "pose": "open",
+     "mood": "aha",
+     "stagger": 0.5,
+     "tones": {
+      "w": "good",
+      "r": "good"
+     },
+     "say": [
+      {
+       "text": "If the format changes, both have to change, together. Same reason, same home.",
+       "pause": 0.9
+      }
+     ]
+    },
+    {
+     "show": [
+      "w",
+      "r",
+      "box",
+      "same"
+     ],
+     "pose": "open",
+     "mood": "happy",
+     "tones": {
+      "w": "good",
+      "r": "good"
+     },
+     "say": [
+      {
+       "text": "And if a small class is tidy and nobody's fighting over it, leave it alone.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "One question to keep",
+   "type": "diagram",
+   "host": "big",
+   "nodes": [
+    {
+     "id": "inv",
+     "x": 300,
+     "y": 20,
+     "w": 400,
+     "h": 120,
+     "label": "Invoice",
+     "tone": "main",
+     "size": 44
+    },
+    {
+     "id": "pr",
+     "x": 0,
+     "y": 290,
+     "w": 310,
+     "h": 120,
+     "label": "Printer",
+     "tone": "plain",
+     "size": 40
+    },
+    {
+     "id": "fi",
+     "x": 345,
+     "y": 290,
+     "w": 310,
+     "h": 120,
+     "label": "File",
+     "tone": "plain",
+     "size": 40
+    },
+    {
+     "id": "tx",
+     "x": 690,
+     "y": 290,
+     "w": 310,
+     "h": 120,
+     "label": "Text?",
+     "tone": "good",
+     "size": 40
+    }
+   ],
+   "edges": [
+    {
+     "from": "pr",
+     "to": "inv",
+     "kind": "line"
+    },
+    {
+     "from": "fi",
+     "to": "inv",
+     "kind": "line"
+    },
+    {
+     "from": "tx",
+     "to": "inv",
+     "kind": "line"
+    }
+   ],
+   "texts": [
+    {
+     "id": "k",
+     "x": 20,
+     "y": 570,
+     "text": "who would ask me",
+     "size": 108,
+     "tone": "good",
+     "hand": true
+    },
+    {
+     "id": "k2",
+     "x": 160,
+     "y": 690,
+     "text": "to change this?",
+     "size": 108,
+     "tone": "good",
+     "hand": true
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "k",
+      "k2"
+     ],
+     "pose": "count",
+     "mood": "aha",
+     "stagger": 1.4,
+     "speed": 0.95,
+     "say": [
+      {
+       "text": "Next time you open a class, ask one thing.",
+       "pause": 0.6
+      },
+      {
+       "text": "Who would ask me to change this?",
+       "pause": 0.8
+      },
+      {
+       "text": "If you hear two different names, you've found your split.",
+       "pause": 1.1
+      }
+     ]
+    },
+    {
+     "show": [
+      "k",
+      "k2",
+      "inv",
+      "pr",
+      "fi",
+      "tx"
+     ],
+     "pose": "point",
+     "stagger": 0.35,
+     "say": [
+      {
+       "text": "Now you try. Maya wants to text people, your bike's ready, with the total.",
+       "pause": 0.6
+      },
+      {
+       "text": "Can you add that without opening the printer or the file?",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "k",
+      "k2",
+      "inv",
+      "pr",
+      "fi",
+      "tx"
+     ],
+     "pose": "open",
+     "mood": "happy",
+     "say": [
+      {
+       "text": "The code's below, in Java, Python, and Go. If you get stuck, tell me where.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "k",
+      "k2",
+      "inv",
+      "pr",
+      "fi",
+      "tx"
+     ],
+     "pose": "wave",
+     "mood": "happy",
+     "say": [
+      {
+       "text": "Next time: an online shop with a new discount every week.",
+       "pause": 0.5
+      },
+      {
+       "text": "Can we add one without touching the old ones?",
+       "pause": 0.9
+      },
+      "See you then."
+     ]
+    }
+   ]
+  }
+ ]
+}

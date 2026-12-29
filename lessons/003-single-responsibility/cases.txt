@@ -1,0 +1,5 @@
+total_adds_up_the_items
+paper_shows_dollars_and_a_total
+file_keeps_plain_cents
+saved_invoice_comes_back_the_same
+name_with_a_colon_survives_saving
