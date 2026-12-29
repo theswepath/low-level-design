@@ -4,6 +4,10 @@ const CAST={
  ana:{skin:'#e7b08c',shade:'#cc906c',hair:'#8a3b24',top:'#ff8570',top2:'#e8674f',style:'long'},
  mom:{skin:'#d9a27a',shade:'#b98058',hair:'#241a18',top:'#b58be0',top2:'#8f62c2',style:'bun'},
  kid:{skin:'#d9a27a',shade:'#b98058',hair:'#241a18',top:'#ffc547',top2:'#e0a52e',style:'short'},
+ maya:{skin:'#e0aa82',shade:'#c48a62',hair:'#2b211e',top:'#74c7a5',top2:'#4fa583',style:'long'},
+ leo:{skin:'#f0c6a4',shade:'#d8a682',hair:'#b5762f',top:'#8fb4ff',top2:'#6a93e6',style:'swept'},
+ nina:{skin:'#8a5a3c',shade:'#6f452c',hair:'#1b1412',top:'#ffc547',top2:'#e0a52e',style:'bun',glasses:1},
+ omar:{skin:'#c08a5e',shade:'#a06e46',hair:'#1d1614',top:'#ff9d7a',top2:'#e67d59',style:'swept',beard:1},
  ben:{skin:'#7b4b32',shade:'#623a26',hair:'#17110f',top:'#5fb7e8',top2:'#3f97c9',style:'short',beard:1}};
 function person(o){
  const c=CAST[o.who||'host'],m=o.mood||'happy',mouth=o.mouth||0,sk=c.skin,ink='#1c1412';

@@ -21,7 +21,9 @@ Found a mistake, or stuck on an exercise? Open an issue.
 | `infra/` | One-time Google Cloud and YouTube setup, run by the owner |
 | `docs/` | Setup guide, channel plan and the daily task prompt |
 
-How an episode moves: Claude drafts it on a `claude/episode-NNN` branch → GitHub Actions tests, renders and checks it → the video goes to private storage → the owner gets an email → the owner signs in and approves that exact version → the publishing job uploads it.
+How an episode is made: Claude writes the lesson and its tests, renders the video, and sends it to the owner, who reviews it and posts it.
+
+`publisher/`, `infra/` and the workflow are an optional approval and upload system that is not in use.
 
 Check the publishing rules: `python3 -m unittest discover -s publisher/tests`
 

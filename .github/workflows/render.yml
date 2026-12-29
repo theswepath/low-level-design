@@ -1,9 +1,10 @@
 # Renders and checks an episode, then stores it privately for review.
 # This workflow has no YouTube credentials and can't approve or publish.
 name: Render episode
+# Off by default: lessons are made in a Claude session and posted by hand.
+# To use the approval page, finish docs/SETUP.md, then run this on a claude/episode-NNN branch.
 on:
-  push:
-    branches: ["claude/episode-*"]
+  workflow_dispatch:
 permissions:
   contents: read
   id-token: write   # short-lived Google sign-in, no stored key

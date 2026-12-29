@@ -1,8 +1,13 @@
 # Rules for drafting episodes
 
+How it works now: a scheduled Claude session makes one lesson a day and sends the owner the finished files. The owner uploads them to YouTube and Instagram by hand.
+1. `pipeline/setup_session.sh` gets a fresh session ready.
+2. Write the lesson, its examples, `episode.json`, `shorts.json` and `social.md`.
+3. `pipeline/make_episode.sh NNN` tests, renders and checks everything. Results are in `build/episode-NNN/`.
+
 - One concept per episode. Audience: beginner and intermediate programmers.
 - Write only in `lessons/NNN-slug/` and `episodes/NNN/`. Never change `pipeline/`, `publisher/`, `infra/`, `.github/`, `channel.json` or `curriculum.json` while drafting.
-- Never approve, publish, deploy, or handle Google or YouTube credentials.
+- Never upload, publish, deploy, or handle Google, YouTube or Instagram credentials.
 - Never weaken a test or check to make an episode pass. Fix the episode.
 
 ## Lesson
@@ -33,11 +38,20 @@ Copy the shape of `episodes/001/episode.json`. Keep its `voice` value, so the ho
 - Read `docs/voice.md` before writing; it is the voice for this channel.
 - Layout check: `pip install playwright && python3 pipeline/render.py NNN --stills build/look`, then look at the images.
 
+- People you can draw (`who`): ana, ben, maya, leo, nina, omar, mom, kid. Give each lesson a new person or story.
+
+## Shorts (`episodes/NNN/shorts.json`) and post text (`episodes/NNN/social.md`)
+Copy the shapes in `episodes/001/`. Make three vertical clips of 25 to 60 seconds from the lesson's strongest moments.
+- Every scene is a `diagram` with `"host": "big"`. `chapter` is the headline on screen: at most about 35 characters.
+- Each clip opens with its own hook, makes one complete point, and ends with "Full lesson on the SWE Path." (`speak`: "Full lesson, on the S W E Path.").
+- `social.md` has a different YouTube title for each Short, a shared Shorts description, and an Instagram caption for each clip with a question, "link in bio", the AI voice note and five hashtags.
+- Check the layout: `python3 pipeline/render.py NNN --shorts --stills build/shorts-look`
+
 ## Writing skills in `.claude/skills`
 Use them as advisers. These rules and the facts of the lesson always win over a skill's advice.
 - `yt-script`: write five hooks and score them with `hookscore.py`. The score is a rough guide; never bend the truth or lose the story to raise it.
 - `yt-package`: test at least five titles with `title.py`, together with the thumbnail words.
 - `yt-seo` and `youtube` (its hook, script, thumbnail and metadata guides): check the opening lines of the description, pacing and thumbnail.
 - The renderer makes the chapters, captions and thumbnail. Don't replace them with a skill's output.
-- This runs with nobody watching. Where a skill says to ask the user, use CLAUDE.md, `docs/voice.md` and `curriculum.json` and continue. Skip its "ship it?" question: approval happens only on the review page.
+- This runs with nobody watching. Where a skill says to ask the user, use CLAUDE.md, `docs/voice.md` and `curriculum.json` and continue. Skip its "ship it?" question: the owner reviews the finished files.
 - Don't start extra agents, and don't use paid services or anything that needs an API key (such as DataForSEO, NanoBanana or the YouTube API), even if a skill suggests it.
