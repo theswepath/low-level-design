@@ -21,5 +21,9 @@ import json, sys
 m = json.load(open(sys.argv[1]))
 open(sys.argv[2], "w").write(f"TITLE\n{m['title']}\n\nDESCRIPTION\n{m['description']}\n\nTAGS\n{', '.join(m['tags'])}\n")
 P
+mkdir -p "$out/drive"
+for v in "$out/episode-$ep.mp4" "$out"/shorts/*.mp4; do pipeline/drive_copy.sh "$v" "$out/drive/$(basename "$v")"; done
+cp "$out"/*.jpg "$out"/*.txt "$out/drive/"
+cp "$out/shorts/post-text-episode-$ep.md" "$out/drive/post-text-episode-$ep.txt"
 ls -laR "$out"
 echo FINISHED

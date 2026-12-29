@@ -3,7 +3,7 @@
 How it works now: a scheduled Claude session makes one lesson a day and sends the owner the finished files. The owner uploads them to YouTube and Instagram by hand.
 1. `pipeline/setup_session.sh` gets a fresh session ready.
 2. Write the lesson, its examples, `episode.json`, `shorts.json` and `social.md`.
-3. `pipeline/make_episode.sh NNN` tests, renders and checks everything. Results are in `build/episode-NNN/`.
+3. `pipeline/make_episode.sh NNN` tests, renders and checks everything. Results are in `build/episode-NNN/`, with copies small enough for Google Drive in its `drive/` folder.
 
 - One concept per episode. Audience: beginner and intermediate programmers.
 - Write only in `lessons/NNN-slug/` and `episodes/NNN/`. Never change `pipeline/`, `publisher/`, `infra/`, `.github/`, `channel.json` or `curriculum.json` while drafting.

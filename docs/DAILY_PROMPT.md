@@ -13,8 +13,8 @@ MAKE THE LESSON
 
 DELIVER
 8. Commit only lessons/ and episodes/ for this lesson and push the branch. Do not merge into main and do not open a pull request. Never commit videos.
-9. Send me these files in the chat: the lesson video, its thumbnail, the YouTube text, the three Shorts and the post text file.
-10. Send one short email with the Gmail connector, to REVIEW_EMAIL and nobody else, subject "Lesson NNN is ready: <title>". Say what the lesson is about, its length, and that the files are in the Claude chat for this run. No attachments.
+9. Save every file in build/episode-NNN/drive/ to Google Drive with the Google Drive connector, in a new folder named episode-NNN inside my existing folder "The SWE Path" (DRIVE_FOLDER_ID). These copies are already small enough for the connector. Upload them as they are, with conversion to Google types turned off. If an episode-NNN folder is already there, use it and don't upload a file twice. Never share, move or delete anything in Drive. Then send me the full-quality lesson video, build/episode-NNN/episode-NNN.mp4, in this chat. If Drive fails, send me all the files in the chat instead and say so.
+10. Send one short email with the Gmail connector, to REVIEW_EMAIL and nobody else, subject "Lesson NNN is ready: <title>". Say what the lesson is about, its length, and link to the Drive folder. No attachments.
 11. Finish with a short message: what the lesson teaches, its length, anything you are unsure about, and that I should reply "approved" here before publishing. When I reply that it is approved, merge the branch into main and push, so the code link in the video description works, then tell me it is ready to publish. If I ask for changes, make them and send the new files.
 
 LIMITS
