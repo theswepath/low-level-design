@@ -1,0 +1,877 @@
+{
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "clips": [
+  {
+   "name": "short-1-the-missing-forty",
+   "scenes": [
+    {
+     "chapter": "Owed $100. Paid $60.",
+     "type": "diagram",
+     "host": "big",
+     "elements": [
+      {
+       "id": "grace",
+       "kind": "person",
+       "who": "ana",
+       "name": "Grace",
+       "x": 160,
+       "y": 0,
+       "h": 230
+      },
+      {
+       "id": "luke",
+       "kind": "person",
+       "who": "leo",
+       "name": "Luke",
+       "x": 500,
+       "y": 0,
+       "h": 230
+      },
+      {
+       "id": "dev",
+       "kind": "person",
+       "who": "omar",
+       "name": "Dev",
+       "x": 840,
+       "y": 0,
+       "h": 230
+      }
+     ],
+     "nodes": [
+      {
+       "id": "g",
+       "x": 10,
+       "y": 310,
+       "w": 300,
+       "h": 150,
+       "label": "$60",
+       "tone": "plain",
+       "size": 64,
+       "sub": "money back"
+      },
+      {
+       "id": "l",
+       "x": 350,
+       "y": 310,
+       "w": 300,
+       "h": 150,
+       "label": "$25",
+       "tone": "plain",
+       "size": 64,
+       "sub": "no refunds"
+      },
+      {
+       "id": "d",
+       "x": 690,
+       "y": 310,
+       "w": 300,
+       "h": 150,
+       "label": "$40",
+       "tone": "plain",
+       "size": 64,
+       "sub": "money back"
+      }
+     ],
+     "texts": [
+      {
+       "id": "ok",
+       "x": 70,
+       "y": 610,
+       "text": "paid",
+       "size": 110,
+       "tone": "good",
+       "hand": true
+      },
+      {
+       "id": "boom",
+       "x": 360,
+       "y": 610,
+       "text": "crash!",
+       "size": 110,
+       "tone": "bad",
+       "hand": true
+      },
+      {
+       "id": "wait",
+       "x": 690,
+       "y": 610,
+       "text": "hello...?",
+       "size": 100,
+       "tone": "main",
+       "hand": true
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "grace",
+        "luke",
+        "dev",
+        "g",
+        "l",
+        "d"
+       ],
+       "pose": "open",
+       "mood": "worried",
+       "stagger": 0.3,
+       "say": [
+        {
+         "text": "Three friends cancel a trip. They're owed a hundred dollars, and they get sixty. Why?",
+         "pause": 1.0
+        }
+       ]
+      },
+      {
+       "show": [
+        "grace",
+        "luke",
+        "dev",
+        "g",
+        "l",
+        "d",
+        "ok",
+        "boom"
+       ],
+       "pose": "point",
+       "mood": "worried",
+       "stagger": 2.4,
+       "tones": {
+        "g": "good",
+        "l": "bad"
+       },
+       "moods": {
+        "luke": "worried"
+       },
+       "say": [
+        {
+         "text": "Grace's ticket pays her back. Luke's is the cheap kind, with no refunds, so his crashes.",
+         "pause": 0.8
+        }
+       ]
+      },
+      {
+       "show": [
+        "grace",
+        "luke",
+        "dev",
+        "g",
+        "l",
+        "d",
+        "ok",
+        "boom",
+        "wait"
+       ],
+       "pose": "open",
+       "mood": "worried",
+       "tones": {
+        "g": "good",
+        "l": "bad"
+       },
+       "moods": {
+        "luke": "worried",
+        "dev": "worried"
+       },
+       "shake": [
+        "d"
+       ],
+       "say": [
+        {
+         "text": "And Dev? He's owed forty, but the code never gets to him.",
+         "pause": 0.9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "chapter": "Owed $100. Paid $60.",
+     "type": "diagram",
+     "host": "big",
+     "nodes": [
+      {
+       "id": "t",
+       "x": 190,
+       "y": 60,
+       "w": 620,
+       "h": 160,
+       "label": "Ticket",
+       "tone": "bad",
+       "size": 56,
+       "sub": "I can always be refunded"
+      },
+      {
+       "id": "t2",
+       "x": 260,
+       "y": 20,
+       "w": 480,
+       "h": 130,
+       "label": "Ticket",
+       "tone": "main",
+       "size": 50
+      },
+      {
+       "id": "r",
+       "x": 0,
+       "y": 270,
+       "w": 480,
+       "h": 140,
+       "label": "Refundable",
+       "tone": "plain",
+       "size": 48,
+       "sub": "full price back"
+      },
+      {
+       "id": "f",
+       "x": 0,
+       "y": 520,
+       "w": 480,
+       "h": 130,
+       "label": "FlexTicket",
+       "tone": "plain",
+       "size": 46
+      },
+      {
+       "id": "s",
+       "x": 520,
+       "y": 520,
+       "w": 480,
+       "h": 130,
+       "label": "SaverTicket",
+       "tone": "plain",
+       "size": 46
+      }
+     ],
+     "edges": [
+      {
+       "from": "r",
+       "to": "t2",
+       "kind": "is"
+      },
+      {
+       "from": "f",
+       "to": "r",
+       "kind": "implements"
+      },
+      {
+       "from": "s",
+       "to": "t2",
+       "kind": "implements"
+      }
+     ],
+     "texts": [
+      {
+       "id": "bad",
+       "x": 330,
+       "y": 440,
+       "text": "can you?",
+       "size": 150,
+       "tone": "bad",
+       "hand": true
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "t",
+        "bad"
+       ],
+       "pose": "think",
+       "mood": "think",
+       "tones": {
+        "t": "bad"
+       },
+       "say": [
+        {
+         "text": "The bug isn't in Luke's ticket. It's in the promise that every ticket makes.",
+         "pause": 0.9
+        }
+       ]
+      },
+      {
+       "show": [
+        "t2",
+        "r",
+        "s",
+        "f"
+       ],
+       "pose": "point",
+       "mood": "aha",
+       "stagger": 0.6,
+       "tones": {
+        "r": "good"
+       },
+       "say": [
+        {
+         "text": "So move the refund out. Only tickets that can pay you back get to promise it.",
+         "pause": 0.8
+        }
+       ]
+      },
+      {
+       "show": [
+        "t2",
+        "r",
+        "s",
+        "f"
+       ],
+       "pose": "wave",
+       "tones": {
+        "r": "good",
+        "f": "good",
+        "s": "good"
+       },
+       "say": [
+        {
+         "text": "Now Dev gets his money, and Luke's ticket is still cheap. It's just honest.",
+         "pause": 0.8
+        },
+        {
+         "text": "Full lesson on the SWE Path.",
+         "speak": "Full lesson, on the S W E Path."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "short-2-the-cat-sitter",
+   "scenes": [
+    {
+     "chapter": "Would you trust this cat sitter?",
+     "type": "diagram",
+     "host": "big",
+     "texts": [
+      {
+       "id": "full",
+       "x": 340,
+       "y": 640,
+       "text": "full!",
+       "size": 150,
+       "tone": "good",
+       "hand": true
+      },
+      {
+       "id": "no",
+       "x": 90,
+       "y": 670,
+       "text": "\"I don't do cats.\"",
+       "size": 125,
+       "tone": "bad",
+       "hand": true
+      },
+      {
+       "id": "fam",
+       "x": 320,
+       "y": 170,
+       "text": "brother!",
+       "size": 92,
+       "tone": "plain",
+       "hand": true
+      },
+      {
+       "id": "keep",
+       "x": 110,
+       "y": 670,
+       "text": "keep the promise",
+       "size": 128,
+       "tone": "good",
+       "hand": true
+      }
+     ],
+     "elements": [
+      {
+       "id": "joy",
+       "kind": "person",
+       "who": "nina",
+       "name": "Joy",
+       "x": 170,
+       "y": 20,
+       "h": 270
+      },
+      {
+       "id": "andre",
+       "kind": "person",
+       "who": "ben",
+       "name": "Andre",
+       "x": 790,
+       "y": 20,
+       "h": 270
+      }
+     ],
+     "nodes": [
+      {
+       "id": "bowl",
+       "x": 285,
+       "y": 350,
+       "w": 390,
+       "h": 120,
+       "label": "cat's bowl",
+       "tone": "plain",
+       "size": 50
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "joy",
+        "bowl",
+        "andre"
+       ],
+       "pose": "think",
+       "mood": "think",
+       "stagger": 1.2,
+       "say": [
+        {
+         "text": "Your neighbor Joy says she'll feed your cat. Then she sends her brother. Is that okay?",
+         "pause": 1.0
+        }
+       ]
+      },
+      {
+       "show": [
+        "joy",
+        "bowl",
+        "andre",
+        "full"
+       ],
+       "pose": "open",
+       "tones": {
+        "bowl": "good"
+       },
+       "say": [
+        {
+         "text": "If the bowl's full, sure. You don't mind who filled it.",
+         "pause": 0.8
+        }
+       ]
+      },
+      {
+       "show": [
+        "joy",
+        "bowl",
+        "andre",
+        "no"
+       ],
+       "pose": "open",
+       "mood": "worried",
+       "tones": {
+        "bowl": "bad"
+       },
+       "shake": [
+        "bowl"
+       ],
+       "moods": {
+        "joy": "worried"
+       },
+       "say": [
+        {
+         "text": "But what if he says, sorry, I don't do cats?",
+         "pause": 0.9
+        }
+       ]
+      },
+      {
+       "show": [
+        "joy",
+        "bowl",
+        "andre",
+        "fam",
+        "keep"
+       ],
+       "pose": "point",
+       "mood": "aha",
+       "stagger": 1.6,
+       "tones": {
+        "bowl": "bad"
+       },
+       "say": [
+        {
+         "text": "Being her brother isn't enough. He has to keep her promise.",
+         "pause": 1.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "chapter": "Would you trust this cat sitter?",
+     "type": "diagram",
+     "host": "big",
+     "nodes": [
+      {
+       "id": "p",
+       "x": 190,
+       "y": 40,
+       "w": 620,
+       "h": 150,
+       "label": "Ticket",
+       "tone": "main",
+       "size": 54,
+       "sub": "refund me any time"
+      },
+      {
+       "id": "c",
+       "x": 190,
+       "y": 340,
+       "w": 620,
+       "h": 150,
+       "label": "SaverTicket",
+       "tone": "plain",
+       "size": 54,
+       "sub": "extends Ticket"
+      }
+     ],
+     "edges": [
+      {
+       "from": "c",
+       "to": "p",
+       "kind": "is"
+      }
+     ],
+     "texts": [
+      {
+       "id": "no",
+       "x": 210,
+       "y": 670,
+       "text": "\"no refunds\"",
+       "size": 140,
+       "tone": "bad",
+       "hand": true
+      },
+      {
+       "id": "yes",
+       "x": 110,
+       "y": 670,
+       "text": "keep the promise",
+       "size": 128,
+       "tone": "good",
+       "hand": true
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "p",
+        "c",
+        "no"
+       ],
+       "pose": "point",
+       "mood": "think",
+       "stagger": 0.7,
+       "tones": {
+        "c": "bad"
+       },
+       "say": [
+        {
+         "text": "Java has brothers like that. A class can extend another one, and still say no.",
+         "pause": 0.8
+        }
+       ]
+      },
+      {
+       "show": [
+        "p",
+        "c",
+        "no"
+       ],
+       "pose": "open",
+       "mood": "worried",
+       "tones": {
+        "c": "bad"
+       },
+       "shake": [
+        "c"
+       ],
+       "say": [
+        {
+         "text": "It compiles. Then somebody asks for the refund, and the program falls over.",
+         "pause": 0.9
+        }
+       ]
+      },
+      {
+       "show": [
+        "p",
+        "c",
+        "yes"
+       ],
+       "pose": "wave",
+       "mood": "happy",
+       "tones": {
+        "p": "good"
+       },
+       "say": [
+        {
+         "text": "If you stand in for somebody, keep their promise. That's Liskov substitution.",
+         "pause": 0.8
+        },
+        {
+         "text": "Full lesson on the SWE Path.",
+         "speak": "Full lesson, on the S W E Path."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "short-3-the-quiet-lie",
+   "scenes": [
+    {
+     "chapter": "This fix is worse than the crash",
+     "type": "diagram",
+     "host": "big",
+     "nodes": [
+      {
+       "id": "m",
+       "x": 70,
+       "y": 40,
+       "w": 860,
+       "h": 140,
+       "label": "refund: crash!",
+       "tone": "bad",
+       "size": 56
+      },
+      {
+       "id": "n",
+       "x": 70,
+       "y": 260,
+       "w": 860,
+       "h": 140,
+       "label": "refund: do nothing",
+       "tone": "plain",
+       "size": 56
+      }
+     ],
+     "texts": [
+      {
+       "id": "lie",
+       "x": 200,
+       "y": 610,
+       "text": "a quiet lie",
+       "size": 170,
+       "tone": "bad",
+       "hand": true
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "m",
+        "n"
+       ],
+       "pose": "think",
+       "mood": "think",
+       "stagger": 1.6,
+       "say": [
+        {
+         "text": "A method crashes, so you make it do nothing instead. Fixed?",
+         "pause": 1.0
+        }
+       ]
+      },
+      {
+       "show": [
+        "m",
+        "n",
+        "lie"
+       ],
+       "pose": "open",
+       "mood": "worried",
+       "tones": {
+        "n": "bad"
+       },
+       "say": [
+        {
+         "text": "No. It just got harder to see.",
+         "pause": 0.9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "chapter": "This fix is worse than the crash",
+     "type": "diagram",
+     "host": "big",
+     "elements": [
+      {
+       "id": "luke",
+       "kind": "person",
+       "who": "leo",
+       "name": "Luke",
+       "x": 160,
+       "y": 60,
+       "h": 290
+      }
+     ],
+     "nodes": [
+      {
+       "id": "tk",
+       "x": 340,
+       "y": 110,
+       "w": 640,
+       "h": 170,
+       "label": "SaverTicket",
+       "tone": "plain",
+       "size": 56,
+       "sub": "refund: ..."
+      },
+      {
+       "id": "you",
+       "x": 0,
+       "y": 470,
+       "w": 480,
+       "h": 150,
+       "label": "you think",
+       "tone": "plain",
+       "size": 48,
+       "sub": "$25 is on its way"
+      },
+      {
+       "id": "real",
+       "x": 520,
+       "y": 470,
+       "w": 480,
+       "h": 150,
+       "label": "really",
+       "tone": "plain",
+       "size": 48,
+       "sub": "$0 on the card"
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "luke",
+        "tk"
+       ],
+       "pose": "point",
+       "stagger": 0.8,
+       "moods": {
+        "luke": "think"
+       },
+       "say": [
+        {
+         "text": "Luke has a train ticket with no refunds. You ask it for one, and it says nothing at all.",
+         "pause": 0.8
+        }
+       ]
+      },
+      {
+       "show": [
+        "luke",
+        "tk",
+        "you",
+        "real"
+       ],
+       "pose": "open",
+       "mood": "worried",
+       "stagger": 1.7,
+       "moods": {
+        "luke": "worried"
+       },
+       "tones": {
+        "real": "bad"
+       },
+       "say": [
+        {
+         "text": "So you think he's been paid. He hasn't, and there's no error to tell you.",
+         "pause": 0.9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "chapter": "This fix is worse than the crash",
+     "type": "diagram",
+     "host": "big",
+     "nodes": [
+      {
+       "id": "a",
+       "x": 70,
+       "y": 40,
+       "w": 860,
+       "h": 150,
+       "label": "FlexTicket",
+       "tone": "plain",
+       "size": 54,
+       "sub": "Ticket and Refundable"
+      },
+      {
+       "id": "b",
+       "x": 70,
+       "y": 270,
+       "w": 860,
+       "h": 150,
+       "label": "SaverTicket",
+       "tone": "plain",
+       "size": 54,
+       "sub": "Ticket, and that's all"
+      }
+     ],
+     "texts": [
+      {
+       "id": "won",
+       "x": 120,
+       "y": 630,
+       "text": "no refund to call",
+       "size": 130,
+       "tone": "good",
+       "hand": true
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "a",
+        "b"
+       ],
+       "pose": "point",
+       "mood": "aha",
+       "stagger": 0.8,
+       "tones": {
+        "a": "good",
+        "b": "good"
+       },
+       "say": [
+        {
+         "text": "Can't keep a promise? Then don't make it. Take the refund off that ticket.",
+         "pause": 0.9
+        }
+       ]
+      },
+      {
+       "show": [
+        "a",
+        "b",
+        "won"
+       ],
+       "pose": "wave",
+       "mood": "happy",
+       "tones": {
+        "a": "good",
+        "b": "good"
+       },
+       "say": [
+        {
+         "text": "Now nobody can ask it by mistake. Java won't even compile it.",
+         "pause": 0.8
+        },
+        {
+         "text": "Full lesson on the SWE Path.",
+         "speak": "Full lesson, on the S W E Path."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

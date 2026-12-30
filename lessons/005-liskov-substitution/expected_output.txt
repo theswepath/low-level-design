@@ -1,0 +1,6 @@
+The tickets
+Grace: $60.00, money back if you cancel
+Luke: $25.00, no refunds
+Dev: $40.00, money back if you cancel
+Grace cancels the trip
+Back on the card: $100.00

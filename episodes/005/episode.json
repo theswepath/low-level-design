@@ -1,0 +1,1468 @@
+{
+ "id": "005",
+ "lesson": "lessons/005-liskov-substitution",
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "thumbnail": {
+  "big": "WHERE'S $40?",
+  "small": ""
+ },
+ "metadata": {
+  "title": "Liskov Substitution in Java: Owed $100, Refunded $60",
+  "description": "What is the Liskov substitution principle, and how do you spot code that breaks it? Grace cancels a train trip in Java and is owed $100. She gets $60 and a crash, because one ticket made a promise it couldn't keep.\n\nEvery ticket says it can be refunded, and Luke's cheap one can't. We look at two quick fixes that only hide the problem, then give the refund a small promise of its own, so that only the tickets that can keep it make it. You'll also see a short test that checks every new ticket, and when one simple type is the better choice.\n\nChapters\n{{CHAPTERS}}\n\nCode in Java, Python and Go, with matching tests:\n{{CODE_URL}}\n\nYour turn: Dev finds a ticket that gives half the money back. Is it Refundable?\n\nThe host is an illustrated character with AI-generated narration. The code is run and tested before each video is made.\n\n#Java #LowLevelDesign #SOLID",
+  "tags": [
+   "low level design",
+   "liskov substitution principle",
+   "liskov substitution principle java",
+   "solid principles",
+   "java",
+   "object oriented design",
+   "lsp example",
+   "java interfaces",
+   "lld for beginners"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "privacyStatus": "public",
+  "selfDeclaredMadeForKids": false,
+  "containsSyntheticMedia": false
+ },
+ "scenes": [
+  {
+   "chapter": "Owed $100, got $60",
+   "type": "diagram",
+   "host": "big",
+   "elements": [
+    {
+     "id": "grace",
+     "kind": "person",
+     "who": "ana",
+     "name": "Grace",
+     "x": 170,
+     "y": 120,
+     "h": 270
+    },
+    {
+     "id": "luke",
+     "kind": "person",
+     "who": "leo",
+     "name": "Luke",
+     "x": 480,
+     "y": 120,
+     "h": 270
+    },
+    {
+     "id": "dev",
+     "kind": "person",
+     "who": "omar",
+     "name": "Dev",
+     "x": 790,
+     "y": 120,
+     "h": 270
+    }
+   ],
+   "texts": [
+    {
+     "id": "hk",
+     "x": 0,
+     "y": 200,
+     "text": "owed: $100",
+     "size": 140,
+     "tone": "good"
+    },
+    {
+     "id": "hk2",
+     "x": 0,
+     "y": 370,
+     "text": "paid: $60",
+     "size": 140,
+     "tone": "bad"
+    },
+    {
+     "id": "hk3",
+     "x": 60,
+     "y": 600,
+     "text": "+ a crash",
+     "size": 170,
+     "tone": "bad",
+     "hand": true
+    },
+    {
+     "id": "storm",
+     "x": 220,
+     "y": 112,
+     "text": "storm on Saturday!",
+     "size": 76,
+     "tone": "main",
+     "hand": true
+    }
+   ],
+   "nodes": [
+    {
+     "id": "btn",
+     "x": 240,
+     "y": 530,
+     "w": 480,
+     "h": 130,
+     "label": "cancel trip",
+     "tone": "bad",
+     "size": 52
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "hk",
+      "hk2",
+      "hk3"
+     ],
+     "pose": "open",
+     "mood": "worried",
+     "stagger": 1.9,
+     "say": [
+      {
+       "text": "You cancel a trip. You're owed a hundred dollars.",
+       "pause": 0.6
+      },
+      {
+       "text": "You get sixty back, and a crash. Where did the rest go?",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "grace",
+      "luke",
+      "dev"
+     ],
+     "pose": "point",
+     "stagger": 0.9,
+     "say": [
+      {
+       "text": "This is Grace. She booked a train trip for herself and two friends, Luke and Dev.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "grace",
+      "luke",
+      "dev",
+      "storm",
+      "btn"
+     ],
+     "pose": "rest",
+     "stagger": 1.6,
+     "moods": {
+      "grace": "worried",
+      "luke": "worried",
+      "dev": "worried"
+     },
+     "say": [
+      {
+       "text": "Then a storm rolls in, and nobody feels like going. So she cancels the lot.",
+       "pause": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Owed $100, got $60",
+   "type": "diagram",
+   "elements": [
+    {
+     "id": "grace",
+     "kind": "person",
+     "who": "ana",
+     "name": "Grace",
+     "x": 290,
+     "y": 0,
+     "h": 250
+    },
+    {
+     "id": "luke",
+     "kind": "person",
+     "who": "leo",
+     "name": "Luke",
+     "x": 850,
+     "y": 0,
+     "h": 250
+    },
+    {
+     "id": "dev",
+     "kind": "person",
+     "who": "omar",
+     "name": "Dev",
+     "x": 1410,
+     "y": 0,
+     "h": 250
+    }
+   ],
+   "nodes": [
+    {
+     "id": "g",
+     "x": 60,
+     "y": 330,
+     "w": 460,
+     "h": 170,
+     "label": "$60",
+     "tone": "plain",
+     "size": 76,
+     "sub": "flex: money back"
+    },
+    {
+     "id": "l",
+     "x": 620,
+     "y": 330,
+     "w": 460,
+     "h": 170,
+     "label": "$25",
+     "tone": "plain",
+     "size": 76,
+     "sub": "saver: no refunds"
+    },
+    {
+     "id": "d",
+     "x": 1180,
+     "y": 330,
+     "w": 460,
+     "h": 170,
+     "label": "$40",
+     "tone": "plain",
+     "size": 76,
+     "sub": "flex: money back"
+    }
+   ],
+   "texts": [
+    {
+     "id": "ok",
+     "x": 180,
+     "y": 640,
+     "text": "paid",
+     "size": 120,
+     "tone": "good",
+     "hand": true
+    },
+    {
+     "id": "boom",
+     "x": 720,
+     "y": 640,
+     "text": "crash!",
+     "size": 130,
+     "tone": "bad",
+     "hand": true
+    },
+    {
+     "id": "wait",
+     "x": 1240,
+     "y": 640,
+     "text": "hello...?",
+     "size": 120,
+     "tone": "main",
+     "hand": true
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "grace",
+      "luke",
+      "dev",
+      "g",
+      "d"
+     ],
+     "stagger": 0.35,
+     "say": [
+      {
+       "text": "Grace and Dev paid extra for flex tickets. Cancel, and you get your money back.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "grace",
+      "luke",
+      "dev",
+      "g",
+      "d",
+      "l"
+     ],
+     "say": [
+      {
+       "text": "Luke went for the cheap one. No refunds. He knew that, and he's fine with it.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "grace",
+      "luke",
+      "dev",
+      "g",
+      "d",
+      "l",
+      "ok",
+      "boom"
+     ],
+     "stagger": 2.6,
+     "mood": "worried",
+     "tones": {
+      "g": "good",
+      "l": "bad"
+     },
+     "moods": {
+      "luke": "worried"
+     },
+     "say": [
+      {
+       "text": "So, Grace's sixty comes back. Then the code gets to Luke, and it falls over.",
+       "pause": 0.9
+      }
+     ]
+    },
+    {
+     "show": [
+      "grace",
+      "luke",
+      "dev",
+      "g",
+      "d",
+      "l",
+      "ok",
+      "boom",
+      "wait"
+     ],
+     "mood": "worried",
+     "tones": {
+      "g": "good",
+      "l": "bad"
+     },
+     "moods": {
+      "luke": "worried",
+      "dev": "worried"
+     },
+     "shake": [
+      "d"
+     ],
+     "say": [
+      {
+       "text": "Dev's owed forty dollars, and his turn never comes.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "A promise it can't keep",
+   "type": "code",
+   "file": "java/before/Before.java",
+   "region": "cancel",
+   "label": "Before.java (cancel)",
+   "beats": [
+    {
+     "focus": [],
+     "marks": [
+      {
+       "line": 3,
+       "text": "refundTo",
+       "tone": "main",
+       "note": "ask every ticket",
+       "x": 820,
+       "y": 590,
+       "size": 72
+      }
+     ],
+     "say": [
+      {
+       "text": "Here's the cancel button. For each ticket, send the money back to the card.",
+       "pause": 0.7
+      },
+      {
+       "text": "Looks fine, right? So let's see what a ticket says it can do.",
+       "pause": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "A promise it can't keep",
+   "type": "code",
+   "file": "java/before/Before.java",
+   "region": "ticket",
+   "label": "Before.java (Ticket)",
+   "beats": [
+    {
+     "focus": [
+      [
+       5,
+       6
+      ]
+     ],
+     "marks": [
+      {
+       "line": 5,
+       "text": "full price",
+       "tone": "good",
+       "note": "the promise",
+       "x": 1230,
+       "y": 480,
+       "size": 72
+      }
+     ],
+     "say": [
+      {
+       "text": "Every ticket makes the same promise. Refund me, and the full price goes back.",
+       "pause": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "A promise it can't keep",
+   "type": "code",
+   "file": "java/before/Before.java",
+   "region": "saver",
+   "label": "Before.java (SaverTicket)",
+   "beats": [
+    {
+     "focus": [
+      [
+       1,
+       1
+      ]
+     ],
+     "say": [
+      {
+       "text": "And here's Luke's. It extends ticket, so it makes that promise too.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       4,
+       7
+      ]
+     ],
+     "mood": "worried",
+     "marks": [
+      {
+       "line": 5,
+       "text": "throw",
+       "tone": "bad",
+       "note": "uh, no.",
+       "x": 1180,
+       "y": 360,
+       "size": 90
+      }
+     ],
+     "say": [
+      {
+       "text": "Then you ask for the money, and it throws.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "focus": [],
+     "mood": "think",
+     "say": [
+      {
+       "text": "Would Java warn you? Nope. The method's there, so it compiles.",
+       "pause": 0.7
+      },
+      {
+       "text": "Java checks that you can ask. It can't check what you'll get.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "The neighbor and the cat",
+   "type": "diagram",
+   "host": "big",
+   "elements": [
+    {
+     "id": "joy",
+     "kind": "person",
+     "who": "nina",
+     "name": "Joy",
+     "x": 170,
+     "y": 30,
+     "h": 270
+    },
+    {
+     "id": "andre",
+     "kind": "person",
+     "who": "ben",
+     "name": "Andre",
+     "x": 790,
+     "y": 30,
+     "h": 270
+    }
+   ],
+   "nodes": [
+    {
+     "id": "bowl",
+     "x": 285,
+     "y": 340,
+     "w": 390,
+     "h": 120,
+     "label": "cat's bowl",
+     "tone": "plain",
+     "size": 50
+    }
+   ],
+   "texts": [
+    {
+     "id": "full",
+     "x": 360,
+     "y": 620,
+     "text": "full!",
+     "size": 140,
+     "tone": "good",
+     "hand": true
+    },
+    {
+     "id": "nocat",
+     "x": 60,
+     "y": 650,
+     "text": "\"I don't do cats.\"",
+     "size": 112,
+     "tone": "bad",
+     "hand": true
+    },
+    {
+     "id": "fam",
+     "x": 330,
+     "y": 170,
+     "text": "family? yes.",
+     "size": 84,
+     "tone": "plain",
+     "hand": true
+    },
+    {
+     "id": "keep",
+     "x": 70,
+     "y": 650,
+     "text": "keeps the promise?",
+     "size": 112,
+     "tone": "main",
+     "hand": true
+    },
+    {
+     "id": "rule",
+     "x": 110,
+     "y": 590,
+     "text": "stand in for me?",
+     "size": 105,
+     "tone": "good",
+     "hand": true
+    },
+    {
+     "id": "rule2",
+     "x": 200,
+     "y": 715,
+     "text": "keep my promise.",
+     "size": 105,
+     "tone": "good",
+     "hand": true
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "joy",
+      "bowl"
+     ],
+     "pose": "open",
+     "stagger": 0.8,
+     "say": [
+      {
+       "text": "Now, picture this. You're going away, and your neighbor Joy says she'll feed your cat.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "joy",
+      "bowl",
+      "andre"
+     ],
+     "pose": "think",
+     "mood": "think",
+     "moods": {
+      "joy": "worried"
+     },
+     "say": [
+      {
+       "text": "But Joy gets busy, so she sends her brother, Andre. Is that okay?",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "joy",
+      "bowl",
+      "andre",
+      "full"
+     ],
+     "pose": "open",
+     "tones": {
+      "bowl": "good"
+     },
+     "say": [
+      {
+       "text": "Sure. If the bowl's full, you don't mind who filled it.",
+       "pause": 0.9
+      }
+     ]
+    },
+    {
+     "show": [
+      "joy",
+      "bowl",
+      "andre",
+      "nocat"
+     ],
+     "pose": "open",
+     "mood": "worried",
+     "tones": {
+      "bowl": "bad"
+     },
+     "shake": [
+      "bowl"
+     ],
+     "moods": {
+      "joy": "worried"
+     },
+     "say": [
+      {
+       "text": "But what if he turns up and says, sorry, I don't do cats?",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "joy",
+      "bowl",
+      "andre",
+      "fam",
+      "keep"
+     ],
+     "pose": "point",
+     "mood": "aha",
+     "stagger": 2.9,
+     "tones": {
+      "bowl": "bad"
+     },
+     "moods": {
+      "joy": "think"
+     },
+     "say": [
+      {
+       "text": "He really is her brother. But that was never what you needed to know.",
+       "pause": 0.8
+      },
+      {
+       "text": "You needed to know: will he keep her promise?",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "joy",
+      "bowl",
+      "andre",
+      "rule",
+      "rule2"
+     ],
+     "pose": "count",
+     "mood": "aha",
+     "stagger": 2.4,
+     "speed": 0.95,
+     "tones": {
+      "bowl": "good"
+     },
+     "say": [
+      {
+       "text": "In code, that's called Liskov substitution, after Barbara Liskov.",
+       "pause": 0.7
+      },
+      {
+       "text": "If you stand in for somebody, you keep their promise.",
+       "pause": 1.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Two quick fixes that don't fix it",
+   "type": "diagram",
+   "elements": [
+    {
+     "id": "luke",
+     "kind": "person",
+     "who": "leo",
+     "name": "Luke",
+     "x": 170,
+     "y": 190,
+     "h": 280
+    }
+   ],
+   "nodes": [
+    {
+     "id": "q1",
+     "x": 380,
+     "y": 60,
+     "w": 690,
+     "h": 130,
+     "label": "refund: do nothing",
+     "tone": "plain",
+     "size": 48
+    },
+    {
+     "id": "q2",
+     "x": 380,
+     "y": 350,
+     "w": 690,
+     "h": 130,
+     "label": "if it's a saver: skip",
+     "tone": "plain",
+     "size": 48
+    },
+    {
+     "id": "q3",
+     "x": 380,
+     "y": 510,
+     "w": 690,
+     "h": 130,
+     "label": "if it's a gift: skip",
+     "tone": "plain",
+     "size": 48
+    }
+   ],
+   "texts": [
+    {
+     "id": "a1",
+     "x": 1130,
+     "y": 160,
+     "text": "a quiet lie",
+     "size": 112,
+     "tone": "bad",
+     "hand": true
+    },
+    {
+     "id": "a2",
+     "x": 1115,
+     "y": 520,
+     "text": "and the next one?",
+     "size": 84,
+     "tone": "bad",
+     "hand": true
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "luke",
+      "q1"
+     ],
+     "mood": "think",
+     "say": [
+      {
+       "text": "Back to Luke. Could his refund just do nothing, instead of crashing?",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "luke",
+      "q1",
+      "a1"
+     ],
+     "mood": "worried",
+     "stagger": 0.8,
+     "tones": {
+      "q1": "bad"
+     },
+     "say": [
+      {
+       "text": "Then Dev gets paid. But Luke's ticket acts like it paid him back, and it didn't.",
+       "pause": 0.8
+      },
+      {
+       "text": "That's Andre telling you, yep, cat's fed.",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "luke",
+      "q1",
+      "a1",
+      "q2"
+     ],
+     "mood": "think",
+     "tones": {
+      "q1": "bad"
+     },
+     "say": [
+      {
+       "text": "Okay. What if cancel looks for saver tickets, and skips them?",
+       "pause": 0.9
+      }
+     ]
+    },
+    {
+     "show": [
+      "luke",
+      "q1",
+      "a1",
+      "q2",
+      "q3",
+      "a2"
+     ],
+     "mood": "worried",
+     "stagger": 1.4,
+     "tones": {
+      "q1": "bad",
+      "q2": "bad",
+      "q3": "bad"
+     },
+     "say": [
+      {
+       "text": "That works today. Then somebody adds a gift ticket, and you're back for another if.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Promise only what you can do",
+   "type": "code",
+   "file": "java/src/Ticket.java",
+   "region": "ticket",
+   "beats": [
+    {
+     "focus": [
+      [
+       2,
+       4
+      ]
+     ],
+     "mood": "think",
+     "say": [
+      {
+       "text": "So what can every ticket really promise?",
+       "pause": 1.0
+      },
+      {
+       "text": "Who it's for, what it cost, and its terms. That's it.",
+       "pause": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Promise only what you can do",
+   "type": "code",
+   "file": "java/src/Refundable.java",
+   "region": "refundable",
+   "beats": [
+    {
+     "focus": [],
+     "marks": [
+      {
+       "line": 1,
+       "text": "extends Ticket",
+       "tone": "main"
+      },
+      {
+       "line": 3,
+       "text": "refundTo",
+       "tone": "good",
+       "note": "the extra promise",
+       "x": 760,
+       "y": 600,
+       "size": 72
+      }
+     ],
+     "say": [
+      {
+       "text": "And the refund? It moves out, into a smaller promise of its own.",
+       "pause": 0.7
+      },
+      {
+       "text": "Refundable. It's still a ticket. It just promises one thing more.",
+       "pause": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Promise only what you can do",
+   "type": "diagram",
+   "nodes": [
+    {
+     "id": "t",
+     "x": 560,
+     "y": 10,
+     "w": 560,
+     "h": 150,
+     "label": "Ticket",
+     "tone": "main",
+     "size": 52,
+     "sub": "rider, price, terms"
+    },
+    {
+     "id": "r",
+     "x": 120,
+     "y": 290,
+     "w": 560,
+     "h": 150,
+     "label": "Refundable",
+     "tone": "main",
+     "size": 52,
+     "sub": "the full price goes back"
+    },
+    {
+     "id": "f",
+     "x": 120,
+     "y": 570,
+     "w": 560,
+     "h": 130,
+     "label": "FlexTicket",
+     "tone": "plain",
+     "size": 48
+    },
+    {
+     "id": "s",
+     "x": 1000,
+     "y": 570,
+     "w": 560,
+     "h": 130,
+     "label": "SaverTicket",
+     "tone": "plain",
+     "size": 48
+    }
+   ],
+   "edges": [
+    {
+     "from": "r",
+     "to": "t",
+     "kind": "is"
+    },
+    {
+     "from": "f",
+     "to": "r",
+     "kind": "implements"
+    },
+    {
+     "from": "s",
+     "to": "t",
+     "kind": "implements"
+    }
+   ],
+   "texts": [
+    {
+     "id": "hon",
+     "x": 1320,
+     "y": 480,
+     "text": "honest now",
+     "size": 92,
+     "tone": "good",
+     "hand": true
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "t",
+      "r",
+      "f"
+     ],
+     "stagger": 0.6,
+     "tones": {
+      "f": "good"
+     },
+     "say": [
+      {
+       "text": "Flex tickets can keep both promises, so they sign up for both.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "t",
+      "r",
+      "f",
+      "s"
+     ],
+     "tones": {
+      "s": "good",
+      "f": "good"
+     },
+     "say": [
+      {
+       "text": "Luke's ticket signs the first one, and stops there.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "t",
+      "r",
+      "f",
+      "s",
+      "hon"
+     ],
+     "mood": "aha",
+     "tones": {
+      "s": "good",
+      "f": "good"
+     },
+     "say": [
+      {
+       "text": "It's still cheap, and it still has no refunds. It just stopped saying it did.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Promise only what you can do",
+   "type": "code",
+   "file": "java/src/Trip.java",
+   "region": "cancel",
+   "label": "Trip.java (cancel)",
+   "beats": [
+    {
+     "focus": [
+      [
+       3,
+       4
+      ]
+     ],
+     "marks": [
+      {
+       "line": 3,
+       "text": "instanceof Refundable",
+       "tone": "good"
+      }
+     ],
+     "say": [
+      {
+       "text": "Now cancel asks each ticket: can you be refunded? If yes, it sends the money back.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       3,
+       3
+      ]
+     ],
+     "mood": "think",
+     "marks": [
+      {
+       "line": 3,
+       "text": "instanceof Refundable",
+       "tone": "good"
+      }
+     ],
+     "say": [
+      {
+       "text": "Hang on. Isn't that the if we just said no to?",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "focus": [],
+     "mood": "aha",
+     "marks": [
+      {
+       "line": 3,
+       "text": "Refundable",
+       "tone": "good",
+       "note": "what can you do?",
+       "x": 820,
+       "y": 640,
+       "size": 84
+      }
+     ],
+     "say": [
+      {
+       "text": "Not quite. That one asked, which ticket are you? This one asks, what can you do?",
+       "pause": 0.8
+      },
+      {
+       "text": "So a gift ticket can turn up later, and nobody has to open this.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Run it",
+   "type": "terminal",
+   "command": "java -cp out Main",
+   "beats": [
+    {
+     "show": 4,
+     "say": [
+      {
+       "text": "Let's try it. Same three tickets, and now each one tells you its terms.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": 6,
+     "mood": "happy",
+     "say": [
+      {
+       "text": "Grace cancels, and a hundred dollars comes back. Dev's forty is in there too.",
+       "pause": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Run it",
+   "type": "code",
+   "file": "java/test/TripTest.java",
+   "region": "promise",
+   "label": "TripTest.java (one check for all of them)",
+   "beats": [
+    {
+     "focus": [],
+     "mood": "think",
+     "say": [
+      {
+       "text": "But will the next ticket keep its word? Java can't tell you. A test can.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       2,
+       4
+      ]
+     ],
+     "marks": [
+      {
+       "line": 4,
+       "text": "== ticket.price()",
+       "tone": "good"
+      }
+     ],
+     "say": [
+      {
+       "text": "Take an empty card, ask for the refund, and see if the full price is there.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       1,
+       1
+      ]
+     ],
+     "mood": "aha",
+     "marks": [
+      {
+       "line": 1,
+       "text": "Refundable ticket",
+       "tone": "good",
+       "note": "any of them",
+       "x": 1130,
+       "y": 640,
+       "size": 84
+      }
+     ],
+     "say": [
+      {
+       "text": "Run that on every refundable ticket you ever add.",
+       "pause": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "When zero is fine",
+   "type": "diagram",
+   "host": "big",
+   "nodes": [
+    {
+     "id": "q",
+     "x": 40,
+     "y": 60,
+     "w": 900,
+     "h": 140,
+     "label": "how much would I get back?",
+     "tone": "main",
+     "size": 50
+    },
+    {
+     "id": "z",
+     "x": 40,
+     "y": 280,
+     "w": 900,
+     "h": 140,
+     "label": "Luke's ticket: $0",
+     "tone": "plain",
+     "size": 52
+    }
+   ],
+   "texts": [
+    {
+     "id": "no",
+     "x": 90,
+     "y": 330,
+     "text": "a new type? again?",
+     "size": 135,
+     "tone": "main",
+     "hand": true
+    },
+    {
+     "id": "fine",
+     "x": 110,
+     "y": 620,
+     "text": "zero is honest",
+     "size": 130,
+     "tone": "good",
+     "hand": true
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "no"
+     ],
+     "pose": "think",
+     "mood": "think",
+     "say": [
+      {
+       "text": "Do you need a new type every time something's a bit different? No.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "q"
+     ],
+     "pose": "open",
+     "say": [
+      {
+       "text": "Say the promise was only a question. How much would I get back?",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "q",
+      "z",
+      "fine"
+     ],
+     "pose": "open",
+     "mood": "happy",
+     "stagger": 1.0,
+     "tones": {
+      "z": "good"
+     },
+     "say": [
+      {
+       "text": "Then Luke's ticket can say zero, and zero is the honest answer.",
+       "pause": 0.8
+      },
+      {
+       "text": "One promise is enough. Leave it alone.",
+       "pause": 0.9
+      }
+     ]
+    },
+    {
+     "show": [
+      "q",
+      "z",
+      "fine"
+     ],
+     "pose": "point",
+     "mood": "aha",
+     "tones": {
+      "z": "good",
+      "q": "main"
+     },
+     "say": [
+      {
+       "text": "So read the promise first. Then decide who can make it.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "One question to keep",
+   "type": "diagram",
+   "host": "big",
+   "elements": [
+    {
+     "id": "dev",
+     "kind": "person",
+     "who": "omar",
+     "name": "Dev",
+     "x": 170,
+     "y": 0,
+     "h": 270
+    }
+   ],
+   "nodes": [
+    {
+     "id": "half",
+     "x": 330,
+     "y": 70,
+     "w": 620,
+     "h": 150,
+     "label": "half back?",
+     "tone": "good",
+     "size": 60,
+     "sub": "paid $40, returns $20"
+    }
+   ],
+   "texts": [
+    {
+     "id": "k",
+     "x": 60,
+     "y": 520,
+     "text": "can it stand in,",
+     "size": 118,
+     "tone": "good",
+     "hand": true
+    },
+    {
+     "id": "k2",
+     "x": 90,
+     "y": 650,
+     "text": "with no surprises?",
+     "size": 118,
+     "tone": "good",
+     "hand": true
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "k",
+      "k2"
+     ],
+     "pose": "count",
+     "mood": "aha",
+     "stagger": 2.4,
+     "speed": 0.95,
+     "say": [
+      {
+       "text": "Next time you write extends, or implements, ask yourself one thing.",
+       "pause": 0.6
+      },
+      {
+       "text": "Can it stand in, every time, with no surprises?",
+       "pause": 1.1
+      }
+     ]
+    },
+    {
+     "show": [
+      "k",
+      "k2",
+      "dev",
+      "half"
+     ],
+     "pose": "point",
+     "stagger": 0.6,
+     "moods": {
+      "dev": "think"
+     },
+     "say": [
+      {
+       "text": "Your turn. Dev finds a ticket that gives you half your money back.",
+       "pause": 0.6
+      },
+      {
+       "text": "Is that one refundable? Careful. Read the promise again.",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "k",
+      "k2",
+      "dev",
+      "half"
+     ],
+     "pose": "rest",
+     "say": [
+      {
+       "text": "The code's below, in Java, Python, and Go. If you get stuck, tell me where.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "k",
+      "k2",
+      "dev",
+      "half"
+     ],
+     "pose": "wave",
+     "say": [
+      {
+       "text": "Next time: an office printer that has to say it can send a fax. It can't.",
+       "pause": 0.8
+      },
+      "See you then."
+     ]
+    }
+   ]
+  }
+ ]
+}
