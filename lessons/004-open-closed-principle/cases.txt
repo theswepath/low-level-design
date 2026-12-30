@@ -1,0 +1,7 @@
+small_order_pays_full_price
+big_order_gets_ten_percent_off
+first_order_gets_five_dollars_off
+third_plant_free_picks_the_cheapest
+customer_gets_the_best_offer
+new_offer_leaves_old_totals_alone
+nobody_pays_less_than_zero

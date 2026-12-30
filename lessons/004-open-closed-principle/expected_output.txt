@@ -1,0 +1,6 @@
+With two offers
+Theo: $80.00, pays $72.00
+Ivy: $60.00, pays $54.00
+Then Sam adds a third
+Theo: $80.00, pays $72.00
+Ivy: $60.00, pays $40.00

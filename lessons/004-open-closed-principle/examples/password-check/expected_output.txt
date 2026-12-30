@@ -1,0 +1,3 @@
+sunflower: add a number
+rose 7: make it 8 or longer; leave out the spaces
+sunflower42: looks good

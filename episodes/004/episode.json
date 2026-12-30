@@ -1,0 +1,1435 @@
+{
+ "id": "004",
+ "lesson": "lessons/004-open-closed-principle",
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "thumbnail": {
+  "big": "$72 TO $75?",
+  "small": ""
+ },
+ "metadata": {
+  "title": "Open/Closed Principle in Java: A $5 Gift That Costs $3 More",
+  "description": "What is the open/closed principle, and what does \"open for extension, closed for modification\" look like in real Java? Sam adds a $5 welcome discount to his mom's plant shop, and a customer ends up paying $3 more.\n\nEvery offer lives in one if chain, so a new one can get in the way of the old ones. We give each discount its own class, and let the checkout ask them all and keep the best. Then we add a third offer without opening the checkout. You'll also see why closed doesn't mean locked, and when a plain if is the better choice.\n\nChapters\n{{CHAPTERS}}\n\nCode in Java, Python and Go, with matching tests:\n{{CODE_URL}}\n\nYour turn: add \"$1 off for every plant\" without editing Checkout.\n\nThe host is an illustrated character with AI-generated narration. The code is run and tested before each video is made.\n\n#Java #LowLevelDesign #SOLID",
+  "tags": [
+   "low level design",
+   "open closed principle",
+   "open closed principle java",
+   "solid principles",
+   "java",
+   "object oriented design",
+   "ocp example",
+   "lld for beginners"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "privacyStatus": "public",
+  "selfDeclaredMadeForKids": false,
+  "containsSyntheticMedia": false
+ },
+ "scenes": [
+  {
+   "chapter": "A gift that costs more",
+   "type": "diagram",
+   "host": "big",
+   "texts": [
+    {
+     "id": "hk",
+     "x": 0,
+     "y": 300,
+     "text": "$5 gift",
+     "size": 150,
+     "tone": "good"
+    },
+    {
+     "id": "hk2",
+     "x": 0,
+     "y": 480,
+     "text": "$3 more to pay",
+     "size": 120,
+     "tone": "bad"
+    },
+    {
+     "id": "new",
+     "x": 420,
+     "y": 700,
+     "text": "new idea!",
+     "size": 110,
+     "tone": "good",
+     "hand": true
+    }
+   ],
+   "elements": [
+    {
+     "id": "rosa",
+     "kind": "person",
+     "who": "mom",
+     "name": "Rosa",
+     "x": 150,
+     "y": 0,
+     "h": 260
+    },
+    {
+     "id": "sam",
+     "kind": "person",
+     "who": "kid",
+     "name": "Sam",
+     "x": 150,
+     "y": 380,
+     "h": 260
+    }
+   ],
+   "nodes": [
+    {
+     "id": "o1",
+     "x": 320,
+     "y": 70,
+     "w": 600,
+     "h": 130,
+     "label": "$50 and up: 10% off",
+     "tone": "plain",
+     "size": 44
+    },
+    {
+     "id": "o2",
+     "x": 320,
+     "y": 450,
+     "w": 600,
+     "h": 130,
+     "label": "first order: $5 off",
+     "tone": "good",
+     "size": 44
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "hk",
+      "hk2"
+     ],
+     "pose": "open",
+     "mood": "worried",
+     "stagger": 1.8,
+     "say": [
+      {
+       "text": "You add a five-dollar gift to a shop, and a customer pays three dollars more.",
+       "pause": 0.5
+      },
+      {
+       "text": "How?",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "rosa",
+      "sam"
+     ],
+     "pose": "point",
+     "stagger": 1.5,
+     "say": [
+      {
+       "text": "Rosa sells houseplants online. Her son Sam comes up with the offers. A lot of offers.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "rosa",
+      "sam",
+      "o1"
+     ],
+     "pose": "open",
+     "say": [
+      {
+       "text": "Last week it was ten percent off big orders. You added it, and it works.",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "show": [
+      "rosa",
+      "sam",
+      "o1",
+      "o2",
+      "new"
+     ],
+     "pose": "rest",
+     "stagger": 0.8,
+     "say": [
+      {
+       "text": "This week, he wants a little welcome gift. Five dollars off your first order.",
+       "pause": 0.7
+      },
+      {
+       "text": "Sweet, right?",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "A gift that costs more",
+   "type": "diagram",
+   "elements": [
+    {
+     "id": "theo",
+     "kind": "person",
+     "who": "omar",
+     "name": "Theo",
+     "x": 220,
+     "y": 70,
+     "h": 330
+    }
+   ],
+   "nodes": [
+    {
+     "id": "cart",
+     "x": 500,
+     "y": 40,
+     "w": 1140,
+     "h": 130,
+     "label": "first order, plants for $80.00",
+     "tone": "main",
+     "size": 50
+    },
+    {
+     "id": "old",
+     "x": 500,
+     "y": 250,
+     "w": 520,
+     "h": 170,
+     "label": "$72.00",
+     "tone": "good",
+     "size": 80,
+     "sub": "before the gift"
+    },
+    {
+     "id": "now",
+     "x": 1120,
+     "y": 250,
+     "w": 520,
+     "h": 170,
+     "label": "$75.00",
+     "tone": "bad",
+     "size": 80,
+     "sub": "with the gift"
+    }
+   ],
+   "texts": [
+    {
+     "id": "huh",
+     "x": 640,
+     "y": 640,
+     "text": "thanks... I think?",
+     "size": 140,
+     "tone": "bad",
+     "hand": true
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "theo",
+      "cart"
+     ],
+     "stagger": 0.6,
+     "say": [
+      {
+       "text": "Then Theo shows up. It's his first order: eighty dollars of plants.",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "show": [
+      "theo",
+      "cart",
+      "old",
+      "now"
+     ],
+     "stagger": 1.7,
+     "mood": "worried",
+     "moods": {
+      "theo": "worried"
+     },
+     "say": [
+      {
+       "text": "Before the gift, he'd have paid seventy-two. Now he pays seventy-five.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "theo",
+      "cart",
+      "old",
+      "now",
+      "huh"
+     ],
+     "mood": "worried",
+     "moods": {
+      "theo": "worried"
+     },
+     "shake": [
+      "now"
+     ],
+     "say": [
+      {
+       "text": "So the welcome gift cost him three dollars. Not very welcoming.",
+       "pause": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "One method, every offer",
+   "type": "code",
+   "file": "java/before/Before.java",
+   "region": "chain",
+   "label": "Before.java (the checkout)",
+   "beats": [
+    {
+     "focus": [],
+     "say": [
+      {
+       "text": "Here's the checkout. Every offer lives inside this one method.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       7,
+       8
+      ]
+     ],
+     "say": [
+      {
+       "text": "This part is last week's. Fifty dollars or more? Ten percent off.",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       4,
+       5
+      ]
+     ],
+     "mood": "think",
+     "say": [
+      {
+       "text": "And this is Sam's gift. It went in just above it.",
+       "pause": 0.7
+      },
+      {
+       "text": "Can you see what happens to Theo?",
+       "pause": 1.1
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       4,
+       8
+      ]
+     ],
+     "mood": "aha",
+     "marks": [
+      {
+       "line": 5,
+       "text": "return",
+       "tone": "bad",
+       "note": "Theo stops here",
+       "x": 1010,
+       "y": 400
+      },
+      {
+       "line": 8,
+       "text": "total / 10",
+       "tone": "main",
+       "note": "worth $8.00",
+       "x": 1120,
+       "y": 575
+      }
+     ],
+     "say": [
+      {
+       "text": "It says return. So the method stops right there, with five dollars off.",
+       "pause": 0.6
+      },
+      {
+       "text": "His ten percent was worth eight, and he never gets that far.",
+       "pause": 0.9
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       4,
+       8
+      ]
+     ],
+     "say": [
+      {
+       "text": "Could we swap the two? This time, yes.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "focus": [],
+     "mood": "worried",
+     "marks": [
+      {
+       "line": 10,
+       "text": "return total;",
+       "tone": "main",
+       "note": "and the next one goes... where?",
+       "x": 720,
+       "y": 640,
+       "size": 80
+      }
+     ],
+     "say": [
+      {
+       "text": "But Sam's got another idea for next week. And one for the week after.",
+       "pause": 0.7
+      },
+      {
+       "text": "Each time, you'd open the code that takes the money, and hope nothing else moves.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "The fridge and the magnet",
+   "type": "diagram",
+   "host": "big",
+   "elements": [
+    {
+     "id": "sam",
+     "kind": "person",
+     "who": "kid",
+     "name": "Sam",
+     "x": 130,
+     "y": 0,
+     "h": 230
+    },
+    {
+     "id": "rosa",
+     "kind": "person",
+     "who": "mom",
+     "name": "Rosa",
+     "x": 130,
+     "y": 380,
+     "h": 230
+    }
+   ],
+   "nodes": [
+    {
+     "id": "door",
+     "x": 290,
+     "y": 160,
+     "w": 540,
+     "h": 580,
+     "label": "",
+     "tone": "main",
+     "size": 44
+    },
+    {
+     "id": "top",
+     "x": 290,
+     "y": 0,
+     "w": 540,
+     "h": 150,
+     "label": "fridge",
+     "tone": "main",
+     "size": 52
+    },
+    {
+     "id": "n1",
+     "x": 320,
+     "y": 225,
+     "w": 220,
+     "h": 110,
+     "label": "cat",
+     "tone": "good",
+     "size": 44
+    },
+    {
+     "id": "m1",
+     "x": 412,
+     "y": 205,
+     "w": 36,
+     "h": 36,
+     "label": "",
+     "tone": "bad",
+     "size": 44,
+     "round": true
+    },
+    {
+     "id": "n2",
+     "x": 575,
+     "y": 295,
+     "w": 220,
+     "h": 110,
+     "label": "robot",
+     "tone": "good",
+     "size": 44
+    },
+    {
+     "id": "m2",
+     "x": 667,
+     "y": 275,
+     "w": 36,
+     "h": 36,
+     "label": "",
+     "tone": "bad",
+     "size": 44,
+     "round": true
+    },
+    {
+     "id": "n3",
+     "x": 345,
+     "y": 430,
+     "w": 220,
+     "h": 110,
+     "label": "sun",
+     "tone": "good",
+     "size": 44
+    },
+    {
+     "id": "m3",
+     "x": 437,
+     "y": 410,
+     "w": 36,
+     "h": 36,
+     "label": "",
+     "tone": "bad",
+     "size": 44,
+     "round": true
+    }
+   ],
+   "texts": [
+    {
+     "id": "what",
+     "x": 320,
+     "y": 470,
+     "text": "take it apart?",
+     "size": 98,
+     "tone": "bad",
+     "hand": true
+    },
+    {
+     "id": "open",
+     "x": 325,
+     "y": 625,
+     "text": "outside: open",
+     "size": 66,
+     "tone": "good"
+    },
+    {
+     "id": "closed",
+     "x": 325,
+     "y": 710,
+     "text": "inside: closed",
+     "size": 66,
+     "tone": "main"
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "sam",
+      "rosa",
+      "door",
+      "top"
+     ],
+     "pose": "open",
+     "stagger": 0.5,
+     "say": [
+      {
+       "text": "Now, picture their kitchen. Sam's drawn a cat, and he wants it on the fridge.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "sam",
+      "rosa",
+      "door",
+      "top",
+      "what"
+     ],
+     "pose": "think",
+     "mood": "think",
+     "moods": {
+      "rosa": "think"
+     },
+     "say": [
+      {
+       "text": "So what does Rosa do? Take the fridge apart?",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "sam",
+      "rosa",
+      "door",
+      "top",
+      "n1",
+      "m1"
+     ],
+     "pose": "open",
+     "mood": "happy",
+     "stagger": 0.5,
+     "say": [
+      {
+       "text": "Of course not. She grabs a magnet.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "sam",
+      "rosa",
+      "door",
+      "top",
+      "n1",
+      "m1",
+      "n2",
+      "m2",
+      "n3",
+      "m3"
+     ],
+     "pose": "point",
+     "stagger": 0.5,
+     "say": [
+      {
+       "text": "Next week it's a robot. Then a sun. The cat doesn't move, and the milk stays cold.",
+       "pause": 0.9
+      }
+     ]
+    },
+    {
+     "show": [
+      "sam",
+      "rosa",
+      "door",
+      "top",
+      "n1",
+      "m1",
+      "n2",
+      "m2",
+      "n3",
+      "m3",
+      "open",
+      "closed"
+     ],
+     "pose": "count",
+     "mood": "aha",
+     "stagger": 1.8,
+     "speed": 0.95,
+     "say": [
+      {
+       "text": "The outside is open to anything with a magnet. The inside stays closed.",
+       "pause": 0.8
+      },
+      {
+       "text": "In code, that's the open/closed principle.",
+       "pause": 0.7,
+       "speak": "In code, that's the open closed principle."
+      },
+      {
+       "text": "Open to new things, closed to edits.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Build the magnet",
+   "type": "code",
+   "file": "java/src/Discount.java",
+   "region": "discount",
+   "beats": [
+    {
+     "focus": [
+      [
+       2,
+       2
+      ]
+     ],
+     "marks": [
+      {
+       "line": 2,
+       "text": "centsOff",
+       "tone": "good",
+       "note": "the magnet",
+       "x": 760,
+       "y": 560,
+       "size": 80
+      }
+     ],
+     "say": [
+      {
+       "text": "So what would a magnet look like for Sam's offers?",
+       "pause": 1.0
+      },
+      {
+       "text": "One question they can all answer. How many cents do you take off this cart?",
+       "pause": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Build the magnet",
+   "type": "code",
+   "file": "java/src/BigOrder.java",
+   "region": "big",
+   "beats": [
+    {
+     "focus": [],
+     "say": [
+      {
+       "text": "Last week's offer moves into its own little class.",
+       "pause": 0.5
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       3,
+       4
+      ]
+     ],
+     "say": [
+      {
+       "text": "Under fifty dollars? Zero, so nothing off. Otherwise, a tenth of the total.",
+       "pause": 0.7
+      },
+      {
+       "text": "It doesn't know that Sam's gift exists.",
+       "pause": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Build the magnet",
+   "type": "code",
+   "file": "java/src/Checkout.java",
+   "region": "checkout",
+   "beats": [
+    {
+     "focus": [
+      [
+       2,
+       2
+      ]
+     ],
+     "marks": [
+      {
+       "line": 2,
+       "text": "List<Discount>",
+       "tone": "main"
+      }
+     ],
+     "say": [
+      {
+       "text": "And here's the fridge. The checkout holds a list of discounts, whatever they are.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       10,
+       11
+      ]
+     ],
+     "mood": "aha",
+     "marks": [
+      {
+       "line": 11,
+       "text": "Math.max",
+       "tone": "good",
+       "note": "best offer wins",
+       "x": 1090,
+       "y": 590,
+       "size": 80
+      }
+     ],
+     "say": [
+      {
+       "text": "It asks each one, how much would you take off? And it keeps the biggest answer.",
+       "pause": 0.8
+      },
+      {
+       "text": "So Theo gets his eight dollars, whoever gets asked first.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "focus": [],
+     "mood": "think",
+     "say": [
+      {
+       "text": "Now try to find the words first order in here. Or ten percent.",
+       "pause": 1.0
+      },
+      {
+       "text": "They're gone. The checkout only knows about magnets.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Sam's next idea",
+   "type": "diagram",
+   "nodes": [
+    {
+     "id": "co",
+     "x": 550,
+     "y": 10,
+     "w": 600,
+     "h": 130,
+     "label": "Checkout",
+     "tone": "main",
+     "size": 50
+    },
+    {
+     "id": "di",
+     "x": 550,
+     "y": 265,
+     "w": 600,
+     "h": 130,
+     "label": "Discount",
+     "tone": "plain",
+     "size": 46,
+     "sub": "how much off?"
+    },
+    {
+     "id": "bi",
+     "x": 30,
+     "y": 540,
+     "w": 510,
+     "h": 130,
+     "label": "BigOrder",
+     "tone": "plain",
+     "size": 44
+    },
+    {
+     "id": "fi",
+     "x": 595,
+     "y": 540,
+     "w": 510,
+     "h": 130,
+     "label": "FirstOrder",
+     "tone": "plain",
+     "size": 44
+    },
+    {
+     "id": "th",
+     "x": 1160,
+     "y": 540,
+     "w": 510,
+     "h": 130,
+     "label": "ThirdPlantFree",
+     "tone": "good",
+     "size": 44
+    }
+   ],
+   "edges": [
+    {
+     "from": "co",
+     "to": "di",
+     "kind": "has"
+    },
+    {
+     "from": "bi",
+     "to": "di",
+     "kind": "implements"
+    },
+    {
+     "from": "fi",
+     "to": "di",
+     "kind": "implements"
+    },
+    {
+     "from": "th",
+     "to": "di",
+     "kind": "implements"
+    }
+   ],
+   "texts": [
+    {
+     "id": "shut",
+     "x": 1210,
+     "y": 110,
+     "text": "still closed",
+     "size": 100,
+     "tone": "main",
+     "hand": true
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "co",
+      "di",
+      "bi",
+      "fi"
+     ],
+     "stagger": 0.35,
+     "flow": [
+      [
+       "co>di"
+      ],
+      [
+       "di>bi",
+       "di>fi"
+      ]
+     ],
+     "say": [
+      {
+       "text": "So here's our kitchen. The checkout asks, and each offer answers.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": [
+      "co",
+      "di",
+      "bi",
+      "fi"
+     ],
+     "mood": "think",
+     "say": [
+      {
+       "text": "Next week comes, and so does Sam. Buy three plants, and the cheapest one's free.",
+       "pause": 0.8
+      },
+      {
+       "text": "Which of these boxes do we have to open?",
+       "pause": 1.1
+      }
+     ]
+    },
+    {
+     "show": [
+      "co",
+      "di",
+      "bi",
+      "fi",
+      "th",
+      "shut"
+     ],
+     "mood": "aha",
+     "stagger": 0.9,
+     "say": [
+      {
+       "text": "None of them. We make a new one, and stick it on.",
+       "pause": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Sam's next idea",
+   "type": "code",
+   "file": "java/src/ThirdPlantFree.java",
+   "region": "third",
+   "beats": [
+    {
+     "focus": [
+      [
+       3,
+       4
+      ]
+     ],
+     "marks": [
+      {
+       "line": 4,
+       "text": "Collections.min",
+       "tone": "good",
+       "note": "the cheapest",
+       "x": 1000,
+       "y": 560
+      }
+     ],
+     "say": [
+      {
+       "text": "Here's the whole thing. Fewer than three plants? Nothing off.",
+       "pause": 0.5
+      },
+      {
+       "text": "Three or more? The cheapest one is free.",
+       "pause": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Run it",
+   "type": "code",
+   "file": "java/src/Main.java",
+   "region": "main",
+   "beats": [
+    {
+     "focus": [
+      [
+       1,
+       2
+      ]
+     ],
+     "say": [
+      {
+       "text": "Let's try both weeks. Theo has eighty dollars of plants. Ivy has three, at twenty each.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "focus": [
+      [
+       7,
+       9
+      ]
+     ],
+     "marks": [
+      {
+       "line": 9,
+       "text": "new ThirdPlantFree()",
+       "tone": "good",
+       "note": "one line",
+       "x": 1090,
+       "y": 660,
+       "size": 80
+      }
+     ],
+     "say": [
+      {
+       "text": "And yes, we do add one line here. Something has to say which offers are on.",
+       "pause": 0.6
+      },
+      {
+       "text": "But that's a list. It isn't the code that does the sums.",
+       "pause": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "Run it",
+   "type": "terminal",
+   "command": "java -cp out Main",
+   "beats": [
+    {
+     "show": 3,
+     "say": [
+      {
+       "text": "With two offers, Theo's back to seventy-two. Phew.",
+       "pause": 0.7
+      }
+     ]
+    },
+    {
+     "show": 6,
+     "mood": "happy",
+     "say": [
+      {
+       "text": "Then we add the third. Ivy drops from fifty-four to forty.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": 6,
+     "mood": "aha",
+     "say": [
+      {
+       "text": "And Theo? Still seventy-two. This time, a new offer didn't touch him.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "When an if is enough",
+   "type": "diagram",
+   "host": "big",
+   "nodes": [
+    {
+     "id": "one",
+     "x": 60,
+     "y": 60,
+     "w": 820,
+     "h": 140,
+     "label": "if (total >= 5000)",
+     "tone": "good",
+     "size": 52
+    },
+    {
+     "id": "i1",
+     "x": 60,
+     "y": 40,
+     "w": 620,
+     "h": 120,
+     "label": "if (firstOrder)",
+     "tone": "plain",
+     "size": 44
+    },
+    {
+     "id": "i2",
+     "x": 60,
+     "y": 200,
+     "w": 620,
+     "h": 120,
+     "label": "else if (big)",
+     "tone": "plain",
+     "size": 44
+    },
+    {
+     "id": "i3",
+     "x": 60,
+     "y": 360,
+     "w": 620,
+     "h": 120,
+     "label": "else if (three)",
+     "tone": "plain",
+     "size": 44
+    },
+    {
+     "id": "bug",
+     "x": 0,
+     "y": 60,
+     "w": 420,
+     "h": 140,
+     "label": "a bug",
+     "tone": "plain",
+     "size": 48
+    },
+    {
+     "id": "rule",
+     "x": 0,
+     "y": 330,
+     "w": 420,
+     "h": 140,
+     "label": "add offers up?",
+     "tone": "plain",
+     "size": 40
+    }
+   ],
+   "texts": [
+    {
+     "id": "fine",
+     "x": 90,
+     "y": 370,
+     "text": "one offer? this is fine",
+     "size": 110,
+     "tone": "good",
+     "hand": true
+    },
+    {
+     "id": "fix",
+     "x": 480,
+     "y": 155,
+     "text": "open it, fix it",
+     "size": 90,
+     "tone": "good",
+     "hand": true
+    },
+    {
+     "id": "ed",
+     "x": 480,
+     "y": 425,
+     "text": "open it, too",
+     "size": 90,
+     "tone": "good",
+     "hand": true
+    },
+    {
+     "id": "clue",
+     "x": 90,
+     "y": 640,
+     "text": "it keeps growing",
+     "size": 130,
+     "tone": "bad",
+     "hand": true
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "one",
+      "fine"
+     ],
+     "pose": "think",
+     "mood": "think",
+     "stagger": 1.8,
+     "say": [
+      {
+       "text": "So should every if become a list of classes? Please, no.",
+       "pause": 0.7
+      },
+      {
+       "text": "One offer, and no plans for more? That if is perfect. Leave it alone.",
+       "pause": 0.9
+      }
+     ]
+    },
+    {
+     "show": [
+      "bug",
+      "fix"
+     ],
+     "pose": "open",
+     "mood": "happy",
+     "stagger": 1.6,
+     "say": [
+      {
+       "text": "And closed doesn't mean locked. If there's a bug, open the class and fix it.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "bug",
+      "fix",
+      "rule",
+      "ed"
+     ],
+     "pose": "point",
+     "stagger": 1.8,
+     "say": [
+      {
+       "text": "Say Rosa wants two offers to add up. That's a new rule for the checkout, so you'd open it.",
+       "pause": 0.9
+      }
+     ]
+    },
+    {
+     "show": [
+      "i1",
+      "i2",
+      "i3",
+      "clue"
+     ],
+     "pose": "point",
+     "mood": "aha",
+     "stagger": 0.8,
+     "say": [
+      {
+       "text": "You can't be closed to everything. So how do you choose?",
+       "pause": 1.0
+      },
+      {
+       "text": "Look for the if that keeps growing. That's where the magnet goes.",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": "One question to keep",
+   "type": "diagram",
+   "host": "big",
+   "nodes": [
+    {
+     "id": "co",
+     "x": 300,
+     "y": 10,
+     "w": 400,
+     "h": 120,
+     "label": "Checkout",
+     "tone": "main",
+     "size": 44
+    },
+    {
+     "id": "a",
+     "x": 0,
+     "y": 270,
+     "w": 310,
+     "h": 110,
+     "label": "BigOrder",
+     "tone": "plain",
+     "size": 38
+    },
+    {
+     "id": "c",
+     "x": 345,
+     "y": 270,
+     "w": 310,
+     "h": 110,
+     "label": "FirstOrder",
+     "tone": "plain",
+     "size": 38
+    },
+    {
+     "id": "d",
+     "x": 690,
+     "y": 270,
+     "w": 310,
+     "h": 110,
+     "label": "$1 a plant?",
+     "tone": "good",
+     "size": 38
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "co",
+     "kind": "line"
+    },
+    {
+     "from": "c",
+     "to": "co",
+     "kind": "line"
+    },
+    {
+     "from": "d",
+     "to": "co",
+     "kind": "line"
+    }
+   ],
+   "texts": [
+    {
+     "id": "k",
+     "x": 20,
+     "y": 560,
+     "text": "can I add this",
+     "size": 118,
+     "tone": "good",
+     "hand": true
+    },
+    {
+     "id": "k2",
+     "x": 130,
+     "y": 690,
+     "text": "from the outside?",
+     "size": 118,
+     "tone": "good",
+     "hand": true
+    }
+   ],
+   "beats": [
+    {
+     "show": [
+      "k",
+      "k2"
+     ],
+     "pose": "count",
+     "mood": "aha",
+     "stagger": 1.5,
+     "speed": 0.95,
+     "say": [
+      {
+       "text": "Next time you're about to open code that already works, ask one thing.",
+       "pause": 0.6
+      },
+      {
+       "text": "Can I add this from the outside?",
+       "pause": 1.1
+      }
+     ]
+    },
+    {
+     "show": [
+      "k",
+      "k2",
+      "co",
+      "a",
+      "c",
+      "d"
+     ],
+     "pose": "point",
+     "stagger": 0.4,
+     "say": [
+      {
+       "text": "Your turn. Sam wants a dollar off for every plant in the cart.",
+       "pause": 0.6
+      },
+      {
+       "text": "Can you add that, and leave the checkout closed?",
+       "pause": 1.0
+      }
+     ]
+    },
+    {
+     "show": [
+      "k",
+      "k2",
+      "co",
+      "a",
+      "c",
+      "d"
+     ],
+     "pose": "rest",
+     "say": [
+      {
+       "text": "The code's below, in Java, Python, and Go. If you get stuck, tell me where.",
+       "pause": 0.8
+      }
+     ]
+    },
+    {
+     "show": [
+      "k",
+      "k2",
+      "co",
+      "a",
+      "c",
+      "d"
+     ],
+     "pose": "wave",
+     "say": [
+      {
+       "text": "Next time: a ticket that says you can get your money back.",
+       "pause": 0.5
+      },
+      {
+       "text": "You ask for it, and the program crashes. Who broke the promise?",
+       "pause": 0.9
+      },
+      "See you then."
+     ]
+    }
+   ]
+  }
+ ]
+}

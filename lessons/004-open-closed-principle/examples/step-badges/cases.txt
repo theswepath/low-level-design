@@ -1,0 +1,3 @@
+short_walk_earns_nothing
+long_walk_earns_the_steps_badge
+one_walk_can_earn_two_badges

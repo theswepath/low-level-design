@@ -1,0 +1,3 @@
+good_password_has_nothing_to_fix
+short_password_is_told_so
+every_broken_rule_is_listed

@@ -1,0 +1,989 @@
+{
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "clips": [
+  {
+   "name": "short-1-the-expensive-gift",
+   "scenes": [
+    {
+     "chapter": "This $5 gift cost him $3",
+     "type": "diagram",
+     "host": "big",
+     "texts": [
+      {
+       "id": "hk",
+       "x": 0,
+       "y": 300,
+       "text": "$5 gift",
+       "size": 170,
+       "tone": "good"
+      },
+      {
+       "id": "hk2",
+       "x": 0,
+       "y": 490,
+       "text": "$3 more to pay",
+       "size": 125,
+       "tone": "bad"
+      },
+      {
+       "id": "huh",
+       "x": 90,
+       "y": 620,
+       "text": "thanks... I think?",
+       "size": 125,
+       "tone": "bad",
+       "hand": true
+      }
+     ],
+     "elements": [
+      {
+       "id": "theo",
+       "kind": "person",
+       "who": "omar",
+       "name": "Theo",
+       "x": 150,
+       "y": 40,
+       "h": 290
+      }
+     ],
+     "nodes": [
+      {
+       "id": "cart",
+       "x": 330,
+       "y": 40,
+       "w": 640,
+       "h": 120,
+       "label": "plants for $80.00",
+       "tone": "main",
+       "size": 44
+      },
+      {
+       "id": "old",
+       "x": 330,
+       "y": 220,
+       "w": 300,
+       "h": 190,
+       "label": "$72",
+       "tone": "good",
+       "size": 80,
+       "sub": "before"
+      },
+      {
+       "id": "now",
+       "x": 670,
+       "y": 220,
+       "w": 300,
+       "h": 190,
+       "label": "$75",
+       "tone": "bad",
+       "size": 80,
+       "sub": "with the gift"
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "hk",
+        "hk2"
+       ],
+       "pose": "open",
+       "mood": "worried",
+       "stagger": 1.8,
+       "say": [
+        {
+         "text": "A shop gives new customers five dollars off, and one of them pays three dollars more. How?",
+         "pause": 1.0
+        }
+       ]
+      },
+      {
+       "show": [
+        "theo",
+        "cart",
+        "old"
+       ],
+       "pose": "point",
+       "stagger": 1.0,
+       "say": [
+        {
+         "text": "Theo's buying plants for eighty dollars. Big orders get ten percent off, so he'd pay seventy-two.",
+         "pause": 0.7
+        }
+       ]
+      },
+      {
+       "show": [
+        "theo",
+        "cart",
+        "old",
+        "now",
+        "huh"
+       ],
+       "pose": "open",
+       "mood": "worried",
+       "moods": {
+        "theo": "worried"
+       },
+       "stagger": 0.6,
+       "say": [
+        {
+         "text": "Then the shop adds a welcome gift, and he pays seventy-five.",
+         "pause": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "chapter": "This $5 gift cost him $3",
+     "type": "diagram",
+     "host": "big",
+     "texts": [
+      {
+       "id": "stop",
+       "x": 180,
+       "y": 470,
+       "text": "Theo stops here",
+       "size": 140,
+       "tone": "bad",
+       "hand": true
+      },
+      {
+       "id": "best",
+       "x": 170,
+       "y": 620,
+       "text": "best offer wins",
+       "size": 130,
+       "tone": "good",
+       "hand": true
+      }
+     ],
+     "nodes": [
+      {
+       "id": "f",
+       "x": 0,
+       "y": 20,
+       "w": 980,
+       "h": 120,
+       "label": "first order? return $5 off",
+       "tone": "bad",
+       "size": 46
+      },
+      {
+       "id": "g",
+       "x": 0,
+       "y": 190,
+       "w": 980,
+       "h": 120,
+       "label": "$50 or more? return 10% off",
+       "tone": "plain",
+       "size": 46
+      },
+      {
+       "id": "x",
+       "x": 0,
+       "y": 60,
+       "w": 460,
+       "h": 130,
+       "label": "FirstOrder: $5",
+       "tone": "plain",
+       "size": 42
+      },
+      {
+       "id": "y",
+       "x": 520,
+       "y": 60,
+       "w": 460,
+       "h": 130,
+       "label": "BigOrder: $8",
+       "tone": "plain",
+       "size": 42
+      },
+      {
+       "id": "ch",
+       "x": 240,
+       "y": 340,
+       "w": 500,
+       "h": 130,
+       "label": "Checkout",
+       "tone": "main",
+       "size": 48
+      }
+     ],
+     "edges": [
+      {
+       "from": "x",
+       "to": "ch",
+       "kind": "line"
+      },
+      {
+       "from": "y",
+       "to": "ch",
+       "kind": "line"
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "f",
+        "g",
+        "stop"
+       ],
+       "pose": "think",
+       "mood": "worried",
+       "stagger": 1.6,
+       "say": [
+        {
+         "text": "Both offers sit in one method, and the gift comes first. It returns, so the ten percent never runs.",
+         "pause": 0.9
+        }
+       ]
+      },
+      {
+       "show": [
+        "x",
+        "y",
+        "ch",
+        "best"
+       ],
+       "pose": "point",
+       "mood": "aha",
+       "stagger": 0.5,
+       "tones": {
+        "y": "good"
+       },
+       "say": [
+        {
+         "text": "So give each offer its own class. The checkout asks them all, and keeps the best one.",
+         "pause": 0.8
+        }
+       ]
+      },
+      {
+       "show": [
+        "x",
+        "y",
+        "ch",
+        "best"
+       ],
+       "pose": "wave",
+       "mood": "happy",
+       "tones": {
+        "y": "good"
+       },
+       "say": [
+        {
+         "text": "Now a new offer can't push an old one out of the way.",
+         "pause": 0.8
+        },
+        {
+         "text": "Full lesson on the SWE Path.",
+         "speak": "Full lesson, on the S W E Path."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "short-2-the-fridge",
+   "scenes": [
+    {
+     "chapter": "Your fridge knows this Java rule",
+     "type": "diagram",
+     "host": "big",
+     "texts": [
+      {
+       "id": "what",
+       "x": 320,
+       "y": 420,
+       "text": "take it apart?",
+       "size": 98,
+       "tone": "bad",
+       "hand": true
+      },
+      {
+       "id": "open",
+       "x": 325,
+       "y": 540,
+       "text": "outside: open",
+       "size": 66,
+       "tone": "good"
+      },
+      {
+       "id": "closed",
+       "x": 325,
+       "y": 625,
+       "text": "inside: closed",
+       "size": 66,
+       "tone": "main"
+      }
+     ],
+     "elements": [
+      {
+       "id": "sam",
+       "kind": "person",
+       "who": "kid",
+       "name": "Sam",
+       "x": 130,
+       "y": 0,
+       "h": 200
+      },
+      {
+       "id": "rosa",
+       "kind": "person",
+       "who": "mom",
+       "name": "Rosa",
+       "x": 130,
+       "y": 330,
+       "h": 200
+      }
+     ],
+     "nodes": [
+      {
+       "id": "door",
+       "x": 290,
+       "y": 110,
+       "w": 540,
+       "h": 560,
+       "label": "",
+       "tone": "main",
+       "size": 44
+      },
+      {
+       "id": "top",
+       "x": 290,
+       "y": 0,
+       "w": 540,
+       "h": 100,
+       "label": "fridge",
+       "tone": "main",
+       "size": 52
+      },
+      {
+       "id": "n1",
+       "x": 320,
+       "y": 150,
+       "w": 220,
+       "h": 110,
+       "label": "cat",
+       "tone": "good",
+       "size": 44
+      },
+      {
+       "id": "m1",
+       "x": 412,
+       "y": 130,
+       "w": 36,
+       "h": 36,
+       "label": "",
+       "tone": "bad",
+       "size": 44,
+       "round": true
+      },
+      {
+       "id": "n2",
+       "x": 575,
+       "y": 225,
+       "w": 220,
+       "h": 110,
+       "label": "robot",
+       "tone": "good",
+       "size": 44
+      },
+      {
+       "id": "m2",
+       "x": 667,
+       "y": 205,
+       "w": 36,
+       "h": 36,
+       "label": "",
+       "tone": "bad",
+       "size": 44,
+       "round": true
+      },
+      {
+       "id": "n3",
+       "x": 345,
+       "y": 335,
+       "w": 220,
+       "h": 110,
+       "label": "sun",
+       "tone": "good",
+       "size": 44
+      },
+      {
+       "id": "m3",
+       "x": 437,
+       "y": 315,
+       "w": 36,
+       "h": 36,
+       "label": "",
+       "tone": "bad",
+       "size": 44,
+       "round": true
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "sam",
+        "rosa",
+        "door",
+        "top",
+        "what"
+       ],
+       "pose": "think",
+       "mood": "think",
+       "stagger": 0.4,
+       "say": [
+        {
+         "text": "Sam wants his drawing on the fridge. Does his mom take the fridge apart?",
+         "pause": 1.0
+        }
+       ]
+      },
+      {
+       "show": [
+        "sam",
+        "rosa",
+        "door",
+        "top",
+        "n1",
+        "m1"
+       ],
+       "pose": "open",
+       "mood": "happy",
+       "stagger": 0.4,
+       "say": [
+        {
+         "text": "No. She grabs a magnet.",
+         "pause": 0.7
+        }
+       ]
+      },
+      {
+       "show": [
+        "sam",
+        "rosa",
+        "door",
+        "top",
+        "n1",
+        "m1",
+        "n2",
+        "m2",
+        "n3",
+        "m3"
+       ],
+       "pose": "point",
+       "stagger": 0.5,
+       "say": [
+        {
+         "text": "Next week, another drawing. Another magnet. And the milk stays cold.",
+         "pause": 0.8
+        }
+       ]
+      },
+      {
+       "show": [
+        "sam",
+        "rosa",
+        "door",
+        "top",
+        "n1",
+        "m1",
+        "n2",
+        "m2",
+        "n3",
+        "m3",
+        "open",
+        "closed"
+       ],
+       "pose": "count",
+       "mood": "aha",
+       "stagger": 1.0,
+       "say": [
+        {
+         "text": "The outside is open. The inside is closed.",
+         "pause": 0.9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "chapter": "Your fridge knows this Java rule",
+     "type": "diagram",
+     "host": "big",
+     "texts": [
+      {
+       "id": "mag",
+       "x": 755,
+       "y": 300,
+       "text": "the magnet",
+       "size": 66,
+       "tone": "good",
+       "hand": true
+      },
+      {
+       "id": "zero",
+       "x": 170,
+       "y": 675,
+       "text": "0 checkout edits",
+       "size": 100,
+       "tone": "good",
+       "hand": true
+      }
+     ],
+     "nodes": [
+      {
+       "id": "co",
+       "x": 190,
+       "y": 10,
+       "w": 600,
+       "h": 120,
+       "label": "Checkout",
+       "tone": "main",
+       "size": 50
+      },
+      {
+       "id": "di",
+       "x": 240,
+       "y": 220,
+       "w": 500,
+       "h": 120,
+       "label": "Discount",
+       "tone": "plain",
+       "size": 46
+      },
+      {
+       "id": "a",
+       "x": 0,
+       "y": 450,
+       "w": 310,
+       "h": 120,
+       "label": "BigOrder",
+       "tone": "plain",
+       "size": 38
+      },
+      {
+       "id": "c",
+       "x": 335,
+       "y": 450,
+       "w": 310,
+       "h": 120,
+       "label": "FirstOrder",
+       "tone": "plain",
+       "size": 38
+      },
+      {
+       "id": "d",
+       "x": 670,
+       "y": 450,
+       "w": 310,
+       "h": 120,
+       "label": "NewOffer",
+       "tone": "good",
+       "size": 38
+      }
+     ],
+     "edges": [
+      {
+       "from": "co",
+       "to": "di",
+       "kind": "has"
+      },
+      {
+       "from": "a",
+       "to": "di",
+       "kind": "implements"
+      },
+      {
+       "from": "c",
+       "to": "di",
+       "kind": "implements"
+      },
+      {
+       "from": "d",
+       "to": "di",
+       "kind": "implements"
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "co",
+        "di",
+        "a",
+        "c"
+       ],
+       "pose": "point",
+       "stagger": 0.4,
+       "say": [
+        {
+         "text": "Code can work like that too. Here the fridge is a checkout, and the drawings are discounts.",
+         "pause": 0.7
+        }
+       ]
+      },
+      {
+       "show": [
+        "co",
+        "di",
+        "a",
+        "c",
+        "mag"
+       ],
+       "pose": "open",
+       "mood": "think",
+       "flow": [
+        [
+         "co>di"
+        ],
+        [
+         "di>a",
+         "di>c"
+        ]
+       ],
+       "tones": {
+        "di": "good"
+       },
+       "say": [
+        {
+         "text": "The magnet is one small interface. How much do you take off?",
+         "pause": 0.8
+        }
+       ]
+      },
+      {
+       "show": [
+        "co",
+        "di",
+        "a",
+        "c",
+        "d",
+        "zero"
+       ],
+       "pose": "open",
+       "mood": "aha",
+       "stagger": 0.6,
+       "say": [
+        {
+         "text": "New discount? New class. Nobody opens the checkout.",
+         "pause": 0.8
+        }
+       ]
+      },
+      {
+       "show": [
+        "co",
+        "di",
+        "a",
+        "c",
+        "d",
+        "zero"
+       ],
+       "pose": "wave",
+       "mood": "happy",
+       "say": [
+        {
+         "text": "That's the open/closed principle.",
+         "pause": 0.7,
+         "speak": "That's the open closed principle."
+        },
+        {
+         "text": "Full lesson on the SWE Path.",
+         "speak": "Full lesson, on the S W E Path."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "short-3-closed-not-locked",
+   "scenes": [
+    {
+     "chapter": "Closed doesn't mean locked",
+     "type": "diagram",
+     "host": "big",
+     "texts": [
+      {
+       "id": "no",
+       "x": 150,
+       "y": 560,
+       "text": "never touch it?",
+       "size": 150,
+       "tone": "bad",
+       "hand": true
+      },
+      {
+       "id": "nope",
+       "x": 300,
+       "y": 560,
+       "text": "nope.",
+       "size": 190,
+       "tone": "good",
+       "hand": true
+      }
+     ],
+     "nodes": [
+      {
+       "id": "door",
+       "x": 130,
+       "y": 40,
+       "w": 720,
+       "h": 330,
+       "label": "class Checkout",
+       "tone": "main",
+       "size": 56
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "door",
+        "no"
+       ],
+       "pose": "think",
+       "mood": "worried",
+       "stagger": 1.8,
+       "say": [
+        {
+         "text": "Classes should be closed to changes. So you can never touch them again?",
+         "pause": 1.0
+        }
+       ]
+      },
+      {
+       "show": [
+        "door",
+        "nope"
+       ],
+       "pose": "open",
+       "mood": "happy",
+       "say": [
+        {
+         "text": "No. That's an easy mistake to make with the open/closed principle.",
+         "pause": 0.8,
+         "speak": "No. That's an easy mistake to make with the open closed principle."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "chapter": "Closed doesn't mean locked",
+     "type": "diagram",
+     "host": "big",
+     "texts": [
+      {
+       "id": "a1",
+       "x": 490,
+       "y": 115,
+       "text": "open it, fix it",
+       "size": 90,
+       "tone": "good",
+       "hand": true
+      },
+      {
+       "id": "a2",
+       "x": 490,
+       "y": 335,
+       "text": "open it, too",
+       "size": 90,
+       "tone": "good",
+       "hand": true
+      },
+      {
+       "id": "a3",
+       "x": 490,
+       "y": 555,
+       "text": "add a class",
+       "size": 96,
+       "tone": "main",
+       "hand": true
+      }
+     ],
+     "nodes": [
+      {
+       "id": "bug",
+       "x": 0,
+       "y": 20,
+       "w": 430,
+       "h": 140,
+       "label": "a bug",
+       "tone": "plain",
+       "size": 48
+      },
+      {
+       "id": "rule",
+       "x": 0,
+       "y": 240,
+       "w": 430,
+       "h": 140,
+       "label": "a new rule",
+       "tone": "plain",
+       "size": 48
+      },
+      {
+       "id": "off",
+       "x": 0,
+       "y": 460,
+       "w": 430,
+       "h": 140,
+       "label": "a new offer",
+       "tone": "good",
+       "size": 48
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "bug",
+        "a1"
+       ],
+       "pose": "point",
+       "stagger": 1.2,
+       "say": [
+        {
+         "text": "Found a bug in the checkout? Open it, and fix it.",
+         "pause": 0.7
+        }
+       ]
+      },
+      {
+       "show": [
+        "bug",
+        "a1",
+        "rule",
+        "a2"
+       ],
+       "pose": "point",
+       "stagger": 2.2,
+       "say": [
+        {
+         "text": "The shop wants two discounts to add up? That's a new rule for the checkout. Open it.",
+         "pause": 0.8
+        }
+       ]
+      },
+      {
+       "show": [
+        "bug",
+        "a1",
+        "rule",
+        "a2",
+        "off",
+        "a3"
+       ],
+       "pose": "open",
+       "mood": "aha",
+       "stagger": 2.4,
+       "say": [
+        {
+         "text": "But what about a new discount, every single week?",
+         "pause": 0.9
+        },
+        {
+         "text": "That shouldn't touch the checkout. Make it a new class.",
+         "pause": 0.9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "chapter": "Closed doesn't mean locked",
+     "type": "diagram",
+     "host": "big",
+     "texts": [
+      {
+       "id": "clue",
+       "x": 90,
+       "y": 640,
+       "text": "it keeps growing",
+       "size": 130,
+       "tone": "bad",
+       "hand": true
+      }
+     ],
+     "nodes": [
+      {
+       "id": "i1",
+       "x": 60,
+       "y": 30,
+       "w": 620,
+       "h": 120,
+       "label": "if (firstOrder)",
+       "tone": "plain",
+       "size": 44
+      },
+      {
+       "id": "i2",
+       "x": 60,
+       "y": 190,
+       "w": 620,
+       "h": 120,
+       "label": "else if (big)",
+       "tone": "plain",
+       "size": 44
+      },
+      {
+       "id": "i3",
+       "x": 60,
+       "y": 350,
+       "w": 620,
+       "h": 120,
+       "label": "else if (three)",
+       "tone": "plain",
+       "size": 44
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "i1",
+        "i2",
+        "i3",
+        "clue"
+       ],
+       "pose": "point",
+       "mood": "think",
+       "stagger": 0.8,
+       "say": [
+        {
+         "text": "How do you choose what to close? Find the if that keeps growing.",
+         "pause": 0.9
+        }
+       ]
+      },
+      {
+       "show": [
+        "i1"
+       ],
+       "pose": "wave",
+       "mood": "happy",
+       "tones": {
+        "i1": "good"
+       },
+       "say": [
+        {
+         "text": "Only one if, and no more coming? Leave it alone.",
+         "pause": 0.8
+        },
+        {
+         "text": "Full lesson on the SWE Path.",
+         "speak": "Full lesson, on the S W E Path."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
