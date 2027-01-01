@@ -3,16 +3,16 @@ import java.util.List;
 public class Main {
     public static void main(String[] args) {
         // region: main
-        var ana = new NotificationService(
+        var ben = new Notifier(List.of(new EmailChannel()));
+        var ana = new Notifier(
             List.of(new EmailChannel(), new SmsChannel()));
-        var ben = new NotificationService(
-            List.of(new PushChannel()));
 
-        print(ana.notifyUser("Ana", "Order shipped"));
-        print(ben.notifyUser("Ben", "Order shipped"));
+        print(ben.send("Ben", "Order shipped"));
+        print(ana.send("Ana", "Order shipped"));
 
-        ana.addChannel(new SlackChannel());
-        print(ana.notifyUser("Ana", "Order delivered"));
+        System.out.println("Then we plug in Slack for Ana");
+        ana.add(new SlackChannel());
+        print(ana.send("Ana", "Order delivered"));
         // endregion
     }
 

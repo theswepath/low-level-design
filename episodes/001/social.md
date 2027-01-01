@@ -1,74 +1,22 @@
-# Episode 1: text for each post
+Shorts titles
 
-## YouTube Shorts
+short-1-the-dead-link.mp4
+You fixed the link. Why does Ana still get the old one? #java
 
-| File | Title |
-|---|---|
-| `short-1-seven-classes.mp4` | How 1 notification becomes 7 Java classes |
-| `short-2-power-strip.mp4` | Inheritance vs composition, explained with a power strip |
-| `short-3-penguin.mp4` | The penguin that breaks your code #java |
+short-2-the-power-strip.mp4
+Composition vs inheritance, explained with a power strip
 
-Description for all three:
+short-3-the-word-and.mp4
+This one word in a class name is a warning #java
 
-> Full lesson on the channel: Composition vs Inheritance in Java. Code in Java, Python and Go: https://github.com/theswepath/low-level-design
->
-> The host is an illustrated character with an AI voice.
->
-> #java #lowleveldesign #programming
+Description for all three Shorts
 
-In YouTube Studio, set "Related video" on each Short to the full lesson, so people can tap through.
+You fix one link in your shop's emails, and one customer still gets the old one. That's what happens when code gets copied to get around "one parent per class". Composition keeps each part in one place: if the plug fits, it works.
 
-## Instagram Reels
+Have you ever fixed a bug and missed a pasted copy of it?
 
-### Reel 1: `short-1-seven-classes.mp4`
+Full lesson on The SWE Path: Composition vs Inheritance in Java. Code in Java, Python and Go: https://github.com/theswepath/low-level-design
 
-> One tiny notification. Seven Java classes. 😅
->
-> Ana wants email. Then SMS. Ben only wants push. Give every mix its own class and it gets out of hand fast. Add Slack, and seven becomes fifteen.
->
-> The code isn't hard. The shape is wrong.
->
-> Think of a power strip: the service is the strip, and every channel is a plug. That's composition.
->
-> 💬 What's the longest class name you've ever seen at work?
->
-> Full lesson and code in Java, Python and Go: link in bio.
->
-> (Illustrated host, AI voice.)
->
-> #java #lowleveldesign #softwareengineer #cleancode #learntocode
+The host is an illustrated character, and the narration is an AI version of my own voice.
 
-### Reel 2: `short-2-power-strip.mp4`
-
-> Inheritance vs composition, without a single line of code. 🔌
->
-> 👶 Inheritance: you're born with it. Your eyes, your hair. You can't swap it on a Tuesday.
-> 🔌 Composition: you plug it in. Lamp today, fan tomorrow. If the plug fits, it works.
->
-> Next time you're about to type "extends", ask: born with it, or plugged in?
->
-> 📌 Save this for your next design interview.
->
-> Full lesson: link in bio.
->
-> (Illustrated host, AI voice.)
->
-> #java #oop #lowleveldesign #codinginterview #programming
-
-### Reel 3: `short-3-penguin.mp4`
-
-> A penguin is a bird. So why does it break your code? 🐧
->
-> Bird has fly(). Penguin extends Bird. Then somebody tells the penguin to fly…
->
-> The test: if the child can do everything the parent promises, inherit. If you only wanted to borrow some code, compose.
->
-> 💬 Would you have caught it in a code review?
->
-> Full lesson: link in bio.
->
-> (Illustrated host, AI voice.)
->
-> #java #oop #solidprinciples #softwareengineering #learntocode
-
-Put this link in the Instagram bio: https://www.youtube.com/@theswepath
+#java #backenddevelopment #lowleveldesign #softwareengineer #learntocode

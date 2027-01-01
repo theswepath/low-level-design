@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build everything needed to post one lesson. Usage: pipeline/make_episode.sh NNN
-# Takes 20 to 40 minutes, so run it in the background and watch the log:
+# Takes 60 to 90 minutes, mostly for the voice, so run it in the background and watch the log:
 #   nohup pipeline/make_episode.sh 002 > build.log 2>&1 &
 # The last line is "FINISHED" only if every check passed. Results: build/episode-NNN/
 set -euo pipefail

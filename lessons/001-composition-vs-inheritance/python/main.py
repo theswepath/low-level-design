@@ -1,10 +1,11 @@
-from notifications import EmailChannel, NotificationService, PushChannel, SlackChannel, SmsChannel
+from notifications import EmailChannel, Notifier, SlackChannel, SmsChannel
 
-ana = NotificationService([EmailChannel(), SmsChannel()])
-ben = NotificationService([PushChannel()])
+ben = Notifier([EmailChannel()])
+ana = Notifier([EmailChannel(), SmsChannel()])
 
-print(*ana.notify_user("Ana", "Order shipped"), sep="\n")
-print(*ben.notify_user("Ben", "Order shipped"), sep="\n")
+print(*ben.send("Ben", "Order shipped"), sep="\n")
+print(*ana.send("Ana", "Order shipped"), sep="\n")
 
-ana.add_channel(SlackChannel())
-print(*ana.notify_user("Ana", "Order delivered"), sep="\n")
+print("Then we plug in Slack for Ana")
+ana.add(SlackChannel())
+print(*ana.send("Ana", "Order delivered"), sep="\n")

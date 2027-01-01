@@ -1,11 +1,21 @@
 <!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:Archivo;font-weight:900;src:url(fonts/archivo-latin-900-normal.woff2)}
-*{margin:0;box-sizing:border-box}body{width:1280px;height:720px;background:#0f2229;color:#eef5f2;font-family:Archivo;font-weight:900;overflow:hidden;position:relative}
-#big{position:absolute;left:56px;top:70px;width:770px;font-size:190px;line-height:.92;letter-spacing:-5px}
-#small{position:absolute;left:60px;bottom:64px;font-size:74px;color:#0f2229;background:#ffc547;padding:8px 26px 12px}
-#art{position:absolute;right:-60px;bottom:0;width:680px;height:617px}
-</style><div id="big"></div><div id="small"></div><svg id="art" style="overflow:visible" viewBox="-70 0 540 490"></svg><script src="people.js"></script><script>
-window.draw=t=>{document.querySelector('#big').textContent=t.big;document.querySelector('#small').textContent=t.small||'';document.querySelector('#small').hidden=!t.small;
-document.querySelector('#art').innerHTML=person({pose:t.pose||'open',mood:t.mood||'worried',mouth:t.mouth??0});
-const g=document.querySelector('#big');for(let s=190;s>110&&g.scrollWidth>770;s-=4)g.style.fontSize=s+'px';return g.scrollHeight>470||g.scrollWidth>770}
+@font-face{font-family:Mono;font-weight:700;src:url(fonts/jetbrains-mono-latin-700-normal.woff2)}
+*{margin:0;box-sizing:border-box;font-variant-ligatures:none}body{width:1280px;height:720px;background:#5cc0fa;overflow:hidden;position:relative;font-family:Archivo}body>*{position:absolute}
+#win{left:44px;top:40px;width:850px;height:580px;background:#0f2229;border-radius:24px;box-shadow:14px 14px 0 #2b8fce}
+#dots{left:80px;top:76px;width:24px;height:24px;border-radius:50%;background:#ff6f5e;box-shadow:38px 0 #ffc547,76px 0 #74e2b3}
+#label{right:420px;top:66px;font-weight:900;font-size:32px;padding:5px 18px 7px;color:#0f2229;white-space:pre;border-radius:8px}
+#topic{left:80px;top:142px;width:780px;height:226px;display:flex;align-items:center;font-weight:900;line-height:.97;letter-spacing:-3px;color:#fff}#topic span{white-space:pre}#topic i{font-style:normal;color:#ffc547}
+#code{left:84px;top:392px;width:580px;font:700 38px/1.45 Mono;color:#eef5f2;white-space:pre}.kw{color:#8fc7ff}.ty{color:#ffc547}.cm{color:#ff8570}.st{color:#74e2b3}
+#name{left:50px;bottom:28px;font-weight:900;font-size:38px;color:#0f2229}#art{right:-84px;bottom:0;width:570px;height:517px;overflow:visible}
+</style><div id="win"></div><div id="dots"></div><div id="label"></div><div id="topic"><span></span></div><div id="code"></div><div id="name">The SWE Path</div><svg id="art" viewBox="-70 0 540 490"></svg><script src="people.js"></script><script>
+const $=s=>document.querySelector(s),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const KW=/^(abstract|class|interface|extends|implements|return|new|private|public|final|static|for|if|else|var|void|int|long|boolean|def|while|while|in|not|self|synchronized|record|enum|SELECT|FROM|WHERE|GET|POST)$/;
+const hi=l=>l.replace(/(\/\/.*$|#.*$)|("(?:[^"\\]|\\.)*")|([A-Za-z_]\w*)|([\s\S])/g,(m,c,s,w,o)=>c?`<span class=cm>${esc(c)}</span>`:s?`<span class=st>${esc(s)}</span>`:w?(KW.test(w)?`<span class=kw>${w}</span>`:/^[A-Z]/.test(w)?`<span class=ty>${w}</span>`:w):esc(o));
+// One design for every video. t: {label, color, topic:[lines], code:[up to 3 lines], mood}. Returns true if something doesn't fit.
+window.draw=t=>{$('#label').textContent=t.label;$('#label').style.background=t.color;const s=$('#topic span');s.innerHTML=t.topic.map(l=>esc(l).replace(/\bvs\b/,'<i>vs</i>')).join('<br>');
+$('#code').innerHTML=t.code.map(hi).join('\n');$('#art').innerHTML=person({pose:'point',mood:t.mood||'happy',mouth:0});
+let f=112;for(;f>66;f-=2){$('#topic').style.fontSize=f+'px';if(s.offsetWidth<=780&&s.offsetHeight<=226)break}
+let n=38;for(;n>26;n--){$('#code').style.fontSize=n+'px';if($('#code').scrollWidth<=580)break}
+return f<=66||n<=26||t.code.length>3}
 </script>

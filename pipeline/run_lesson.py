@@ -45,10 +45,11 @@ def run(lesson: Path) -> dict:
             raise SystemExit("java/test needs exactly one *Test.java")
         record("java", build, sh(["java", "-cp", out, "Main"], j), sh(["java", "-cp", out, tests[0]], j), r"^PASS (\w+)$")
         for before in j.glob("before/*.java"):
-            code, _, err = sh(["java", str(before)], j)
-            if code:
+            code, out_, err = sh(["java", str(before)], j)
+            want = before.parent / "expected_output.txt"  # optional: needed if the video shows this output
+            if code or (want.exists() and out_ != want.read_text()):
                 res["java"]["ok"] = False
-                res["java"]["problems"].append(f"{before.name}: {err[-400:]}")
+                res["java"]["problems"].append(f"{before.name}: {out_!r} {err[-400:]}")
     p = lesson / "python"
     record("python", (0, "", ""), sh([sys.executable, "-B", "main.py"], p),
            sh([sys.executable, "-B", "-m", "unittest", "-v"], p), r"^test_(\w+) .*ok$")

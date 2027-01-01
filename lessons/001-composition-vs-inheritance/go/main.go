@@ -6,13 +6,14 @@ import (
 )
 
 func main() {
-	ana := NewNotificationService(EmailChannel{}, SmsChannel{})
-	ben := NewNotificationService(PushChannel{})
+	ben := NewNotifier(EmailChannel{})
+	ana := NewNotifier(EmailChannel{}, SmsChannel{})
 
-	print := func(lines []string) { fmt.Println(strings.Join(lines, "\n")) }
-	print(ana.NotifyUser("Ana", "Order shipped"))
-	print(ben.NotifyUser("Ben", "Order shipped"))
+	show := func(lines []string) { fmt.Println(strings.Join(lines, "\n")) }
+	show(ben.Send("Ben", "Order shipped"))
+	show(ana.Send("Ana", "Order shipped"))
 
-	ana.AddChannel(SlackChannel{})
-	print(ana.NotifyUser("Ana", "Order delivered"))
+	fmt.Println("Then we plug in Slack for Ana")
+	ana.Add(SlackChannel{})
+	show(ana.Send("Ana", "Order delivered"))
 }

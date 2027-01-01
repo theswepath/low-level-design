@@ -1,4 +1,4 @@
-"""Composition: a service HAS channels. It never needs to know which ones."""
+"""Composition: a notifier HAS channels. It never needs to know which ones."""
 from typing import Protocol
 
 
@@ -8,7 +8,7 @@ class Channel(Protocol):
 
 class EmailChannel:
     def send(self, user: str, message: str) -> str:
-        return f"[EMAIL] {user}: {message}"
+        return f"[EMAIL] {user}: {message} | shop.com/track"
 
 
 class SmsChannel:
@@ -26,12 +26,12 @@ class SlackChannel:
         return f"[SLACK] {user}: {message}"
 
 
-class NotificationService:
+class Notifier:
     def __init__(self, channels: list[Channel]) -> None:
         self._channels = list(channels)
 
-    def add_channel(self, channel: Channel) -> None:
+    def add(self, channel: Channel) -> None:
         self._channels.append(channel)
 
-    def notify_user(self, user: str, message: str) -> list[str]:
+    def send(self, user: str, message: str) -> list[str]:
         return [channel.send(user, message) for channel in self._channels]

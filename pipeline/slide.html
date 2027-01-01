@@ -36,8 +36,10 @@ svg{position:absolute;inset:0;width:1700px;height:750px;overflow:visible}
 #cap.side{padding:0 250px 0 290px}
 body.v{width:1080px;height:1920px}.v #ticks{display:none}.v #head{left:70px;right:130px;top:190px;font-size:74px;line-height:1.05;font-weight:900;color:var(--yellow);text-wrap:balance}
 .v #stage{left:66px;top:390px;transform:scale(.92);transform-origin:0 0}.v #cap{top:1010px;bottom:auto;height:240px;background:none;font-size:56px;line-height:1.16;font-weight:700;padding:0 110px 0 70px}
+#think{position:absolute;left:0;bottom:158px;height:14px;background:var(--yellow)}body.v #think{display:none}
+.step{background:var(--yellow);color:#0f2229;font:900 32px Archivo;padding:6px 18px 8px;margin-right:24px}
 </style><script src="people.js"></script>
-<div id="head"><span id="chap"></span><span id="ticks"></span></div><div id="stage"></div><div id="cap"></div>
+<div id="head"><span id="chap"></span><span id="ticks"></span></div><div id="stage"></div><div id="cap"></div><div id="think"></div>
 <script>
 const $=q=>document.querySelector(q),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const TONE={bad:'var(--bad)',good:'var(--good)',main:'var(--yellow)',plain:'var(--dim)'};
@@ -59,10 +61,21 @@ code(s,b,q,t){const L=s.code,n=L.length,c=Math.max(...L.map(l=>l.length));
  const F=f[0]||g[0],G=g[0]||f[0];let bar='';
  if(F){const y=(G[0]-1)+((F[0]-1)-(G[0]-1))*k,h=(G[1]-G[0]+1)+((F[1]-F[0])-(G[1]-G[0]))*k,o=f.length?(g.length?1:k):1-k;bar=`<div id=bar style="top:${y*lh}px;height:${h*lh}px;opacity:${o};transform-origin:left;transform:scaleX(${g.length?1:k})"></div>`}
  const lines=L.map((l,i)=>{const e=q?1:out(P(t,at(.1+i*.035,.3),.3));const o=(on(g,i+1)+(on(f,i+1)-on(g,i+1))*k)*e;return `<div class=l data-l=${i+1} style="opacity:${o};transform:translateX(${(1-e)*-26}px)">${(/\.py$/.test(s.file)?hiPy:hi)(l)||' '}</div>`}).join('');
- return `<div class=code><div class=file>${esc(s.label||s.file.split('/').pop())}</div><div class=lines style="font-size:${fs}px;line-height:${lh}px"><div class=inner>${bar}${lines}</div></div></div><svg id=ink></svg>`},
+ return `<div class=code><div class=file>${s.step?`<span class=step>${esc(s.step)}</span>`:''}${esc(s.label||s.file.split('/').pop())}</div><div class=lines style="font-size:${fs}px;line-height:${lh}px"><div class=inner>${bar}${lines}</div></div></div><svg id=ink></svg>`},
 compare(s,b,q,t){const cols=s.columns.length,L=v=>Array.isArray(v)?v:[...Array(Math.min(v??99,40)).keys()],now=L(b.show),old=q?L(q.show):[],fresh=now.filter(j=>!old.includes(j));return `<div class=cols>${s.columns.map((c,ci)=>{const e=q?1:out(P(t,at(.08+ci*.14,.45),.45));
   return `<div class=col style="--tone:${TONE[c.tone]};opacity:${e};transform:translateY(${(1-e)*50}px)"><h2>${esc(c.title)}</h2>${c.items.map((x,k)=>{const j=k*cols+ci,v=!now.includes(j)?0:old.includes(j)?1:out(P(t,at((q?.05:.5)+fresh.indexOf(j)*.5,.4),.4));return `<p style="opacity:${v};transform:translateX(${(1-v)*-34}px)">${esc(x).replace(/`([^`]+)`/g,'<code>$1</code>')}</p>`}).join('')}</div>`}).join('')}</div>`},
 list(s,b,q,t){const n=b.show??99,o=q?(q.show??99):0;return `<div class=list>${s.items.map((x,i)=>{const v=i>=n?0:i<o?1:P(t,at(.1+(i-o)*.2,.45),.45);return `<div style="opacity:${cl(v*2)};transform:translateX(${(1-out(v))*-60}px)"><b style="transform:scale(${back(v)});transform-origin:left">${i+1}</b><span>${esc(x)}</span></div>`}).join('')}</div>`},
+goals(s,b,q,t){   // what you'll learn: shown one by one, and ticked off in the recap
+ const n=b.show??s.items.length,o=q?(q.show??s.items.length):0,d=b.done||0,w=q?.done||0;let h=`<text x=0 y=92 fill="#ffc547" font-family=Archivo font-weight=900 font-size=74>${esc(s.title||"What you'll learn")}</text>`;
+ s.items.forEach((x,i)=>{const v=i>=n?0:i<o?1:P(t,at(.15+(i-o)*(b.stagger||.5),.45),.45),y=190+i*170,k=i>=d?0:i<w?1:out(P(t,at(.3+(i-w)*.5,.4),.4));
+  if(v>0)h+=`<g opacity="${cl(v*2)}" transform="translate(${(1-out(v))*-50} 0)"><rect x=4 y=${y} width=86 height=86 rx=16 fill="${k>0?'#74e2b3':'#17323b'}" stroke="${k>0?'#74e2b3':'#ffc547'}" stroke-width=6 />${ink(`M${24},${y+46} L${41},${y+64} L${72},${y+24}`,k,'#0f2229',13)}${k>0?'':`<text x=47 y=${y+62} text-anchor=middle fill="#ffc547" font-family=Archivo font-weight=900 font-size=52>${i+1}</text>`}<text x=124 y=${y+62} fill="#eef5f2" font-family=Archivo font-weight=700 font-size=54>${esc(x)}</text></g>`});
+ return '<svg>'+h+'</svg>'},
+end(s,b,q,t){   // the end card: the next lesson as a small thumbnail, then like and subscribe. The card is 16:9, so YouTube's own end screen video fits on top
+ const n=b.show??2,o=q?(q.show??2):0,X=s.next,v=i=>i>=n?0:i<o?1:P(t,at(.15+(i-o)*.5,.45),.45),g=(i,h)=>{const k=v(i);return k<=0?'':`<g opacity="${cl(k*2)}" transform="translate(0 ${(1-out(k))*50})">${h}</g>`};
+ const big=Math.min(70,540/(Math.max(...X.topic.map(l=>l.length))*.6)),T=(x,y,z,c,f,w=900,k='start')=>`<text x=${x} y=${y} text-anchor=${k} fill="${c}" font-family=Archivo font-weight=${w} font-size=${f}>${esc(z)}</text>`,lw=X.label.length*18+36;
+ const card=`<rect x=0 y=100 width=720 height=405 rx=10 fill="#5cc0fa"/><rect x=36 y=132 width=648 height=300 rx=16 fill="#0f2229"/><circle cx=66 cy=164 r=8 fill="#ff6f5e"/><circle cx=92 cy=164 r=8 fill="#ffc547"/><circle cx=118 cy=164 r=8 fill="#74e2b3"/><rect x=${664-lw} y=146 width=${lw} height=38 rx=6 fill="${X.color}"/>${T(664-lw/2,175,X.label,'#0f2229',25,900,'middle')}${X.topic.map((l,i)=>T(62,(X.topic.length>2?252:280)+i*big*1.02,l,'#fff',big)).join('')}${T(38,485,'The SWE Path','#0f2229',36)}`;
+ const like=`<rect x=0 y=560 width=290 height=104 rx=52 fill="#17323b" stroke="#eef5f2" stroke-width=5 /><path d="M58,604 h20 v38 h-20 Z M84,640 v-34 l18,-28 q12,2 8,18 l-3,10 h24 q9,2 7,11 l-6,24 q-3,7 -11,7 h-28 Z" fill="#eef5f2"/>${T(158,627,'Like','#eef5f2',46)}<rect x=320 y=560 width=400 height=104 rx=52 fill="#ffc547"/>${T(520,627,'Subscribe','#0f2229',46,900,'middle')}`;
+ return '<svg>'+T(0,62,'Next lesson','#ffc547',70)+g(0,card)+g(1,like)+'</svg>'},
 terminal(s,b,q,t){const n=b.show??99,o=q?(q.show??99):0,c=s.command,k=q?c.length:Math.round(P(t,at(.2,.8),.8)*c.length);
  return `<div class=term><span class=p>$ ${esc(c.slice(0,k))}${k<c.length?'▌':''}</span>\n${s.output.map((l,i)=>{const v=i>=n?0:i<o?1:out(P(t,at((q?.1:1.15)+(i-o)*.28,.2),.2));return `<span style="opacity:${v}">${esc(l)}</span>`}).join('\n')}</div>`},
 diagram(s,b,q,t){const E=s.elements||[];const ids=new Set();for(const e of [...s.nodes||[],...s.texts||[],...E]){ids.add(e.id);for(const i of e.items||[])ids.add(i.id)}
@@ -120,6 +133,7 @@ function marks(b,q,t,start){const S=$('#ink');if(!S)return;const B=$('#stage').g
 // Draw one frame. t is seconds since this beat began; 1e3 means "finished". Returns how long the movement lasts.
 window.draw=(s,b,q,cap,i,n,t)=>{D=0;$('#chap').textContent=s.chapter;$('#ticks').innerHTML=Array.from({length:n},(_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('');
  $('#stage').innerHTML=T[s.type](s,b,q,t);marks(b,q,t,q?.45:.5+(s.code?.length||0)*.035);
+ const tb=b.think?at(b._total-b.think,b.think):0;$('#think').style.width=(b.think&&t>=tb&&t<b._total?(1-P(t,tb,b.think))*100:0)+'%';
  $('#cap').textContent=cap;$('#cap').className=s.host?'':'side';return D};
 window.vertical=()=>document.body.classList.add('v');
 window.check=(s)=>{const V=document.body.classList.contains('v'),bad=[],st=$('#stage').getBoundingClientRect(),right=s.host?st.left+1030*(V?.92:1):st.right;

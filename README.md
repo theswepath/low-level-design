@@ -6,9 +6,9 @@ Watch on YouTube: [@theswepath](https://www.youtube.com/@theswepath)
 
 | # | Lesson | Real-life examples |
 |---|---|---|
-| 1 | [Composition vs. Inheritance](lessons/001-composition-vs-inheritance) | [Coffee shop, smart home, online checkout](lessons/001-composition-vs-inheritance/examples) |
+| 1 | [Composition vs. Inheritance](lessons/001-composition-vs-inheritance) | [API checks, online checkout, coffee shop](lessons/001-composition-vs-inheritance/examples) |
 
-Coming next: [the low-level design plan](docs/LLD_PLAN.md), with design patterns and 27 interview questions, then [the DSA plan](docs/DSA_PLAN.md).
+Coming next: [the low-level design plan](docs/LLD_PLAN.md), with design patterns, [backend basics](docs/BACKEND_PLAN.md) and 27 interview questions, then [the DSA plan](docs/DSA_PLAN.md).
 
 Found a mistake, or stuck on an exercise? Open an issue.
 
@@ -29,4 +29,4 @@ How an episode is made: Claude writes the lesson and its tests, renders the vide
 
 Check the publishing rules: `python3 -m unittest discover -s publisher/tests`
 
-Fonts: Archivo, Caveat and JetBrains Mono (SIL Open Font License, in `pipeline/fonts/`). Voice: Kokoro (Apache 2.0). Speech check: Whisper (MIT) through sherpa-onnx (Apache 2.0).
+Fonts: Archivo, Caveat and JetBrains Mono (SIL Open Font License, in `pipeline/fonts/`). Voice: an AI copy of the channel owner's own voice, made with Chatterbox (MIT); the recording isn't in this repository. Speech check: Whisper (MIT) through sherpa-onnx (Apache 2.0).

@@ -1,0 +1,3 @@
+[EMAIL] Ben: Order shipped | shop.com/track
+[EMAIL] Ana: Order shipped | old-shop.com/track
+[SMS] Ana: Order shipped
