@@ -538,7 +538,7 @@
      "show": 1,
      "say": [
       {
-       "text": "Let's run it. Leo's small invoice loads, no problem.",
+       "text": "Let's run it. The small invoice loads, no problem.",
        "pause": 0.35
       }
      ]
@@ -848,7 +848,7 @@
      "stagger": 0.9,
      "say": [
       {
-       "text": "Picture two roommates who share one alarm clock. It rings at seven, which suits them both.",
+       "text": "Imagine two roommates who share one alarm clock. It goes off at seven, which suits them both.",
        "pause": 0.4
       }
      ]
@@ -1358,7 +1358,7 @@
      "mood": "happy",
      "say": [
       {
-       "text": "And this time, it loads. That's the repair and a tuning, added up.",
+       "text": "And this time, it loads. That's both jobs, added up.",
        "pause": 0.35
       },
       {
@@ -1648,7 +1648,7 @@
      "mood": "think",
      "say": [
       {
-       "text": "Our cache is a small stand-in. A real one is another server, and its data can expire.",
+       "text": "Our cache here is only a map in memory. A real one is another server, and its data can expire.",
        "pause": 0.6
       }
      ]
