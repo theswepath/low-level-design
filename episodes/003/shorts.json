@@ -1,231 +1,158 @@
 {
- "voice": "am_fenrir",
- "speed": 1.0,
  "clips": [
   {
-   "name": "short-1-one-dollar-sign",
+   "name": "short-1-one-comma",
    "scenes": [
     {
-     "chapter": "One dollar sign broke the files",
+     "chapter": "One comma. One broken file.",
      "type": "diagram",
      "host": "big",
-     "texts": [
-      {
-       "id": "hk",
-       "x": 0,
-       "y": 300,
-       "text": "+ 1 dollar sign",
-       "size": 104
-      },
-      {
-       "id": "hk2",
-       "x": 0,
-       "y": 450,
-       "text": "0 files load",
-       "size": 130,
-       "tone": "bad"
-      },
-      {
-       "id": "huh",
-       "x": 330,
-       "y": 630,
-       "text": "$4,500?!",
-       "size": 110,
-       "tone": "bad",
-       "hand": true
-      },
-      {
-       "id": "nice",
-       "x": 330,
-       "y": 630,
-       "text": "much better",
-       "size": 100,
-       "tone": "good",
-       "hand": true
-      }
-     ],
      "elements": [
       {
        "id": "maya",
        "kind": "person",
        "who": "maya",
        "name": "Maya",
-       "x": 135,
-       "y": 10,
-       "h": 290
+       "x": 160,
+       "y": 60,
+       "h": 300
       }
      ],
      "nodes": [
       {
-       "id": "inv",
-       "x": 300,
-       "y": 30,
-       "w": 580,
-       "h": 130,
-       "label": "Invoice",
+       "id": "a",
+       "x": 350,
+       "y": 60,
+       "w": 620,
+       "h": 150,
+       "label": "$1,250.00",
+       "tone": "good",
+       "size": 76,
+       "sub": "on paper"
+      },
+      {
+       "id": "b",
+       "x": 350,
+       "y": 260,
+       "w": 620,
+       "h": 150,
+       "label": "can't load",
+       "tone": "bad",
+       "size": 70,
+       "sub": "the saved file"
+      }
+     ],
+     "texts": [
+      {
+       "id": "t",
+       "x": 190,
+       "y": 630,
+       "text": "only the paper!",
+       "size": 130,
        "tone": "main",
-       "size": 46
-      },
-      {
-       "id": "a1",
-       "x": 300,
-       "y": 200,
-       "w": 580,
-       "h": 120,
-       "label": "New chain: 4500",
-       "tone": "plain",
-       "size": 44
-      },
-      {
-       "id": "a2",
-       "x": 300,
-       "y": 360,
-       "w": 580,
-       "h": 120,
-       "label": "Brake pads: 1850",
-       "tone": "plain",
-       "size": 44
-      },
-      {
-       "id": "b1",
-       "x": 300,
-       "y": 200,
-       "w": 580,
-       "h": 120,
-       "label": "New chain: $45.00",
-       "tone": "good",
-       "size": 44
-      },
-      {
-       "id": "b2",
-       "x": 300,
-       "y": 360,
-       "w": 580,
-       "h": 120,
-       "label": "Brake pads: $18.50",
-       "tone": "good",
-       "size": 44
+       "hand": true
       }
      ],
      "beats": [
       {
        "show": [
-        "hk",
-        "hk2"
+        "maya",
+        "a",
+        "b"
        ],
        "pose": "open",
        "mood": "worried",
-       "stagger": 1.4,
+       "stagger": 1.7,
+       "moods": {
+        "maya": "worried"
+       },
+       "shake": [
+        "b"
+       ],
        "say": [
         {
-         "text": "One dollar sign on an invoice, and the saved files stop loading. What happened?",
-         "pause": 1.0
+         "text": "You add one comma to a printed invoice, and the next day the saved file won't load. How?",
+         "pause": 0.6
         }
        ]
       },
       {
        "show": [
         "maya",
-        "inv",
-        "a1",
-        "a2",
-        "huh"
+        "a",
+        "b",
+        "t"
        ],
-       "pose": "point",
-       "stagger": 0.3,
+       "pose": "think",
+       "mood": "think",
+       "moods": {
+        "maya": "worried"
+       },
        "say": [
         {
-         "text": "Maya fixes bikes. Her invoice shows prices in cents, and it scares people.",
-         "pause": 0.7
-        }
-       ]
-      },
-      {
-       "show": [
-        "maya",
-        "inv",
-        "b1",
-        "b2",
-        "nice"
-       ],
-       "pose": "open",
-       "mood": "happy",
-       "stagger": 0.3,
-       "say": [
-        {
-         "text": "So you fix one line, and the page looks great.",
-         "pause": 0.7
+         "text": "You never touched the code that saves it.",
+         "pause": 0.5
         }
        ]
       }
      ]
     },
     {
-     "chapter": "One dollar sign broke the files",
+     "chapter": "One comma. One broken file.",
      "type": "diagram",
      "host": "big",
      "nodes": [
       {
        "id": "pr",
        "x": 0,
-       "y": 60,
-       "w": 450,
-       "h": 130,
-       "label": "print",
+       "y": 20,
+       "w": 460,
+       "h": 140,
+       "label": "print()",
        "tone": "plain",
-       "size": 48
+       "size": 56
       },
       {
        "id": "sa",
-       "x": 530,
-       "y": 60,
-       "w": 450,
-       "h": 130,
-       "label": "save",
+       "x": 540,
+       "y": 20,
+       "w": 460,
+       "h": 140,
+       "label": "save()",
        "tone": "plain",
-       "size": 48
+       "size": 56
       },
       {
-       "id": "he",
-       "x": 240,
-       "y": 330,
-       "w": 500,
-       "h": 130,
-       "label": "rows()",
-       "tone": "bad",
-       "size": 52
-      },
-      {
-       "id": "err",
-       "x": 0,
-       "y": 560,
-       "w": 980,
-       "h": 130,
-       "label": "can't read \"$45.00\"",
-       "tone": "bad",
-       "size": 52
+       "id": "mo",
+       "x": 230,
+       "y": 290,
+       "w": 540,
+       "h": 150,
+       "label": "money()",
+       "tone": "main",
+       "size": 60
       }
      ],
      "edges": [
       {
-       "from": "he",
-       "to": "pr",
-       "kind": "line"
+       "from": "pr",
+       "to": "mo",
+       "kind": "arrow"
       },
       {
-       "from": "he",
-       "to": "sa",
-       "kind": "line"
+       "from": "sa",
+       "to": "mo",
+       "kind": "arrow"
       }
      ],
      "texts": [
       {
-       "id": "two",
-       "x": 20,
-       "y": 440,
-       "text": "a home for each",
+       "id": "x",
+       "x": 250,
+       "y": 620,
+       "text": "1,250.00 ?!",
        "size": 130,
-       "tone": "good",
+       "tone": "bad",
        "hand": true
       }
      ],
@@ -234,27 +161,14 @@
        "show": [
         "pr",
         "sa",
-        "he"
+        "mo"
        ],
-       "pose": "think",
-       "mood": "worried",
-       "stagger": 0.3,
-       "flow": [
-        [
-         "he>pr"
-        ],
-        [
-         "he>sa"
-        ]
-       ],
+       "pose": "point",
+       "stagger": 0.7,
        "say": [
         {
-         "text": "But printing and saving share one helper. You changed it for the paper.",
-         "pause": 0.6
-        },
-        {
-         "text": "The file got the dollar sign too.",
-         "pause": 0.9
+         "text": "But printing and saving both got their price from the same little method.",
+         "pause": 0.35
         }
        ]
       },
@@ -262,56 +176,109 @@
        "show": [
         "pr",
         "sa",
-        "he",
-        "err"
+        "mo",
+        "x"
        ],
        "pose": "open",
        "mood": "worried",
+       "tones": {
+        "mo": "bad"
+       },
        "shake": [
-        "sa"
+        "mo"
        ],
+       "stagger": 1.5,
        "say": [
         {
-         "text": "And the code that loads it wanted a plain number.",
-         "pause": 0.9
+         "text": "So the comma went into the file too, and the loading code can't read a number with a comma.",
+         "pause": 0.6
         }
        ]
+      }
+     ]
+    },
+    {
+     "chapter": "One comma. One broken file.",
+     "type": "diagram",
+     "host": "big",
+     "nodes": [
+      {
+       "id": "in",
+       "x": 230,
+       "y": 20,
+       "w": 540,
+       "h": 140,
+       "label": "Invoice",
+       "tone": "main",
+       "size": 56
       },
       {
+       "id": "p",
+       "x": 0,
+       "y": 330,
+       "w": 480,
+       "h": 150,
+       "label": "printer",
+       "tone": "plain",
+       "size": 54,
+       "sub": "1,250.00"
+      },
+      {
+       "id": "f",
+       "x": 520,
+       "y": 330,
+       "w": 480,
+       "h": 150,
+       "label": "file",
+       "tone": "plain",
+       "size": 54,
+       "sub": "1250.00"
+      }
+     ],
+     "edges": [
+      {
+       "from": "p",
+       "to": "in",
+       "kind": "line"
+      },
+      {
+       "from": "f",
+       "to": "in",
+       "kind": "line"
+      }
+     ],
+     "beats": [
+      {
        "show": [
-        "pr",
-        "sa",
-        "two"
+        "in",
+        "p",
+        "f"
        ],
        "pose": "point",
        "mood": "aha",
-       "tones": {
-        "pr": "good",
-        "sa": "good"
-       },
+       "stagger": 0.7,
        "say": [
         {
-         "text": "So give them a class each. The page can change, and the file won't notice.",
-         "pause": 0.8
+         "text": "So give the page a class, and give the file a class, each with its own price.",
+         "pause": 0.35
         }
        ]
       },
       {
        "show": [
-        "pr",
-        "sa",
-        "two"
+        "in",
+        "p",
+        "f"
        ],
        "pose": "wave",
        "mood": "happy",
        "tones": {
-        "pr": "good",
-        "sa": "good"
+        "p": "good"
        },
        "say": [
         {
-         "text": "One class, one reason to change.",
-         "pause": 0.7
+         "text": "Now you can change the paper, and the file stays as it is.",
+         "pause": 0.35
         },
         {
          "text": "Full lesson on the SWE Path.",
@@ -324,92 +291,61 @@
    ]
   },
   {
-   "name": "short-2-the-shower",
+   "name": "short-2-the-alarm-clock",
    "scenes": [
     {
-     "chapter": "Your shower explains this bug",
+     "chapter": "One alarm clock, two roommates",
      "type": "diagram",
      "host": "big",
      "elements": [
       {
-       "id": "kid",
+       "id": "nina",
        "kind": "person",
-       "who": "kid",
-       "name": "",
-       "x": 150,
-       "y": 0,
-       "h": 240
+       "who": "nina",
+       "name": "Nina",
+       "x": 170,
+       "y": 20,
+       "h": 280
       },
       {
-       "id": "mom",
+       "id": "omar",
        "kind": "person",
-       "who": "mom",
-       "name": "",
-       "x": 770,
-       "y": 0,
-       "h": 240
+       "who": "omar",
+       "name": "Omar",
+       "x": 830,
+       "y": 20,
+       "h": 280
       }
      ],
      "nodes": [
       {
-       "id": "sh",
-       "x": 0,
-       "y": 290,
-       "w": 300,
-       "h": 110,
-       "label": "shower",
-       "tone": "good",
-       "size": 44
-      },
-      {
-       "id": "tap",
-       "x": 620,
-       "y": 290,
-       "w": 300,
-       "h": 110,
-       "label": "kitchen",
-       "tone": "plain",
-       "size": 44
-      },
-      {
-       "id": "pipe",
-       "x": 210,
-       "y": 540,
-       "w": 500,
-       "h": 110,
-       "label": "one hidden pipe",
+       "id": "c7",
+       "x": 300,
+       "y": 400,
+       "w": 400,
+       "h": 160,
+       "label": "7:00",
        "tone": "main",
-       "size": 44
-      }
-     ],
-     "edges": [
-      {
-       "from": "pipe",
-       "to": "sh",
-       "kind": "line"
+       "size": 100
       },
       {
-       "from": "pipe",
-       "to": "tap",
-       "kind": "line"
+       "id": "c5",
+       "x": 300,
+       "y": 400,
+       "w": 400,
+       "h": 160,
+       "label": "5:00",
+       "tone": "main",
+       "size": 100
       }
      ],
      "texts": [
       {
-       "id": "warm",
-       "x": 330,
-       "y": 150,
-       "text": "ahh, warm",
-       "size": 84,
-       "tone": "good",
-       "hand": true
-      },
-      {
-       "id": "cold",
-       "x": 330,
-       "y": 150,
-       "text": "COLD!",
-       "size": 130,
+       "id": "h",
+       "x": 290,
+       "y": 690,
+       "text": "my day off!",
+       "size": 120,
        "tone": "bad",
        "hand": true
       }
@@ -417,165 +353,145 @@
      "beats": [
       {
        "show": [
-        "kid",
-        "sh",
-        "warm"
+        "nina",
+        "omar",
+        "c7"
        ],
        "pose": "open",
-       "stagger": 0.4,
+       "stagger": 0.9,
        "say": [
         {
-         "text": "You're in the shower. It's lovely and warm.",
-         "pause": 0.6
+         "text": "Two roommates share one alarm clock. It rings at seven, and that suits them both.",
+         "pause": 0.4
         }
        ]
       },
       {
        "show": [
-        "kid",
-        "sh",
-        "mom",
-        "tap",
-        "cold"
-       ],
-       "pose": "open",
-       "mood": "worried",
-       "tones": {
-        "sh": "bad"
-       },
-       "stagger": 0.5,
-       "moods": {
-        "kid": "worried"
-       },
-       "say": [
-        {
-         "text": "Then somebody in the kitchen washes a cup, and you scream.",
-         "pause": 0.8
-        }
-       ]
-      },
-      {
-       "show": [
-        "kid",
-        "sh",
-        "mom",
-        "tap",
-        "cold"
-       ],
-       "pose": "think",
-       "mood": "think",
-       "tones": {
-        "sh": "bad"
-       },
-       "moods": {
-        "kid": "worried"
-       },
-       "say": [
-        {
-         "text": "Did they do anything wrong? No. They turned on a tap.",
-         "pause": 0.8
-        }
-       ]
-      },
-      {
-       "show": [
-        "kid",
-        "sh",
-        "mom",
-        "tap",
-        "pipe"
+        "nina",
+        "omar",
+        "c5"
        ],
        "pose": "point",
-       "mood": "aha",
-       "stagger": 0.4,
-       "moods": {
-        "kid": "worried"
-       },
        "tones": {
-        "sh": "bad"
+        "c5": "good"
        },
-       "flow": [
-        [
-         "pipe>tap"
-        ],
-        [
-         "pipe>sh"
-        ]
+       "say": [
+        {
+         "text": "Then Nina gets an early flight, and sets it to five.",
+         "pause": 0.4
+        }
+       ]
+      },
+      {
+       "show": [
+        "nina",
+        "omar",
+        "c5",
+        "h"
+       ],
+       "pose": "think",
+       "mood": "worried",
+       "moods": {
+        "omar": "worried"
+       },
+       "shake": [
+        "c5"
        ],
        "say": [
         {
-         "text": "The trouble's in the wall. Two people, two needs, and one hidden pipe.",
-         "pause": 0.9
+         "text": "And Omar's awake at five in the morning, on his day off.",
+         "pause": 0.5
         }
        ]
       }
      ]
     },
     {
-     "chapter": "Your shower explains this bug",
+     "chapter": "One alarm clock, two roommates",
      "type": "diagram",
      "host": "big",
      "nodes": [
       {
-       "id": "c",
-       "x": 0,
-       "y": 20,
-       "w": 980,
-       "h": 110,
-       "label": "class Invoice",
+       "id": "cl",
+       "x": 230,
+       "y": 40,
+       "w": 540,
+       "h": 150,
+       "label": "one class",
        "tone": "main",
-       "size": 48
+       "size": 58
+      },
+      {
+       "id": "c1",
+       "x": 0,
+       "y": 40,
+       "w": 460,
+       "h": 150,
+       "label": "a class",
+       "tone": "main",
+       "size": 54
+      },
+      {
+       "id": "c2",
+       "x": 540,
+       "y": 40,
+       "w": 460,
+       "h": 150,
+       "label": "a class",
+       "tone": "main",
+       "size": 54
       },
       {
        "id": "a",
        "x": 0,
-       "y": 220,
-       "w": 450,
-       "h": 120,
-       "label": "print",
+       "y": 330,
+       "w": 460,
+       "h": 140,
+       "label": "the page",
        "tone": "plain",
-       "size": 46
+       "size": 50
       },
       {
        "id": "b",
-       "x": 530,
-       "y": 220,
-       "w": 450,
-       "h": 120,
-       "label": "save",
+       "x": 540,
+       "y": 330,
+       "w": 460,
+       "h": 140,
+       "label": "the file",
        "tone": "plain",
-       "size": 46
-      },
-      {
-       "id": "h",
-       "x": 240,
-       "y": 500,
-       "w": 500,
-       "h": 120,
-       "label": "shared helper",
-       "tone": "plain",
-       "size": 46
+       "size": 50
       }
      ],
      "edges": [
       {
-       "from": "h",
-       "to": "a",
+       "from": "a",
+       "to": "cl",
        "kind": "line"
       },
       {
-       "from": "h",
-       "to": "b",
+       "from": "b",
+       "to": "cl",
+       "kind": "line"
+      },
+      {
+       "from": "a",
+       "to": "c1",
+       "kind": "line"
+      },
+      {
+       "from": "b",
+       "to": "c2",
        "kind": "line"
       }
      ],
      "texts": [
       {
-       "id": "k",
-       "x": 60,
-       "y": 560,
-       "text": "a pipe each",
-       "size": 150,
+       "id": "t",
+       "x": 80,
+       "y": 640,
+       "text": "one reason to change",
+       "size": 118,
        "tone": "good",
        "hand": true
       }
@@ -583,91 +499,60 @@
      "beats": [
       {
        "show": [
-        "c",
+        "cl",
         "a",
-        "b",
-        "h"
-       ],
-       "pose": "point",
-       "mood": "think",
-       "stagger": 0.3,
-       "say": [
-        {
-         "text": "Code does this too. One class prints the page and saves the file, with one shared helper.",
-         "pause": 0.7
-        }
-       ]
-      },
-      {
-       "show": [
-        "c",
-        "a",
-        "b",
-        "h"
-       ],
-       "pose": "open",
-       "mood": "worried",
-       "shake": [
         "b"
        ],
-       "tones": {
-        "b": "bad",
-        "h": "bad"
-       },
-       "flow": [
-        [
-         "h>a"
-        ],
-        [
-         "h>b"
-        ]
-       ],
+       "pose": "open",
+       "mood": "think",
+       "stagger": 1.2,
        "say": [
         {
-         "text": "Change it for the page, and the file goes cold.",
-         "pause": 0.9
+         "text": "Your classes can do this too. Two people rely on one piece of code, and one asks for a change.",
+         "pause": 0.5
         }
        ]
       },
       {
        "show": [
+        "c1",
+        "c2",
         "a",
         "b",
-        "k"
+        "t"
        ],
        "pose": "count",
        "mood": "aha",
+       "stagger": 0.4,
        "tones": {
-        "a": "good",
-        "b": "good"
+        "c1": "good",
+        "c2": "good"
        },
        "say": [
         {
-         "text": "So before you share code, ask who needs it to change. Two different people?",
-         "pause": 0.8
-        },
-        {
-         "text": "Give them a pipe each.",
-         "pause": 0.8
+         "text": "So give each of them their own. A class should have one reason to change.",
+         "pause": 0.35
         }
        ]
       },
       {
        "show": [
+        "c1",
+        "c2",
         "a",
         "b",
-        "k"
+        "t"
        ],
        "pose": "wave",
        "mood": "happy",
        "tones": {
-        "a": "good",
-        "b": "good"
+        "c1": "good",
+        "c2": "good"
        },
        "say": [
         {
          "text": "That's the single responsibility principle.",
-         "pause": 0.7
+         "pause": 0.4
         },
         {
          "text": "Full lesson on the SWE Path.",
@@ -680,268 +565,279 @@
    ]
   },
   {
-   "name": "short-3-where-to-split",
+   "name": "short-3-the-hidden-email",
    "scenes": [
     {
-     "chapter": "Where do you split a big class?",
+     "chapter": "You hid an email. Now it's lost.",
      "type": "diagram",
      "host": "big",
+     "elements": [
+      {
+       "id": "ana",
+       "kind": "person",
+       "who": "ana",
+       "name": "Ana",
+       "x": 170,
+       "y": 60,
+       "h": 300
+      }
+     ],
      "nodes": [
       {
-       "id": "one",
-       "x": 0,
-       "y": 30,
-       "w": 980,
-       "h": 130,
-       "label": "class Invoice",
-       "tone": "main",
-       "size": 52
+       "id": "a",
+       "x": 350,
+       "y": 140,
+       "w": 640,
+       "h": 150,
+       "label": "ana@example.com",
+       "tone": "plain",
+       "size": 58
+      },
+      {
+       "id": "b",
+       "x": 350,
+       "y": 140,
+       "w": 640,
+       "h": 150,
+       "label": "a***@example.com",
+       "tone": "plain",
+       "size": 58
       }
      ],
      "texts": [
       {
-       "id": "q",
-       "x": 200,
-       "y": 420,
-       "text": "cut… where?",
-       "size": 150,
-       "tone": "main",
-       "hand": true
-      },
-      {
-       "id": "no1",
-       "x": 20,
-       "y": 350,
-       "text": "by lines? no",
-       "size": 110,
+       "id": "t",
+       "x": 160,
+       "y": 640,
+       "text": "where's my order?",
+       "size": 120,
        "tone": "bad",
-       "hand": true
-      },
-      {
-       "id": "no2",
-       "x": 20,
-       "y": 530,
-       "text": "by methods? no",
-       "size": 110,
-       "tone": "bad",
-       "hand": true
-      },
-      {
-       "id": "who",
-       "x": 20,
-       "y": 440,
-       "text": "who would ask?",
-       "size": 160,
-       "tone": "good",
        "hand": true
       }
      ],
      "beats": [
       {
        "show": [
-        "one",
-        "q"
+        "ana",
+        "a"
        ],
-       "pose": "think",
-       "mood": "think",
-       "stagger": 0.6,
+       "pose": "point",
+       "stagger": 0.9,
        "say": [
         {
-         "text": "Your class is getting big. Where do you cut it?",
-         "pause": 1.0
+         "text": "Your support screen shows Ana's email, and you're asked to hide most of it.",
+         "pause": 0.35
         }
        ]
       },
       {
        "show": [
-        "one",
-        "no1",
-        "no2"
+        "ana",
+        "b",
+        "t"
        ],
        "pose": "open",
        "mood": "worried",
-       "stagger": 1.0,
+       "stagger": 3.0,
+       "moods": {
+        "ana": "worried"
+       },
+       "tones": {
+        "b": "good"
+       },
        "say": [
         {
-         "text": "Not by the number of lines. Not one class for every method.",
-         "pause": 0.8
-        }
-       ]
-      },
-      {
-       "show": [
-        "one",
-        "who"
-       ],
-       "pose": "count",
-       "mood": "aha",
-       "stagger": 0.5,
-       "say": [
-        {
-         "text": "Ask this instead. Who would want this part to change?",
-         "pause": 0.9
+         "text": "So you change one line. The screen looks right. And her order emails stop arriving.",
+         "pause": 0.6
         }
        ]
       }
      ]
     },
     {
-     "chapter": "Where do you split a big class?",
+     "chapter": "You hid an email. Now it's lost.",
      "type": "diagram",
      "host": "big",
-     "elements": [
-      {
-       "id": "cu",
-       "kind": "person",
-       "who": "omar",
-       "name": "customer",
-       "x": 160,
-       "y": 60,
-       "h": 250
-      },
-      {
-       "id": "leo",
-       "kind": "person",
-       "who": "leo",
-       "name": "Leo",
-       "x": 500,
-       "y": 60,
-       "h": 250
-      },
-      {
-       "id": "maya",
-       "kind": "person",
-       "who": "maya",
-       "name": "Maya",
-       "x": 840,
-       "y": 60,
-       "h": 250
-      }
-     ],
      "nodes": [
       {
-       "id": "pr",
-       "x": 10,
-       "y": 440,
-       "w": 300,
-       "h": 120,
-       "label": "print",
-       "tone": "plain",
-       "size": 46
+       "id": "tx",
+       "x": 200,
+       "y": 0,
+       "w": 600,
+       "h": 130,
+       "label": "a***@example.com",
+       "tone": "main",
+       "size": 52
       },
       {
-       "id": "sa",
-       "x": 350,
-       "y": 440,
-       "w": 300,
-       "h": 120,
-       "label": "save",
+       "id": "sc",
+       "x": 0,
+       "y": 230,
+       "w": 480,
+       "h": 130,
+       "label": "screen",
        "tone": "plain",
-       "size": 46
+       "size": 52
       },
       {
-       "id": "ad",
-       "x": 690,
-       "y": 440,
-       "w": 300,
-       "h": 120,
-       "label": "add up",
+       "id": "ca",
+       "x": 520,
+       "y": 230,
+       "w": 480,
+       "h": 130,
+       "label": "cache",
        "tone": "plain",
-       "size": 46
+       "size": 52
+      },
+      {
+       "id": "em",
+       "x": 520,
+       "y": 460,
+       "w": 480,
+       "h": 130,
+       "label": "order email",
+       "tone": "plain",
+       "size": 50
+      }
+     ],
+     "edges": [
+      {
+       "from": "tx",
+       "to": "sc",
+       "kind": "line"
+      },
+      {
+       "from": "tx",
+       "to": "ca",
+       "kind": "line"
+      },
+      {
+       "from": "ca",
+       "to": "em",
+       "kind": "line"
       }
      ],
      "beats": [
       {
        "show": [
-        "cu",
-        "pr"
+        "tx",
+        "sc",
+        "ca",
+        "em"
        ],
        "pose": "point",
-       "stagger": 0.4,
-       "say": [
-        {
-         "text": "Take an invoice. Customers want a nicer page, so printing is one home.",
-         "pause": 0.7
-        }
-       ]
-      },
-      {
-       "show": [
-        "cu",
-        "pr",
-        "leo",
-        "sa"
+       "mood": "think",
+       "stagger": 1.0,
+       "flow": [
+        [
+         "tx>ca"
+        ],
+        [
+         "ca>em"
+        ]
        ],
-       "pose": "point",
-       "stagger": 0.4,
        "say": [
         {
-         "text": "Leo does the books, and his program reads the file. That's a second home.",
-         "pause": 0.7
+         "text": "Because the same text was also saved in a cache, and the emails read the address from there.",
+         "pause": 0.4
         }
        ]
       },
       {
        "show": [
-        "cu",
-        "pr",
-        "leo",
-        "sa",
-        "maya",
-        "ad"
+        "tx",
+        "sc",
+        "ca",
+        "em"
        ],
        "pose": "open",
-       "stagger": 0.4,
-       "say": [
-        {
-         "text": "Maya sets the prices, so adding up is a third.",
-         "pause": 0.8
-        }
-       ]
-      },
-      {
-       "show": [
-        "cu",
-        "pr",
-        "leo",
-        "sa",
-        "maya",
-        "ad"
-       ],
-       "pose": "open",
-       "mood": "aha",
+       "mood": "worried",
        "tones": {
-        "pr": "good",
-        "sa": "good",
-        "ad": "good"
+        "em": "bad"
        },
+       "shake": [
+        "em"
+       ],
        "say": [
         {
-         "text": "Now nobody's change can surprise somebody else.",
-         "pause": 0.8
+         "text": "You hid it from the support team, and from your own code.",
+         "pause": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "chapter": "You hid an email. Now it's lost.",
+     "type": "diagram",
+     "host": "big",
+     "nodes": [
+      {
+       "id": "s",
+       "x": 60,
+       "y": 30,
+       "w": 880,
+       "h": 150,
+       "label": "a***@example.com",
+       "tone": "plain",
+       "size": 60,
+       "sub": "SupportScreen"
+      },
+      {
+       "id": "c",
+       "x": 60,
+       "y": 270,
+       "w": 880,
+       "h": 150,
+       "label": "ana@example.com",
+       "tone": "plain",
+       "size": 60,
+       "sub": "CachedCustomer"
+      }
+     ],
+     "texts": [
+      {
+       "id": "t",
+       "x": 130,
+       "y": 630,
+       "text": "who else reads it?",
+       "size": 124,
+       "tone": "main",
+       "hand": true
+      }
+     ],
+     "beats": [
+      {
+       "show": [
+        "s",
+        "c"
+       ],
+       "pose": "count",
+       "mood": "aha",
+       "stagger": 1.8,
+       "say": [
+        {
+         "text": "The screen and the cache need a class each. One hides the email, and one keeps it.",
+         "pause": 0.4
         }
        ]
       },
       {
        "show": [
-        "cu",
-        "pr",
-        "leo",
-        "sa",
-        "maya",
-        "ad"
+        "s",
+        "c",
+        "t"
        ],
        "pose": "wave",
        "mood": "happy",
        "tones": {
-        "pr": "good",
-        "sa": "good",
-        "ad": "good"
+        "s": "good",
+        "c": "good"
        },
        "say": [
         {
-         "text": "What's the biggest class you've ever had to open?",
-         "pause": 0.9
+         "text": "Before you change a line, ask who else reads it.",
+         "pause": 0.35
         },
         {
          "text": "Full lesson on the SWE Path.",

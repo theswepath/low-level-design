@@ -1,5 +1,6 @@
 import java.util.List;
 
+/** The items and the sums. Change it when Maya charges in a new way. */
 // region: invoice
 class Invoice {
     private final List<Item> items;

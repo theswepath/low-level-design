@@ -1,16 +1,21 @@
-// The version that does all three jobs. One change for the paper breaks the saved file.
+// One class prints invoices, saves them and loads them. Maya asked for a comma in the big prices on paper.
+// The price that goes into the saved file comes from the same little method, so the file got the comma too.
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class Before {
     public static void main(String[] args) {
-        var invoice = new Invoice(List.of(new Item("New chain", 4500), new Item("Brake pads", 1850)));
-        System.out.println(invoice.print());
+        String leo = new Invoice(List.of(new Item("Tuning", 9500))).save();
+        String school = new Invoice(List.of(new Item("Piano repair", 125000), new Item("Tuning", 9500))).save();
+
+        System.out.println("Leo's invoice: loaded, $" + Invoice.money(Invoice.load(leo).total()));
         try {
-            Invoice.load(invoice.save());
+            Invoice.load(school);
             throw new IllegalStateException("this version was supposed to break");
         } catch (NumberFormatException e) {
-            System.out.println("Can't load the file: " + e.getMessage());
+            System.out.println("The school's invoice: can't load it");
+            System.out.println("NumberFormatException: " + e.getMessage());
         }
     }
 }
@@ -24,35 +29,41 @@ class Invoice {
         this.items = List.copyOf(items);
     }
 
-    // region: jobs
     int total() {
         return items.stream().mapToInt(Item::cents).sum();
     }
 
+    // region: jobs
     String print() {
-        return rows() + "Total: " + dollars(total());
+        String page = "";
+        for (Item i : items)
+            page += i.name() + "  $" + money(i.cents()) + "\n";
+        return page + "Total  $" + money(total());
     }
-    String save() { return rows(); }
 
-    private String rows() {
+    String save() {
         String text = "";
         for (Item i : items)
-            text += i.name() + ": " + dollars(i.cents()) + "\n";
+            text += i.name() + ": " + money(i.cents()) + "\n";
         return text;
     }
     // endregion
 
-    // Before Maya asked for a dollar sign, rows() used i.cents() here, and load() worked.
+    // region: money
+    static String money(int cents) {
+        double dollars = cents / 100.0;
+        // It was "%.2f" until today.
+        return String.format(Locale.US, "%,.2f", dollars);
+    }
+    // endregion
+
     static Invoice load(String text) {
         List<Item> items = new ArrayList<>();
         for (String row : text.lines().toList()) {
             int split = row.lastIndexOf(": ");
-            items.add(new Item(row.substring(0, split), Integer.parseInt(row.substring(split + 2))));
+            double dollars = Double.parseDouble(row.substring(split + 2));
+            items.add(new Item(row.substring(0, split), (int) Math.round(dollars * 100)));
         }
         return new Invoice(items);
-    }
-
-    private static String dollars(int cents) {
-        return String.format("$%d.%02d", cents / 100, cents % 100);
     }
 }

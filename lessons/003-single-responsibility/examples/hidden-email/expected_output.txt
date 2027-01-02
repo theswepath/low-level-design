@@ -1,0 +1,6 @@
+One class writes both
+Support screen: Ana, a***@example.com
+Order email goes to: a***@example.com
+One class each
+Support screen: Ana, a***@example.com
+Order email goes to: ana@example.com

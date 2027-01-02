@@ -1,22 +1,23 @@
 package main
 
-import (
-	"fmt"
-	"strings"
-)
+import "fmt"
 
-// InvoicePrinter knows how an invoice looks on paper.
+// InvoicePrinter makes the page a customer reads. Change it when the paper should look different.
 type InvoicePrinter struct{}
 
-func (InvoicePrinter) Print(inv Invoice) string {
-	var page strings.Builder
-	for _, item := range inv.Items {
-		fmt.Fprintf(&page, "%s: %s\n", item.Name, dollars(item.Cents))
+func (InvoicePrinter) Print(v Invoice) string {
+	page := ""
+	for _, i := range v.Items {
+		page += i.Name + "  $" + pretty(i.Cents) + "\n"
 	}
-	return page.String() + "Total: " + dollars(inv.Total())
+	return page + "Total  $" + pretty(v.Total())
 }
 
-// dollars turns 1850 cents into "$18.50".
-func dollars(cents int) string {
-	return fmt.Sprintf("$%d.%02d", cents/100, cents%100)
+// pretty puts a comma after every three digits. Go's fmt package has no option for that.
+func pretty(cents int) string {
+	dollars := fmt.Sprint(cents / 100)
+	for k := len(dollars) - 3; k > 0; k -= 3 {
+		dollars = dollars[:k] + "," + dollars[k:]
+	}
+	return fmt.Sprintf("%s.%02d", dollars, cents%100)
 }

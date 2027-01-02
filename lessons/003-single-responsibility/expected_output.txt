@@ -1,6 +1,6 @@
-New chain: $45.00
-Brake pads: $18.50
-Total: $63.50
-In the file: New chain: 4500
-In the file: Brake pads: 1850
-Read back: $63.50
+Paper | Piano repair  $1,250.00
+Paper | Tuning  $95.00
+Paper | Total  $1,345.00
+File  | Piano repair: 1250.00
+File  | Tuning: 95.00
+Loaded back: $1,345.00

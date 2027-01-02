@@ -1,13 +1,12 @@
-"""How an invoice looks on paper. Change this file when customers want a nicer page."""
+"""The page a customer reads. Change this when the paper should look different."""
 from invoice import Invoice
 
 
 class InvoicePrinter:
     def print(self, invoice: Invoice) -> str:
-        page = "".join(f"{i.name}: {dollars(i.cents)}\n" for i in invoice.items)
-        return page + f"Total: {dollars(invoice.total())}"
+        rows = [f"{i.name}  ${pretty(i.cents)}" for i in invoice.items]
+        return "\n".join([*rows, f"Total  ${pretty(invoice.total())}"])
 
 
-def dollars(cents: int) -> str:
-    """1850 cents becomes "$18.50"."""
-    return f"${cents // 100}.{cents % 100:02}"
+def pretty(cents: int) -> str:
+    return f"{cents / 100:,.2f}"

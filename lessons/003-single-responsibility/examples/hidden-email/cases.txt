@@ -1,0 +1,3 @@
+one_text_for_both_loses_the_email
+support_screen_hides_the_email
+cache_keeps_the_real_email

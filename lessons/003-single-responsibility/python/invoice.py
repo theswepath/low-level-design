@@ -1,11 +1,11 @@
-"""What was done, and what it adds up to. Nothing about paper, nothing about files."""
+"""The items and the sums. Change this when Maya charges in a new way."""
 from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
 class Item:
     name: str
-    cents: int
+    cents: int  # whole cents, so nothing gets rounded by surprise
 
 
 class Invoice:
@@ -13,4 +13,4 @@ class Invoice:
         self.items = tuple(items)
 
     def total(self) -> int:
-        return sum(item.cents for item in self.items)
+        return sum(i.cents for i in self.items)

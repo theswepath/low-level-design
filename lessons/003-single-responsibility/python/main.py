@@ -1,13 +1,17 @@
 from invoice import Invoice, Item
 from invoice_file import InvoiceFile
-from invoice_printer import InvoicePrinter, dollars
+from invoice_printer import InvoicePrinter, pretty
 
-invoice = Invoice([Item("New chain", 4500), Item("Brake pads", 1850)])
-print(InvoicePrinter().print(invoice))
+school = Invoice([Item("Piano repair", 125000), Item("Tuning", 9500)])
+
+page = InvoicePrinter().print(school)
 
 file = InvoiceFile()
-saved = file.write(invoice)
+saved = file.write(school)
 loaded = file.read(saved)
+
+for row in page.splitlines():
+    print("Paper |", row)
 for row in saved.splitlines():
-    print("In the file:", row)
-print("Read back:", dollars(loaded.total()))
+    print("File  |", row)
+print(f"Loaded back: ${pretty(loaded.total())}")

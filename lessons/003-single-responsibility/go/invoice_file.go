@@ -2,36 +2,37 @@ package main
 
 import (
 	"fmt"
+	"math"
 	"strconv"
 	"strings"
 )
 
-// InvoiceFile knows what the text in a saved file looks like.
+// InvoiceFile knows the text in a saved file: how to write it, and how to read it back.
+// Change it when the file format changes.
 type InvoiceFile struct{}
 
-func (InvoiceFile) Write(inv Invoice) string {
-	var text strings.Builder
-	for _, item := range inv.Items {
-		fmt.Fprintf(&text, "%s: %d\n", item.Name, item.Cents)
+func (InvoiceFile) Write(v Invoice) string {
+	text := ""
+	for _, i := range v.Items {
+		text += i.Name + ": " + plain(i.Cents) + "\n"
 	}
-	return text.String()
+	return text
 }
 
+func plain(cents int) string { return fmt.Sprintf("%.2f", float64(cents)/100) }
+
 func (InvoiceFile) Read(text string) (Invoice, error) {
-	var inv Invoice
-	for _, row := range strings.Split(strings.TrimSuffix(text, "\n"), "\n") {
-		if row == "" {
-			continue
-		}
+	var items []Item
+	for _, row := range strings.Split(strings.TrimSpace(text), "\n") {
 		split := strings.LastIndex(row, ": ") // the last one, because a name can have a colon too
 		if split < 0 {
 			return Invoice{}, fmt.Errorf("no price in %q", row)
 		}
-		cents, err := strconv.Atoi(row[split+2:])
+		dollars, err := strconv.ParseFloat(row[split+2:], 64)
 		if err != nil {
 			return Invoice{}, err
 		}
-		inv.Items = append(inv.Items, Item{row[:split], cents})
+		items = append(items, Item{row[:split], int(math.Round(dollars * 100))})
 	}
-	return inv, nil
+	return Invoice{items}, nil
 }

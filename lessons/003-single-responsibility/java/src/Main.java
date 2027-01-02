@@ -3,22 +3,19 @@ import java.util.List;
 public class Main {
     public static void main(String[] args) {
         // region: main
-        var invoice = new Invoice(List.of(
-            new Item("New chain", 4500),
-            new Item("Brake pads", 1850)));
+        var school = new Invoice(List.of(
+            new Item("Piano repair", 125000),
+            new Item("Tuning", 9500)));
 
-        print(new InvoicePrinter().print(invoice));
+        String page = new InvoicePrinter().print(school);
 
         var file = new InvoiceFile();
-        String saved = file.write(invoice);
+        String saved = file.write(school);
         Invoice loaded = file.read(saved);
         // endregion
 
-        saved.lines().forEach(row -> print("In the file: " + row));
-        print("Read back: " + InvoicePrinter.dollars(loaded.total()));
-    }
-
-    private static void print(String text) {
-        System.out.println(text);
+        page.lines().forEach(row -> System.out.println("Paper | " + row));
+        saved.lines().forEach(row -> System.out.println("File  | " + row));
+        System.out.println("Loaded back: $" + InvoicePrinter.pretty(loaded.total()));
     }
 }

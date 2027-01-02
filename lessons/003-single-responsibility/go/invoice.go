@@ -1,20 +1,18 @@
 package main
 
-// Item is one thing on the invoice. Money is kept in whole cents, so nothing gets rounded.
+// Item is one line on the invoice. Money is kept in whole cents, so nothing gets rounded by surprise.
 type Item struct {
 	Name  string
 	Cents int
 }
 
-// Invoice knows what was done and what it adds up to. Nothing about paper, nothing about files.
-type Invoice struct {
-	Items []Item
-}
+// Invoice knows the items and the sums. Change it when Maya charges in a new way.
+type Invoice struct{ Items []Item }
 
-func (inv Invoice) Total() int {
+func (v Invoice) Total() int {
 	total := 0
-	for _, item := range inv.Items {
-		total += item.Cents
+	for _, i := range v.Items {
+		total += i.Cents
 	}
 	return total
 }

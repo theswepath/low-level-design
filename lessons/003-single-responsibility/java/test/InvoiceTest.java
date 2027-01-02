@@ -11,20 +11,23 @@ public class InvoiceTest {
     }
 
     public static void main(String[] args) {
-        var invoice = new Invoice(List.of(new Item("Bell", 905), new Item("Tire", 3000)));
         var file = new InvoiceFile();
+        var big = new Invoice(List.of(new Item("Grand piano", 123456789), new Item("Stool", 100000), new Item("Felt", 99905)));
 
-        check("total_adds_up_the_items", 3905, invoice.total());
+        check("total_adds_up_the_items", 123656694, big.total());
 
-        check("paper_shows_dollars_and_a_total", "Bell: $9.05\nTire: $30.00\nTotal: $39.05",
-            new InvoicePrinter().print(invoice));
+        check("paper_puts_a_comma_in_big_prices",
+            "Grand piano  $1,234,567.89\nStool  $1,000.00\nFelt  $999.05\nTotal  $1,236,566.94", new InvoicePrinter().print(big));
 
-        check("file_keeps_plain_cents", "Bell: 905\nTire: 3000\n", file.write(invoice));
+        check("file_never_has_a_comma_in_a_price",
+            "Grand piano: 1234567.89\nStool: 1000.00\nFelt: 999.05\n", file.write(big));
 
-        check("saved_invoice_comes_back_the_same", invoice.items(), file.read(file.write(invoice)).items());
+        check("big_invoice_loads_back_the_same", big.items(), file.read(file.write(big)).items());
 
-        var odd = new Invoice(List.of(new Item("Wheel: front", 6000)));
-        check("name_with_a_colon_survives_saving", odd.items(), file.read(file.write(odd)).items());
+        check("file_saved_before_the_split_still_loads", List.of(new Item("Tuning", 9500)), file.read("Tuning: 95.00\n").items());
+
+        var colon = new Invoice(List.of(new Item("Visit: evening", 4005)));
+        check("name_with_a_colon_survives_saving", colon.items(), file.read(file.write(colon)).items());
 
         if (failures > 0) System.exit(1);
     }

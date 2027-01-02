@@ -1,3 +1,0 @@
-screen_shows_a_friendly_time
-noon_and_midnight_read_correctly
-gate_code_keeps_the_24_hour_time
