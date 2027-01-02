@@ -4,27 +4,27 @@ import "fmt"
 
 // Two made-up payment companies. Pretend we can't change this code. Both decline card 0000.
 
+// SwiftPay counts in cents, and answers with a status, like a web page does.
+type SwiftPay struct{}
+
 type SwiftReply struct {
-	Status   int
-	ChargeID string
+	Status  int
+	Message string
 }
 
-type SwiftPay struct{ charges int }
-
-func (s *SwiftPay) Charge(card string, cents int, currency string) SwiftReply {
+func (SwiftPay) Charge(card string, cents int) SwiftReply {
 	if card == "0000" {
 		return SwiftReply{Status: 402}
 	}
-	s.charges++
-	return SwiftReply{200, fmt.Sprintf("swift-%d", s.charges)}
+	return SwiftReply{200, fmt.Sprintf("charged $%.2f", float64(cents)/100)}
 }
 
-type PennyPay struct{ payments int }
+// PennyPay counts in dollars, and answers yes or no.
+type PennyPay struct{}
 
-func (p *PennyPay) Send(card, dollars string) (ok bool, reference string) {
+func (PennyPay) Charge(card string, dollars float64) (ok bool, message string) {
 	if card == "0000" {
 		return false, ""
 	}
-	p.payments++
-	return true, fmt.Sprintf("penny-%d", p.payments)
+	return true, fmt.Sprintf("charged $%.2f", dollars)
 }

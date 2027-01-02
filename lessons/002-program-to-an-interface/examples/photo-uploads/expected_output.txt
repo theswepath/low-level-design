@@ -1,0 +1,6 @@
+Each server uses its own disk
+Server 1 saves ana.jpg
+Server 2 loads ana.jpg: not found
+Both servers use one bucket
+Server 1 saves ana.jpg
+Server 2 loads ana.jpg: a smiling Ana

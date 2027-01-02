@@ -1,2 +1,2 @@
-/** What SwiftPay sends back. */
-record SwiftReply(int status, String chargeId) { }
+/** What SwiftPay sends back: a status, like a web page does. */
+record SwiftReply(int status, String message) { }

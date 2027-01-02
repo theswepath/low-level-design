@@ -6,11 +6,13 @@ from typing import Protocol
 @dataclass(frozen=True)
 class PaymentResult:
     approved: bool
-    receipt: str
+    message: str
 
 
 class PaymentProcessor(Protocol):
-    def pay(self, card: str, cents: int) -> PaymentResult: ...
+    def pay(self, card: str, cents: int) -> PaymentResult:
+        """The price is always in cents."""
+        ...
 
 
 class Checkout:
@@ -21,4 +23,4 @@ class Checkout:
         result = self._processor.pay(card, cents)
         if not result.approved:
             return f"{item}: card declined"
-        return f"{item}: paid, receipt {result.receipt}"
+        return f"{item}: {result.message}"

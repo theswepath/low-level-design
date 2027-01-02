@@ -1,0 +1,4 @@
+photo_on_one_disk_is_missing_on_the_other_server
+shared_bucket_works_from_every_server
+saving_again_replaces_the_old_photo
+service_accepts_a_store_it_has_never_seen

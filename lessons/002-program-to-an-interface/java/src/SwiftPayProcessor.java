@@ -1,11 +1,10 @@
-// region: class
+// region: swift
 class SwiftPayProcessor implements PaymentProcessor {
-    private final SwiftPay swift = new SwiftPay();
+    private final SwiftPay company = new SwiftPay();
 
     public PaymentResult pay(String card, int cents) {
-        SwiftReply reply = swift.charge(card, cents, "USD");
-        boolean approved = reply.status() == 200;
-        return new PaymentResult(approved, reply.chargeId());
+        SwiftReply reply = company.charge(card, cents);
+        return new PaymentResult(reply.status() == 200, reply.message());
     }
 }
 // endregion
