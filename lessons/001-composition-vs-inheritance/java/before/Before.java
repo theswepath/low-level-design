@@ -1,7 +1,9 @@
-// The inheritance version. It works, but every new combination needs a new class.
+// The inheritance version. The shop moved to shop.com, and the link was fixed in EmailNotifier.
+// EmailAndSms holds a pasted copy of that code, so its customers still get the old link.
 public class Before {
     public static void main(String[] args) {
-        System.out.println(new EmailAndSmsNotifier().send("Ana", "Order shipped"));
+        System.out.println(new EmailNotifier().send("Ben", "Order shipped"));
+        System.out.println(new EmailAndSms().send("Ana", "Order shipped"));
     }
 }
 
@@ -9,27 +11,27 @@ abstract class Notifier {
     abstract String send(String user, String message);
 }
 
-// region: subclasses
+// region: email
 class EmailNotifier extends Notifier {
     String send(String user, String message) {
-        return "[EMAIL] " + user + ": " + message;
+        return "[EMAIL] " + user + ": " + message
+            + " | shop.com/track";
     }
 }
+// endregion
 
 class SmsNotifier extends Notifier {
     String send(String user, String message) {
         return "[SMS] " + user + ": " + message;
     }
 }
-// endregion
 
-// region: combo
-// Not legal Java: a class can extend only one class.
-// class EmailAndSms extends EmailNotifier, SmsNotifier { }
-
-class EmailAndSmsNotifier extends Notifier {
+// Java doesn't allow "extends EmailNotifier, SmsNotifier": a class has only one parent.
+// region: both
+class EmailAndSms extends Notifier {
     String send(String user, String message) {
         return "[EMAIL] " + user + ": " + message
+            + " | old-shop.com/track"
             + "\n[SMS] " + user + ": " + message;
     }
 }

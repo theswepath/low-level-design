@@ -17,8 +17,19 @@ HERE = ROOT / "pipeline"
 sys.path.insert(0, str(HERE))
 import run_lesson  # noqa: E402
 
-FPS, MIN_S, MAX_S = 30, 180.0, 300.0
-GAP, BEAT_GAP, SCENE_GAP, QUESTION_GAP = 0.42, 0.60, 1.00, 0.85
+FPS = 30
+GAP, BEAT_GAP, SCENE_GAP, QUESTION_GAP = 0.25, 0.38, 0.65, 0.60  # short: long gaps make the voice stop and start
+# Shortest and longest video in seconds, and the thumbnail label, for each kind of lesson in curriculum.json.
+KINDS = {
+    "foundation": (300, 450, "DESIGN BASICS", "#ffc547"),
+    "pattern": (330, 480, "DESIGN PATTERNS", "#74e2b3"),
+    "concurrency": (390, 540, "CONCURRENCY", "#ff8570"),
+    "interview-method": (450, 660, "INTERVIEWS", "#8fc7ff"),
+    "interview": (450, 780, "INTERVIEW QUESTION", "#8fc7ff"),
+    "backend": (330, 540, "BACKEND BASICS", "#ffc547"),
+    "dsa-pattern": (330, 540, "DSA PATTERNS", "#74e2b3"),
+    "dsa-question": (270, 480, "DSA QUESTION", "#8fc7ff"),
+}
 MAX_CAPTION = 100
 
 
@@ -44,6 +55,21 @@ def region(path: Path, name: str) -> list[str]:
     return [l[pad:] for l in out]
 
 
+def lesson_info(ep_id: str) -> dict:
+    """What curriculum.json says about a lesson, with its limits and its thumbnail label."""
+    x = next(c for c in json.loads((ROOT / "curriculum.json").read_text()) if c["id"] == ep_id)
+    low, high, label, color = KINDS[("dsa-" if x["series"] == "DSA" else "") + x["kind"]]
+    name = x["concept"] + (f" Part {x['part']}" if x.get("parts") else "")
+    return {"shortest": low, "longest": high, "label": f"{label}  {int(ep_id):02}", "color": color, "name": name}
+
+
+def two_lines(name: str) -> list[str]:
+    """Break a topic name near its middle."""
+    w = name.split()
+    cuts = [[" ".join(w[:k]), " ".join(w[k:])] for k in range(1, len(w))]
+    return min(cuts, key=lambda c: max(map(len, c))) if len(name) > 14 and cuts else [name]
+
+
 def load(ep_id: str) -> tuple[dict, Path]:
     if not re.fullmatch(r"\d{3}", ep_id):
         raise Rejected("episode id must be three digits")
@@ -58,12 +84,20 @@ def load(ep_id: str) -> tuple[dict, Path]:
                 raise Rejected("code file outside the lesson")
             s["code"] = region(f, s["region"])
         if s["type"] == "terminal":
-            s["output"] = (lesson / "expected_output.txt").read_text().splitlines()
+            f = (lesson / s.get("output", "expected_output.txt")).resolve()  # always output that was checked
+            if lesson not in f.parents or f.name != "expected_output.txt":
+                raise Rejected("a terminal scene shows an expected_output.txt from the lesson")
+            s["output"] = f.read_text().splitlines()
+        if s["type"] == "end":
+            after = lesson_info(f"{int(ep_id) + 1:03}")
+            s["next"] = {"label": after["label"], "color": after["color"], "topic": s.get("topic") or two_lines(after["name"])}
         for b in s["beats"]:
             b["say"] = [x if isinstance(x, dict) else {"text": x} for x in b["say"]]
             for x in b["say"]:
                 if len(x["text"]) > MAX_CAPTION:
                     raise Rejected(f"caption over {MAX_CAPTION} characters: {x['text']}")
+    info = lesson_info(ep_id)
+    ep["thumbnail"] |= {"label": info["label"], "color": info["color"]}
     return ep, lesson
 
 
@@ -218,9 +252,10 @@ def film(ep, us, lengths, wav: Path, out: Path):
         br = browser(p)
         st = Stage(br, ep)
         for s, b, prev, ns in beats(us):
-            start, moving = frame, st.slide(s, b, prev, us[ns[0]][3]["text"], 1000)
             total = sum(counts[n] for n in ns) / FPS
-            if moving > total:
+            b["_total"] = total  # the thinking bar runs out exactly when the beat ends
+            start, moving = frame, st.slide(s, b, prev, us[ns[0]][3]["text"], 1000)
+            if moving > total + 0.01:
                 raise Rejected(f"movement ({moving:.1f}s) outlasts the words ({total:.1f}s): {us[ns[0]][3]['text']}")
             for n in ns:
                 still = None
@@ -243,7 +278,7 @@ def speech_runs(us, size):
     runs = []
     for n, (i, s, b, x, _) in enumerate(us):
         key, cost = (i, b.get("speed", 1.0)), size(x)
-        if runs and runs[-1]["key"] == key and runs[-1]["cost"] + cost <= 380:
+        if runs and runs[-1]["key"] == key and runs[-1]["cost"] + cost <= 240:
             runs[-1]["ns"].append(n)
             runs[-1]["cost"] += cost
         else:
@@ -313,14 +348,49 @@ class Listener:
         return difflib.SequenceMatcher(None, want, got, autojunk=False).ratio()
 
 
+class Narrator:
+    """The owner's AI voice. Runs in its own environment; see voice.py."""
+
+    def __init__(self):
+        self.conf = json.loads((ROOT / "channel.json").read_text())["voice"]
+        rec = ROOT / self.conf["recording"]
+        if not rec.exists():
+            raise Rejected(f"the voice recording is missing: copy it from Google Drive to {self.conf['recording']}")
+        self.key = [sha(rec), {k: v for k, v in self.conf.items() if k not in ("pace", "recording")}]
+        self.job = None
+
+    def say(self, text: str, seed: int):
+        import soundfile as sf
+        key = hashlib.sha256(json.dumps([text, seed, self.key], sort_keys=True).encode()).hexdigest()
+        f = ROOT / ".cache/voice" / f"{key}.wav"  # so a small script edit doesn't re-record everything
+        if not f.exists():
+            f.parent.mkdir(parents=True, exist_ok=True)
+            if not self.job:
+                self.job = subprocess.Popen([ROOT / ".cache/voice-env/bin/python", HERE / "voice.py"], text=True,
+                                            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+                self.answer("ready")
+            part = f.with_suffix(".part.wav")
+            print(json.dumps({"text": text, "seed": seed, "out": str(part)}), file=self.job.stdin, flush=True)
+            self.answer("ok")
+            part.rename(f)
+        return sf.read(f, dtype="float32")[0]
+
+    def close(self):  # the model needs several GB, so let it go before drawing starts
+        if self.job:
+            self.job.stdin.close()
+            self.job.wait()
+
+    def answer(self, want):
+        line = self.job.stdout.readline()
+        if not line or not json.loads(line).get(want):
+            raise Rejected("the voice stopped working; run pipeline/voice.py by hand to see why")
+
+
 def narrate(ep, us, wav: Path) -> list[float]:
     import numpy as np, soundfile as sf
-    from kokoro_onnx import Kokoro
-    d = Path(os.environ.get("KOKORO_DIR", ROOT / ".cache/kokoro"))
-    tts = Kokoro(str(d / "kokoro-v1.0.onnx"), str(d / "voices-v1.0.bin"))
-    voice, base, sr = ep.get("voice", "am_fenrir"), ep.get("speed", 1.0), 24000
+    voice, sr = Narrator(), 24000
     said = lambda x: x.get("speak", x["text"])  # noqa: E731
-    size = lambda x: len(tts.tokenizer.phonemize(said(x), "en-us")) + 1  # noqa: E731
+    size = lambda x: len(said(x)) + 1  # noqa: E731
 
     def trim(a):
         loud = np.flatnonzero(np.abs(a) > 0.01)
@@ -328,37 +398,41 @@ def narrate(ep, us, wav: Path) -> list[float]:
             raise Rejected("silent narration")
         return a[max(0, loud[0] - 960): loud[-1] + 1920]
 
-    def speak(text, speed):
-        key = hashlib.sha256(json.dumps([text, voice, base * speed]).encode()).hexdigest()
-        f = ROOT / ".cache/voice" / f"{key}.npy"  # so a small script edit doesn't re-record everything
-        if f.exists():
-            return np.load(f)
-        a, _ = tts.create(text, voice=voice, speed=base * speed, lang="en-us")
-        a = trim(np.asarray(a, "float32").reshape(-1))
-        f.parent.mkdir(parents=True, exist_ok=True)
-        np.save(f, a)
-        return a
+    def speak(text, speed, seed):
+        a = trim(voice.say(text, seed))
+        a = a * 0.09 / np.sqrt(np.mean(a[np.abs(a) > 0.01] ** 2))  # every take equally loud
+        p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-",
+                            "-af", f"atempo={voice.conf['pace'] * speed:.3f}", "-f", "f32le", "-"],
+                           input=a.astype("float32").tobytes(), capture_output=True, check=True)
+        return trim(np.clip(np.frombuffer(p.stdout, "float32"), -0.95, 0.95))
 
     def perform(ns, speed):
-        """Speak sentences together. If the gaps can't be found safely, try two shorter runs."""
+        """Speak sentences together. If a take is wrong, try another, then two shorter runs."""
         xs = [us[n][3] for n in ns]
         if len(ns) == 1:
             solo.append(ns[0])
-            a = speak(said(xs[0]), speed)
-            heard = ear.match(a, sr, xs[0]["text"])
-            if heard < 0.6:
-                raise Rejected(f"the voice says something else ({heard:.2f}): {xs[0]['text']}")
-            return [a]
-        a, w = speak(" ".join(said(x) for x in xs), speed), [size(x) for x in xs]
-        cuts = cut_points(a, sr, w)
-        if cuts:
-            edges = [0] + [(x + y) // 2 for x, y in cuts] + [len(a)]
-            parts = [trim(a[p:q]) for p, q in zip(edges, edges[1:])]
-            # Compare with the usual length for that many sounds, allowing for short, punchy sentences.
-            fair = [(k + 6) * len(a) / (sum(w) + 6 * len(w)) for k in w]
-            if (all(0.5 < len(q) / f < 1.6 for q, f in zip(parts, fair))
-                    and all(ear.match(q, sr, x["text"]) > 0.88 for q, x in zip(parts, xs))):
-                return parts
+            best = (0, None)
+            for seed in range(1, 6):
+                a = speak(said(xs[0]), speed, seed)
+                per = len(a) / sr / size(xs[0])  # seconds for each letter: catches mumbling and repeats
+                heard = ear.match(a, sr, xs[0]["text"]) * (1 if 0.035 < per < 0.13 else 0.5)
+                best = max(best, (heard, seed))
+                if heard > 0.9:
+                    return [a]
+            if best[0] < 0.75:
+                raise Rejected(f"the voice says something else ({best[0]:.2f}): {xs[0]['text']}")
+            return [speak(said(xs[0]), speed, best[1])]
+        for seed in (1, 2):
+            a, w = speak(" ".join(said(x) for x in xs), speed, seed), [size(x) for x in xs]
+            cuts = cut_points(a, sr, w)
+            if cuts:
+                edges = [0] + [(x + y) // 2 for x, y in cuts] + [len(a)]
+                parts = [trim(a[p:q]) for p, q in zip(edges, edges[1:])]
+                # Compare with the usual length for that many letters, allowing for short, punchy sentences.
+                fair = [(k + 6) * len(a) / (sum(w) + 6 * len(w)) for k in w]
+                if (all(0.5 < len(q) / f < 1.7 for q, f in zip(parts, fair))
+                        and all(ear.match(q, sr, x["text"]) > 0.88 for q, x in zip(parts, xs))):
+                    return parts
         h = len(ns) // 2
         return perform(ns[:h], speed) + perform(ns[h:], speed)
 
@@ -366,6 +440,8 @@ def narrate(ep, us, wav: Path) -> list[float]:
     for run in speech_runs(us, size):
         parts = perform(run["ns"], run["key"][1])
         clips.update(zip(run["ns"], parts))
+        print(f"voice: {len(clips)} of {len(us)} sentences", file=sys.stderr, flush=True)
+    voice.close()
     print(f"{len(us) - len(solo)} of {len(us)} sentences spoken in longer runs", file=sys.stderr)
     out, lengths = [], []
     for n, (_, _, _, _, gap) in enumerate(us):
@@ -502,9 +578,10 @@ def main():
         (b / "metadata.json").write_text(json.dumps(m, indent=2, ensure_ascii=False))
 
         info = probe(b / "video.mp4")
+        limits = lesson_info(ep["id"])
         ends = [t for t, _ in chapters[1:]] + [info["duration"]]
         checks = {
-            "runtime_3_to_5_minutes": MIN_S <= info["duration"] <= MAX_S,
+            "runtime_fits_the_plan": limits["shortest"] <= info["duration"] <= limits["longest"],
             "landscape_1080p": info["size"] == [1920, 1080],
             "sound_and_picture_match": abs(info["video"] - info["audio"]) < 0.2,
             "captions_cover_video": abs(at - info["duration"]) < 0.3,

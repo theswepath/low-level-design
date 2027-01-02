@@ -1,6 +1,7 @@
-[EMAIL] Ana: Order shipped
+[EMAIL] Ben: Order shipped | shop.com/track
+[EMAIL] Ana: Order shipped | shop.com/track
 [SMS] Ana: Order shipped
-[PUSH] Ben: Order shipped
-[EMAIL] Ana: Order delivered
+Then we plug in Slack for Ana
+[EMAIL] Ana: Order delivered | shop.com/track
 [SMS] Ana: Order delivered
 [SLACK] Ana: Order delivered

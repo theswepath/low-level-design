@@ -1,6 +1,6 @@
 // Original characters drawn in code. person(o) returns SVG for a 540x490 view box starting at x=-70.
 const CAST={
- host:{skin:'#c98d62',shade:'#a86f49',hair:'#2f2320',top:'#f2f4ee',top2:'#ffc547',style:'swept',glasses:1,stubble:1,jaw:1},
+ host:{skin:'#c98d62',shade:'#a86f49',hair:'#2f2320',top:'#ffc547',top2:'#e0a52e',style:'swept',glasses:1,stubble:1,jaw:1},
  ana:{skin:'#e7b08c',shade:'#cc906c',hair:'#8a3b24',top:'#ff8570',top2:'#e8674f',style:'long'},
  mom:{skin:'#d9a27a',shade:'#b98058',hair:'#241a18',top:'#b58be0',top2:'#8f62c2',style:'bun'},
  kid:{skin:'#d9a27a',shade:'#b98058',hair:'#241a18',top:'#ffc547',top2:'#e0a52e',style:'short'},

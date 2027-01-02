@@ -1,6 +1,5 @@
-kokoro-onnx>=0.4,<1
-numpy
 playwright
+numpy
 soundfile
 opencv-python-headless
 sherpa-onnx

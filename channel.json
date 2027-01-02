@@ -1,5 +1,13 @@
 {
   "name": "The SWE Path",
   "handle": "theswepath",
-  "repo_url": "https://github.com/theswepath/low-level-design"
+  "repo_url": "https://github.com/theswepath/low-level-design",
+  "voice": {
+    "recording": ".cache/voice-recording.m4a",
+    "from": 30.2,
+    "to": 43.0,
+    "exaggeration": 0.4,
+    "cfg_weight": 0.6,
+    "pace": 0.95
+  }
 }

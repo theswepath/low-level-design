@@ -7,7 +7,9 @@ type Channel interface {
 
 type EmailChannel struct{}
 
-func (EmailChannel) Send(user, message string) string { return "[EMAIL] " + user + ": " + message }
+func (EmailChannel) Send(user, message string) string {
+	return "[EMAIL] " + user + ": " + message + " | shop.com/track"
+}
 
 type SmsChannel struct{}
 
@@ -21,23 +23,21 @@ type SlackChannel struct{}
 
 func (SlackChannel) Send(user, message string) string { return "[SLACK] " + user + ": " + message }
 
-// NotificationService HAS channels. Go has no class inheritance, so
+// Notifier HAS channels. Go has no class inheritance, so
 // composition is the normal way to build this.
-type NotificationService struct {
+type Notifier struct {
 	channels []Channel
 }
 
-func NewNotificationService(channels ...Channel) *NotificationService {
-	return &NotificationService{channels: append([]Channel{}, channels...)}
+func NewNotifier(channels ...Channel) *Notifier {
+	return &Notifier{channels: append([]Channel{}, channels...)}
 }
 
-func (s *NotificationService) AddChannel(channel Channel) {
-	s.channels = append(s.channels, channel)
-}
+func (n *Notifier) Add(channel Channel) { n.channels = append(n.channels, channel) }
 
-func (s *NotificationService) NotifyUser(user, message string) []string {
+func (n *Notifier) Send(user, message string) []string {
 	sent := []string{}
-	for _, channel := range s.channels {
+	for _, channel := range n.channels {
 		sent = append(sent, channel.Send(user, message))
 	}
 	return sent
