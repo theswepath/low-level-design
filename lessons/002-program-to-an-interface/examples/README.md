@@ -4,8 +4,8 @@ Each folder is a small program in Java, Python and Go. All three print the same 
 
 | Example | Tied to one thing | Programmed to an interface |
 |---|---|---|
+| [`photo-uploads`](photo-uploads) | Photos saved on one server's disk, and missing on the other | Saves to any `FileStore`, so a shared bucket fits. This is the "your turn" example in the video |
 | [`picnic-planner`](picnic-planner) | A planner that only reads one weather app | Asks any `Forecast` for a chance of rain, even Grandpa's knee |
-| [`photo-backup`](photo-backup) | A backup that only writes to a memory card | Saves to any `PhotoStore`, and hears back when one is full |
 | [`trip-to-work`](trip-to-work) | A trip plan with bike sums inside it | Asks any `Ride` how many minutes it needs |
 
 Run one, from its folder:

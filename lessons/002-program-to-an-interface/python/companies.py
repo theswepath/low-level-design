@@ -2,22 +2,18 @@
 
 
 class SwiftPay:
-    def __init__(self) -> None:
-        self._charges = 0
+    """Counts in cents, and answers with a status, like a web page does."""
 
-    def charge(self, card: str, cents: int, currency: str) -> dict:
+    def charge(self, card: str, cents: int) -> dict:
         if card == "0000":
-            return {"status": 402, "charge_id": ""}
-        self._charges += 1
-        return {"status": 200, "charge_id": f"swift-{self._charges}"}
+            return {"status": 402, "message": ""}
+        return {"status": 200, "message": f"charged ${cents / 100:.2f}"}
 
 
 class PennyPay:
-    def __init__(self) -> None:
-        self._payments = 0
+    """Counts in dollars, and answers yes or no."""
 
-    def send(self, card: str, dollars: str) -> tuple[bool, str]:
+    def charge(self, card: str, dollars: float) -> tuple[bool, str]:
         if card == "0000":
             return False, ""
-        self._payments += 1
-        return True, f"penny-{self._payments}"
+        return True, f"charged ${dollars:.2f}"

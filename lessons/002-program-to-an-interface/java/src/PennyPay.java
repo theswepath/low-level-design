@@ -1,10 +1,9 @@
-/** Another made-up company, with different words for the same job. It declines card 0000. */
-class PennyPay {
-    private int payments = 0;
+import java.util.Locale;
 
-    PennyAnswer send(String card, String dollars) {
-        if (card.equals("0000")) return new PennyAnswer(false, "");
-        payments++;
-        return new PennyAnswer(true, "penny-" + payments);
+/** Another made-up company. It counts in dollars. */
+class PennyPay {
+    PennyReply charge(String card, double dollars) {
+        if (card.equals("0000")) return new PennyReply(false, "");
+        return new PennyReply(true, String.format(Locale.US, "charged $%.2f", dollars));
     }
 }

@@ -1,0 +1,4 @@
+Through SwiftPay
+Lemon cake: charged $24.50
+After the swap to PennyPay
+Lemon cake: charged $2450.00
