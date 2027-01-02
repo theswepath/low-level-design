@@ -71,7 +71,7 @@
         {
          "text": "A bakery sells a cake for $24.50, and the customer's card is charged $2,450. How?",
          "pause": 0.6,
-         "speak": "A bakery sells a cake for twenty-four fifty, and the customer's card is charged two thousand, four hundred and fifty dollars. How?"
+         "speak": "A bakery sells a cake for twenty-four dollars and fifty cents, and the customer's card is charged two thousand, four hundred and fifty dollars. How?"
         }
        ]
       },

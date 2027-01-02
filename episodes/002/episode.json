@@ -103,7 +103,7 @@
       {
        "text": "Nina sells a lemon cake for $24.50.",
        "pause": 0.3,
-       "speak": "Nina sells a lemon cake for twenty-four fifty."
+       "speak": "Nina sells a lemon cake for twenty-four dollars and fifty cents."
       }
      ]
     },
@@ -416,7 +416,7 @@
       {
        "text": "Now look at the price. This shop counts in cents, so $24.50 is the number 2450.",
        "pause": 0.5,
-       "speak": "Now look at the price. This shop counts in cents, so twenty-four fifty is the number two thousand, four hundred and fifty."
+       "speak": "Now look at the price. This shop counts in cents, so twenty-four dollars and fifty cents is the number two thousand, four hundred and fifty."
       }
      ]
     }
